@@ -1,5 +1,5 @@
-// Production server for Railway (or any Node host): serves dist/ behind HTTP Basic Auth.
-// Fails closed: without SITE_PASSWORD set, every request gets 503 and nothing is served.
+// Production server for Railway (or any Node host): serves dist/ on $PORT.
+// Optional HTTP Basic Auth: set SITE_PASSWORD (and optionally SITE_USER) to require a login.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,8 +41,7 @@ function authorised(req) {
 
 http.createServer((req, res) => {
   if (req.url === '/healthz') { res.writeHead(200, BASE_HEADERS); return res.end('ok'); }
-  if (!PASS) { res.writeHead(503, { ...BASE_HEADERS, 'Content-Type': 'text/plain' }); return res.end('Not configured: set SITE_PASSWORD.'); }
-  if (!authorised(req)) {
+  if (PASS && !authorised(req)) {
     res.writeHead(401, { ...BASE_HEADERS, 'WWW-Authenticate': 'Basic realm="Proposal", charset="UTF-8"', 'Content-Type': 'text/plain' });
     return res.end('Authentication required.');
   }
@@ -64,4 +63,4 @@ http.createServer((req, res) => {
   });
   if (req.method === 'HEAD') return res.end();
   fs.createReadStream(file).pipe(res);
-}).listen(PORT, '0.0.0.0', () => console.log(`Serving ${ROOT} on :${PORT}${PASS ? '' : ' (no SITE_PASSWORD: returning 503)'}`));
+}).listen(PORT, '0.0.0.0', () => console.log(`Serving ${ROOT} on :${PORT}${PASS ? ' (password protected)' : ' (public)'}`));

@@ -59,10 +59,10 @@ This runs `astro build` and then `node scripts/pdf.cjs`. The output goes to `sit
 `site/railway.json` sets everything except two settings in the Railway dashboard:
 
 1. Service → Settings → Source: **Root Directory `/site`** and the branch you want to deploy.
-2. Service → Variables: **`SITE_PASSWORD`** (required; without it the server returns 503 and serves nothing) and optionally `SITE_USER` (default `rescoop`).
+2. Optional: Service → Variables → `SITE_PASSWORD` (and `SITE_USER`, default `rescoop`) to put the site behind a login. Without it the site is public.
 3. Settings → Networking → Generate Domain.
 
-Railway runs `npm run build:deploy` (Astro only, no browser) and starts `node server.mjs`, which serves `dist/` behind HTTP Basic Auth on `$PORT`. Railway cannot render the PDF, so run `npm run build` locally and commit `site/public/proposal-danielle-jacobson-rescoop.pdf` whenever the copy changes.
+Railway runs `npm run build:deploy` (Astro only, no browser) and starts `node server.mjs`, which serves `dist/` on `$PORT` (behind HTTP Basic Auth only if `SITE_PASSWORD` is set). Railway cannot render the PDF, so run `npm run build` locally and commit `site/public/proposal-danielle-jacobson-rescoop.pdf` whenever the copy changes.
 
 
 Nothing has been deployed. When the offer is approved:
