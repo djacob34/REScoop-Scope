@@ -92,4 +92,30 @@
   .proj-sec .ws { break-inside: auto; }
   .ws-grid, .ws-tool, .ws-name { break-inside: avoid; }
   .ws-tag, .ws-name { break-after: avoid; }
+
+  /* Scope explorer: print the 17 family rows compactly (bodies stay hidden). */
+  details.ex-fam[data-noprint] { display: block !important; break-inside: avoid; }
+  .ex-fam summary { padding: 5px 0 !important; border-bottom: 1px solid #dfe8ef; font-size: 14px; }
+  .ex-group-title { margin-top: 20px !important; margin-bottom: 2px !important; font-size: 16px !important; break-after: avoid; }
+  .ex-group { break-inside: avoid; }
+  /* Text meant for navy fills prints on white: use the soft ink instead. */
+  :root, body { --on-navy-soft: #4a5d80; }
+  .navy, .navy p, .navy span, .navy dd, .navy dt { color: #1d2b45; }
+  .site-footer, .site-footer * { color: #4a5d80 !important; }
+  .found-link { display: none !important; }
+  .pt-note { break-before: avoid; }
+  .p-close { padding-block: 32px !important; }
+  .ex-name { font-size: 16px !important; font-weight: 400 !important; }
+  .ex-n { font-size: 15px !important; }
+  .ex-meta { font-size: 13px !important; }
+  .ex-fam summary { grid-template-columns: 2.2em minmax(0, 1fr) minmax(0, 1.6fr) 3.5em !important; }
+  .ar-steps { break-inside: avoid; break-after: avoid; }
+  .t-tools, #batches { break-inside: avoid; }
+  #boundaries { break-before: avoid; }
+  body:not([data-chapter='partner']) .wt-sec { display: none !important; }
+  .car-text { break-inside: avoid; }
+  .bx-pair, .bx--lead { row-gap: 20px !important; }
+  #team { padding-top: 24px !important; }
+  .p-cta { margin-top: 20px !important; }
+  .p-close-t { font-size: 18px !important; }
 }
