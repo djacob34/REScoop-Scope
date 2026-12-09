@@ -4,9 +4,9 @@ A three-page proposal by Danielle Jacobson for the REScoop.eu website revamp:
 
 | Route | Chapter |
 |---|---|
-| `/` | 01 The vision |
-| `/approach/` | 02 The approach |
-| `/partnership/` | 03 The partnership |
+| `/` | The proposal (what) |
+| `/delivery/` | Project delivery (how and when; includes the URL-level scope explorer, Gantt and fee) |
+| `/partner/` | Your project partner (who and why) |
 
 A combined print version of all three chapters, with every accordion expanded, is generated at build time as `proposal-danielle-jacobson-rescoop.pdf`. It is a downloadable file, not a fourth route.
 
@@ -18,7 +18,7 @@ The site is static Astro + TypeScript with no client framework and no analytics.
 site/
   src/data/content.ts    sanitised proposal copy (team, cases, templates, tools…)
   src/data/timeline.ts   2027 plan: lanes, bars, milestones, batches
-  src/data/budget.ts     client-facing fee allocation (fails the build unless it sums to €40,000)
+  src/data/budget.ts     client-facing fee allocation (fails the build unless it sums to €38,500)
   src/styles/            tokens (global.css), components (site.css), print.css
   src/components/        Gantt, motif, next-chapter link
   src/pages/             the three routes

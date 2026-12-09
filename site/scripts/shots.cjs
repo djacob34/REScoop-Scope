@@ -5,7 +5,7 @@ const { serve } = require('./serve.cjs');
 const ROOT = path.resolve(__dirname, '..', 'dist');
 const OUT = process.argv[2] || path.resolve(__dirname, '..', '..', 'private', 'screens');
 const WIDTHS = [1440, 1024, 768, 390];
-const ROUTES = { vision: '/', approach: '/approach/', partnership: '/partnership/' };
+const ROUTES = { proposal: '/', delivery: '/delivery/', partner: '/partner/' };
 
 (async () => {
   const server = await serve(ROOT, 4330);

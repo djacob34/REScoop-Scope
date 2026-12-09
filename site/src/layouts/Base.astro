@@ -31,7 +31,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="author-mark" href="/" aria-label={`Proposal home: ${meta.author} for ${meta.client}`}>
+        <a class="author-mark" href="/">
           <span class="am-name">{meta.author}</span>
           <span class="am-sub">Proposal for {meta.client}</span>
         </a>
@@ -47,7 +47,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
             ))}
           </ul>
         </nav>
-        <a class="pdf-link" href="/proposal-danielle-jacobson-rescoop.pdf" download>
+        <a class="pdf-link" href="/proposal-danielle-jacobson-rescoop.pdf" download aria-label="Download the full proposal (PDF)">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Full proposal <abbr title="Portable Document Format">PDF</abbr></span>
         </a>
@@ -56,7 +56,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
     <div class="print-only print-masthead">
       <p><strong>{meta.title}</strong></p>
-      <p>Proposal to {meta.client} · {meta.author} · {meta.date} · {meta.version}</p>
+      <p>{meta.version} for {meta.client} · {meta.author} · {meta.date}</p>
     </div>
 
     <main id="main" tabindex="-1">
@@ -76,7 +76,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
           </ul>
         </nav>
         <div class="small">
-          <p>{meta.version}. Confidential: prepared for the REScoop.eu selection panel. Figures are proposals excluding VAT and subject to final offer.</p>
+          <p>Confidential: prepared for the REScoop.eu selection panel. Fees exclude VAT. Dates are indicative planning assumptions.</p>
           <p>{meta.date} · {meta.contact.location}</p>
         </div>
       </div>
@@ -87,7 +87,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       (function () {
         var opened = [];
         window.addEventListener('beforeprint', function () {
-          document.querySelectorAll('details:not([open])').forEach(function (d) { d.setAttribute('open', ''); opened.push(d); });
+          document.querySelectorAll('details:not([open]):not([data-noprint])').forEach(function (d) { d.setAttribute('open', ''); opened.push(d); });
         });
         window.addEventListener('afterprint', function () {
           opened.forEach(function (d) { d.removeAttribute('open'); });

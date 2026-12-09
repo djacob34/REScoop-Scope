@@ -1,159 +1,180 @@
 ---
 import Base from '../layouts/Base.astro';
 import Motif from '../components/Motif.astro';
-import NextChapter from '../components/NextChapter.astro';
-import { meta, rfpFacts, goals, audiences, education, cases } from '../data/content';
+import inventory from '../data/inventory.json';
+import { meta, pillars, workstreams, retainEvolveValidate as rev, families } from '../data/content';
 import { eur, total } from '../data/budget';
+
+type Row = [string, string, string, string, number, string, string, string];
+const rows = inventory.rows as Row[];
+const verified = rows.filter((r) => r[7] === 'V').length;
+const priority = rows.filter((r) => r[6] === 'P').length;
+
+// Real distribution of the 997 URLs by proposed template (largest four, then the rest).
+const byTpl = Object.entries(families).map(([n, f]) => ({ name: f.name, n: rows.filter((r) => r[4] === Number(n)).length }))
+  .sort((a, b) => b.n - a.n);
+const top = byTpl.slice(0, 4);
+const rest = byTpl.slice(4).reduce((s, x) => s + x.n, 0);
+const dist = [...top, { name: 'All other templates', n: rest }];
+const colours = ['#164384', '#086ea0', '#96c3d7', '#189bb9', '#7ebb47'];
+const textOn = ['#fff', '#fff', '#0c1119', '#0c1119', '#0c1119'];
+
+const months = [
+  { m: 'January', items: ['Kickoffs and discovery', 'IA and user journeys', 'Wireframes and copy begin', 'Hero directions, round 1'] },
+  { m: 'February', items: ['Wireframes and copy in four batches', 'Homepage creative approval', 'Batched high-fidelity design', 'Craft development starts'] },
+  { m: 'March', items: ['Craft implementation', 'Final design handoff', 'CMS adaptation', 'Content validation and QA'] },
+  { m: 'April', items: ['Client acceptance testing', 'Launch on 23 April', 'Handover', 'Stabilisation to 30 April'] },
+];
 ---
-<Base title="The vision" chapter="vision" description="A proposal by Danielle Jacobson for the REScoop.eu website revamp: a digital home for Europe’s growing community energy movement.">
+<Base title="The proposal" chapter="proposal" description="Website revamp proposal for REScoop.eu by Danielle Jacobson: strategy, scope and delivery overview.">
   <section class="hero" aria-labelledby="hero-title">
     <Motif class="hero-motif" />
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Proposal for the REScoop.eu website revamp</p>
-        <h1 id="hero-title">A digital home for Europe’s <em>growing community energy movement</em></h1>
-        <p class="byline">By <strong>{meta.author}</strong>, independent communications and digital project lead · {meta.date}</p>
-        <p class="lede">REScoop.eu has outgrown the website it launched in {rfpFacts.launched}. I propose to evolve it, not replace it: keep what works in Craft, and redesign the experience around the federation’s role today, its policy voice and the people who want to join.</p>
-        <p><a class="btn" href="#context">Read the vision</a> <a class="btn btn--ghost" href="/partnership/#budget">Go to the budget</a></p>
-      </div>
-      <aside class="glance" aria-labelledby="glance-title">
-        <h2 id="glance-title">The offer at a glance</h2>
-        <dl>
-          <div><dt>Lead contractor</dt><dd>{meta.author}, single point of contact, supported by proposed specialists</dd></div>
-          <div><dt>Proposed fee</dt><dd>{eur(total)} excl. VAT, across six phases <a href="/partnership/#budget">(breakdown)</a></dd></div>
-          <div><dt>Platform</dt><dd>Your existing Craft CMS, content and assets retained</dd></div>
-          <div><dt>Schedule</dt><dd>4 January to 30 April 2027, including a week of stabilisation</dd></div>
-          <div><dt>Launch</dt><dd>Online by 23 April, ahead of your end-of-April deadline</dd></div>
-        </dl>
-      </aside>
+    <div class="wrap">
+      <p class="eyebrow">Website revamp proposal for REScoop.eu</p>
+      <h1 id="hero-title">A thoughtful evolution of <em>REScoop.eu</em></h1>
+      <p class="lede">A user-centred redesign that strengthens your communication, opens up your resources and builds on the Craft platform you already have.</p>
+      <p class="byline">Prepared by <strong>{meta.author}</strong> · {meta.date}</p>
+      <p class="hero-ctas"><a class="btn" href="#scope">See the proposed scope</a> <a class="btn btn--ghost" href="/delivery/#investment">Delivery plan and investment</a></p>
     </div>
   </section>
 
-  <section class="section" id="context" aria-labelledby="context-title">
+  <section class="glance-strip" aria-labelledby="glance-title">
+    <div class="wrap">
+      <h2 id="glance-title" class="visually-hidden">Project at a glance</h2>
+      <dl class="glance-row">
+        <div><dt>Proposed investment</dt><dd>{eur(total)} <span>excl. VAT</span></dd></div>
+        <div><dt>Programme</dt><dd>January – April 2027 <span>about sixteen weeks to launch</span></dd></div>
+        <div><dt>Target launch</dt><dd>23 April 2027 <span>then stabilisation to 30 April</span></dd></div>
+        <div><dt>Platform</dt><dd>Craft CMS retained</dd></div>
+        <div><dt>Team</dt><dd>Specialists led by Danielle</dd></div>
+      </dl>
+      <p class="glance-links"><a href="/delivery/#investment">Detailed investment</a> <a href="/delivery/#timeline">Project timeline</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="introduction" aria-labelledby="intro-title">
     <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">Since {rfpFacts.launched}</p></div>
-      <div>
-        <h2 id="context-title">A federation that has grown into a policy voice</h2>
-        <p class="lede">When the current site launched alongside the refreshed identity, it was the hub for everything: policy, capacity building and resources. Since then energy communities have become a recognised concept in European law, the political context has shifted, and the Energy Community Platform now gathers the capacity-building resources.</p>
-        <ul class="facts">
-          <li><span class="fig">{rfpFacts.communities}</span><span class="cap">energy communities in the network, according to the call for tenders</span></li>
-          <li class="accent"><span class="fig">{rfpFacts.citizens}</span><span class="cap">citizens active through those communities</span></li>
-          <li class="accent-y"><span class="fig">{rfpFacts.launched}</span><span class="cap">the year the current website launched, after the identity redesign</span></li>
-        </ul>
-        <div class="cols-2" style="margin-top: var(--space-5)">
-          <div>
-            <h3>The opportunity</h3>
-            <p>With capacity building moving to the Energy Community Platform, rescoop.eu can be sharper about what it is for: the reference network, the federation’s policy work, and the case for membership. The structure, content and identity that already work are an asset to build on.</p>
-          </div>
-          <div>
-            <h3>The approach in one line</h3>
-            <p>Evolution, not unnecessary replacement. Redesign the front end and the key pages; carry the archive, tools and records forward in Craft; and launch without putting live content at risk.</p>
-          </div>
-        </div>
+      <div class="label-col"><p class="eyebrow">Introduction</p></div>
+      <div class="intro">
+        <h2 id="intro-title">A partner who understands both energy and digital</h2>
+        <p class="lede">I’m Danielle Jacobson, an independent communications and digital project lead. My work with New Energy Coalition gives me a grounding in European energy communication; my design leadership at BX Studio gives me proven ways to run website projects. For REScoop.eu, I would lead the project personally, with dedicated specialists alongside me.</p>
+        <p><a class="arrow-link" href="/partner/">More about my experience and the proposed team</a></p>
       </div>
     </div>
   </section>
 
-  <section class="section section--tint" id="goals" aria-labelledby="goals-title">
+  <section class="section section--tint" id="proposal" aria-labelledby="prop-title">
     <div class="wrap grid-ed">
-      <div class="label-col">
-        <p class="eyebrow">Outcomes</p>
-        <p class="small muted">The five goals in your call for tenders, restated as what the new site should do.</p>
-      </div>
+      <div class="label-col"><p class="eyebrow">What I propose</p></div>
       <div>
-        <h2 id="goals-title">What the revamped site should achieve</h2>
-        <ol class="goals">
-          {goals.map((g) => (
-            <li><span class="gn" aria-hidden="true">{g.n}</span><div><h3>{g.title}</h3><p>{g.text}</p></div></li>
+        <h2 id="prop-title">Reflect the federation REScoop.eu has become</h2>
+        <p>Your role, priorities and digital ecosystem have grown since the current site launched in 2020. The redesign should show that, while keeping the content, identity and functionality that already work.</p>
+        <ol class="pillars">
+          {pillars.map((p, i) => (
+            <li style={`--c:${['var(--navy)', 'var(--sky)', 'var(--green)', 'var(--yellow)'][i]}`}>
+              <span class="pn" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
           ))}
         </ol>
       </div>
     </div>
   </section>
 
-  <section class="section" id="audiences" aria-labelledby="aud-title">
+  <section class="section" id="platform" aria-labelledby="plat-title">
     <div class="wrap grid-ed">
       <div class="label-col">
-        <p class="eyebrow">Audiences</p>
-        <p class="small muted">Working hypotheses. Discovery tests them against interviews and analytics before the architecture is fixed.</p>
+        <p class="eyebrow">Preliminary findings</p>
+        <p class="small muted">From a December 2026 review of the public site. Backend details are confirmed in discovery.</p>
       </div>
       <div>
-        <h2 id="aud-title">Six audiences, six different first visits</h2>
-        <p>A policymaker and a prospective member arrive with different questions. The architecture should answer each in as few steps as possible, and always show the next one.</p>
-        <div class="table-wrap" role="region" aria-labelledby="aud-cap" tabindex="0">
-          <table class="stack aud-table">
-            <caption id="aud-cap">Audience hypotheses: need, first stop and next step</caption>
-            <thead><tr><th scope="col">Audience</th><th scope="col">What they need</th><th scope="col">Where they start</th><th scope="col">Next step</th></tr></thead>
-            <tbody>
-              {audiences.map((a) => (
-                <tr><th scope="row">{a.name}</th><td data-label="Need">{a.need}</td><td data-label="Start">{a.first}</td><td data-label="Next step">{a.next}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint" id="about-me" aria-labelledby="me-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">Why me</p></div>
-      <div>
-        <h2 id="me-title">Sector knowledge that saves your team time</h2>
-        <div class="profile-grid">
-          <div>
-            <p class="quote-pull">I already speak the language of European energy projects. That means fewer briefings and fewer rounds of corrections for your team, and copy that gets the policy nuance right first time.</p>
-            <p>I’m Danielle Jacobson, an independent communications and digital project lead based in the Netherlands. My work sits where energy transition content meets digital delivery. Through New Energy Coalition I work on communications for European energy projects. Before that, I led design and delivery work at a digital agency, BX Studio.</p>
-            <p>You asked for one partner to take as much as possible off your team’s hands. I would lead the project myself, from discovery to launch, as your single point of contact, supported by specialists for UX, interface design, Craft development and testing.</p>
-          </div>
-          <div>
-            <h3>Education</h3>
-            <ul class="cred-list">
-              {education.map((e) => <li><span class="deg">{e.degree}</span><span class="where">{e.where}</span></li>)}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="work" aria-labelledby="work-title">
-    <div class="wrap grid-ed">
-      <div class="label-col">
-        <p class="eyebrow">Relevant work</p>
-        <p class="small muted">What I contributed, and why it matters for REScoop.eu. Project links and material can be shared at the shortlist conversation.</p>
-      </div>
-      <div>
-        <h2 id="work-title">European networks, technical subjects, digital delivery</h2>
-        <ul class="cases">
-          {cases.map((c) => (
-            <li class="case">
-              <div><h3>{c.name}</h3><p class="sector">{c.sector}</p></div>
-              <dl>
-                <div><dt>Context</dt><dd>{c.context}</dd></div>
-                <div><dt>My contribution</dt><dd>{c.role}</dd></div>
-                <div><dt>Why it matters here</dt><dd>{c.relevance}</dd></div>
-              </dl>
-            </li>
-          ))}
+        <h2 id="plat-title">The groundwork has already started</h2>
+        <ul class="evidence">
+          <li><span class="fig">{rows.length}</span><span class="cap">original content URLs inventoried</span></li>
+          <li><span class="fig">{verified}</span><span class="cap">inspected at HTML level</span></li>
+          <li><span class="fig">17</span><span class="cap">proposed template families, from 14 observed page structures</span></li>
+          <li><span class="fig">{priority}</span><span class="cap">priority pages to design individually</span></li>
         </ul>
-      </div>
-    </div>
-  </section>
 
-  <section class="section section--tint" id="values" aria-labelledby="values-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">Fit</p></div>
-      <div>
-        <h2 id="values-title">Working the way a federation works</h2>
-        <div class="cols-3">
-          <div><h3>Shared ownership</h3><p>Your team keeps control of decisions and content. Discovery is built on your staff’s and members’ knowledge, not on assumptions from outside.</p></div>
-          <div><h3>Openness</h3><p>Every estimate line, scope boundary and approval gate is written down. Changes are proposed with their cost and date impact before work begins.</p></div>
-          <div><h3>Care with resources</h3><p>Reuse Craft, the records and the tools that work. Spend the budget where visitors will notice: clarity, journeys and the pages that matter most.</p></div>
+        <figure class="dist">
+          <figcaption>How the {rows.length} URLs fall across the proposed templates</figcaption>
+          <div class="dist-bar" role="img" aria-label={dist.map((d) => `${d.name}: ${d.n}`).join('; ')}>
+            {dist.map((d, i) => <span style={`flex:${d.n};background:${colours[i]};color:${textOn[i]}`}>{d.n > 90 ? d.n : ''}</span>)}
+          </div>
+          <ul class="dist-key">
+            {dist.map((d, i) => <li><span class="sw" style={`background:${colours[i]}`}></span>{d.name} <strong>{d.n}</strong></li>)}
+          </ul>
+        </figure>
+
+        <div class="cols-2 implications">
+          <p><strong>Your content is an asset.</strong> Hundreds of articles, publications and policy records carry forward into redesigned templates.</p>
+          <p><strong>Recurring structures make templates efficient.</strong> Many records share one design; priority pages still get individual UX.</p>
+          <p><strong>Specialist tools stay.</strong> Map, directory, filters and forms are retained and adapted, not rebuilt.</p>
+          <p><strong>Some things need access to confirm.</strong> The 197 Policy Tracker URLs were not inspected; robots.txt excludes them.</p>
         </div>
+        <p><a class="arrow-link strong" href="/delivery/#detailed-scope">Explore the detailed page and template inventory</a></p>
       </div>
     </div>
   </section>
 
-  <NextChapter href="/approach/" n="02" title="The approach" text="How the existing site’s value is preserved while the experience evolves: discovery, architecture, page design and a safe Craft implementation." />
+  <section class="section section--tint" id="scope" aria-labelledby="scope-title">
+    <div class="wrap">
+      <p class="eyebrow">Proposed scope</p>
+      <h2 id="scope-title">Seven workstreams, one team</h2>
+      <ol class="workstreams">
+        {workstreams.map((w, i) => (
+          <li>
+            <h3><span aria-hidden="true">{i + 1}</span> {w.title}</h3>
+            <ul>{w.items.map((it) => <li>{it}</li>)}</ul>
+            {w.note && <p class="ws-note">{w.note}</p>}
+          </li>
+        ))}
+      </ol>
+      <p><a class="arrow-link" href="/delivery/#methodology">Full methodology and detailed scope</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="technical-approach" aria-labelledby="tech-title">
+    <div class="wrap grid-ed">
+      <div class="label-col"><p class="eyebrow">Build on what works</p></div>
+      <div>
+        <h2 id="tech-title">Preserve the foundations. Improve the experience.</h2>
+        <p>Keeping Craft removes the need for a conventional full-site migration. Schema changes, content transformations and validation are still included, and technical discovery confirms the installation is suitable.</p>
+        <div class="rev">
+          <div class="rev-col rev-retain"><h3>Retain</h3><ul>{rev.retain.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="rev-arrow" aria-hidden="true">→</div>
+          <div class="rev-col rev-evolve"><h3>Evolve</h3><ul>{rev.evolve.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="rev-arrow" aria-hidden="true">→</div>
+          <div class="rev-col rev-validate"><h3>Validate</h3><ul>{rev.validate.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+        <p><a class="arrow-link" href="/delivery/#technical">Technical approach and existing functionality</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="delivery-overview" aria-labelledby="dov-title">
+    <div class="wrap">
+      <p class="eyebrow">Delivery overview</p>
+      <h2 id="dov-title">Four months to launch on 23 April</h2>
+      <ol class="months">
+        {months.map((m) => <li><h3>{m.m}</h3><ul>{m.items.map((x) => <li class={x.startsWith('Launch') ? 'launch' : ''}>{x}</li>)}</ul></li>)}
+      </ol>
+      <ul class="link-row">
+        <li><a href="/delivery/#detailed-scope">Detailed scope</a></li>
+        <li><a href="/delivery/#methodology">Methodology</a></li>
+        <li><a href="/delivery/#timeline">Timeline and milestones</a></li>
+        <li><a href="/delivery/#investment">Investment</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--navy next-chapter-wrap" aria-label="Next chapter">
+    <div class="wrap">
+      <a class="next-chapter" href="/delivery/">
+        <span class="k">02 · Project delivery</span>
+        <span class="t">Explore the delivery plan and investment <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
 </Base>

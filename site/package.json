@@ -8,8 +8,7 @@
     "build": "astro build && node scripts/pdf.cjs",
     "preview": "astro preview",
     "check": "astro check",
-    "build:site": "astro build",
-    "qa": "node scripts/qa.cjs"
+    "build:site": "astro build"
   },
   "dependencies": {
     "@fontsource/raleway": "^5.3.1",

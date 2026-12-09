@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import { meta, expertise, cases, team, whyModel } from '../data/content';
+---
+<Base title="Your project partner" chapter="partner" description="Danielle Jacobson’s experience in energy communication and digital delivery, and the proposed specialist team for the REScoop.eu website revamp.">
+  <section class="chapter-hero" aria-labelledby="ch-title">
+    <div class="wrap grid-ed">
+      <div class="label-col"><p class="chapter-no" aria-hidden="true">03</p></div>
+      <div>
+        <p class="eyebrow">Your project partner</p>
+        <h1 id="ch-title">Bridging energy and digital communication</h1>
+        <p class="lede">I trained as an environmental engineer and energy scientist, then spent years in digital design leadership, and now work in European energy communication. REScoop.eu needs all three: someone who understands the substance, can shape how it is told, and knows how to deliver a website.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <p class="eyebrow">Experience</p>
+      <h2 id="exp-title">Three disciplines, one project</h2>
+      <div class="venn-wrap">
+        <svg class="venn" viewBox="0 0 360 320" role="img" aria-labelledby="venn-t">
+          <title id="venn-t">Three overlapping areas: energy and environmental science, European energy communication, and digital strategy and agency leadership. Where all three meet: the REScoop.eu website.</title>
+          <circle cx="180" cy="110" r="95" fill="#164384" fill-opacity="0.12" stroke="#164384" stroke-width="2" />
+          <circle cx="120" cy="205" r="95" fill="#189bb9" fill-opacity="0.12" stroke="#086ea0" stroke-width="2" />
+          <circle cx="240" cy="205" r="95" fill="#7ebb47" fill-opacity="0.14" stroke="#5a8f2b" stroke-width="2" />
+          <text x="180" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#164384">Energy science</text>
+          <text x="98" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#0c1119">Energy</text>
+          <text x="98" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#0c1119">communication</text>
+          <text x="262" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#0c1119">Digital</text>
+          <text x="262" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#0c1119">delivery</text>
+          <text x="180" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#0c1119">REScoop.eu</text>
+        </svg>
+        <ol class="expertise">
+          {expertise.map((e) => (
+            <li>
+              <h3>{e.title}</h3>
+              <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+              <p class="why">{e.why}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="energy-work" aria-labelledby="cases-title">
+    <div class="wrap">
+      <p class="eyebrow">Selected energy-sector work</p>
+      <h2 id="cases-title">European projects, made understandable</h2>
+      <ul class="cases">
+        {cases.map((c) => (
+          <li class="case">
+            <div><h3>{c.name}</h3><p class="sector">{c.title}</p></div>
+            <dl>
+              <div><dt>Context</dt><dd>{c.context}</dd></div>
+              <div><dt>Challenge</dt><dd>{c.challenge}</dd></div>
+              <div><dt>My contribution</dt><dd>{c.role}</dd></div>
+              <div><dt>Why it matters for REScoop.eu</dt><dd>{c.relevance}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="digital-work" aria-labelledby="dig-title">
+    <div class="wrap grid-ed">
+      <div class="label-col"><p class="eyebrow">Digital and website experience</p></div>
+      <div>
+        <h2 id="dig-title">Running website projects from the inside</h2>
+        <p>As Technical Design Director at BX Studio, I built and led a design department, setting creative direction and running scoping, resourcing and cross-functional delivery across website projects.</p>
+        <div class="cols-2">
+          <ul class="small"><li>Website strategy and scoping for content-heavy sites</li><li>UX and visual design leadership</li><li>Stakeholder coordination and approvals</li></ul>
+          <ul class="small"><li>Design-to-development handoff</li><li>Quality assurance and design fidelity</li><li>Delivery across design, development and client teams</li></ul>
+        </div>
+        <p class="small muted">The delivery practices on the project delivery page come from this experience. I am happy to walk through selected agency projects, and my role in them, at the shortlist conversation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <p class="eyebrow">The proposed team</p>
+      <h2 id="team-title">One accountable partner. Specialist expertise where it matters.</h2>
+      <p>I am the lead contractor and your single point of contact. I contract and coordinate a dedicated team of independent specialists. Their names and availability are confirmed before the final offer, and any replacement is of equivalent experience and agreed with you.</p>
+      <div class="org">
+        <div class="org-lead">
+          <span class="chip chip--custom">{team[0].status}</span>
+          <h3>{team[0].who}</h3>
+          <p class="org-role">{team[0].role}</p>
+          <ul>{team[0].does.map((d) => <li>{d}</li>)}</ul>
+        </div>
+        <ul class="org-team">
+          {team.slice(1).map((t) => (
+            <li>
+              <h3>{t.role}</h3>
+              <p class="org-status">{t.who} · {t.status}</p>
+              <ul>{t.does.map((d) => <li>{d}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="why" aria-labelledby="why-title">
+    <div class="wrap grid-ed">
+      <div class="label-col"><p class="eyebrow">Why this model</p></div>
+      <div>
+        <h2 id="why-title">Right-sized for REScoop.eu</h2>
+        <dl class="why-list">
+          {whyModel.map((w) => <div><dt>{w.title}</dt><dd>{w.text}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy" id="closing" aria-labelledby="close-title">
+    <div class="wrap closing">
+      <div>
+        <p class="eyebrow">A closing note</p>
+        <h2 id="close-title">Thank you for reading</h2>
+        <p class="lede">Community energy is people deciding together how their energy is made and shared. I would be glad to bring what I know about energy, communication and digital delivery to the federation that represents them, and to make a website your team enjoys running.</p>
+        <p class="signature">{meta.author}</p>
+        <p class="chapter-links"><a href="/delivery/#detailed-scope">Proposed scope</a> <a href="/delivery/#timeline">Timeline</a> <a href="/delivery/#investment">Investment</a> <a href="/proposal-danielle-jacobson-rescoop.pdf" download>Printable proposal (PDF)</a></p>
+      </div>
+      <div class="contact-card">
+        <dl>
+          <div><dt>Lead contractor</dt><dd>{meta.author}</dd></div>
+          <div><dt>Based in</dt><dd>{meta.contact.location}</dd></div>
+          {meta.contact.email
+            ? <div><dt>Email</dt><dd><a href={`mailto:${meta.contact.email}`}>{meta.contact.email}</a></dd></div>
+            : <div><dt>Contact</dt><dd>See the covering email for contact details</dd></div>}
+          {meta.contact.phone && <div><dt>Phone</dt><dd>{meta.contact.phone}</dd></div>}
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>

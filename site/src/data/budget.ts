@@ -7,62 +7,62 @@ export interface Phase { id: string; title: string; lines: Line[] }
 export const phases: Phase[] = [
   {
     id: 'p1',
-    title: 'Discovery and preparatory assessment',
+    title: 'Discovery and strategy',
     lines: [
-      { label: 'Kickoffs, access and technical alignment', amount: 500, rfpPrep: true, detail: 'Functional and creative kickoffs' },
+      { label: 'Functional and creative kickoffs', amount: 450 },
       { label: 'Stakeholder interviews', amount: 600, rfpPrep: true, detail: 'Up to five interviews' },
-      { label: 'UX and site assessment', amount: 650, rfpPrep: true, detail: 'Including accessibility baseline' },
-      { label: 'Analytics and GDPR consent assessment', amount: 300, rfpPrep: true },
-      { label: 'SEO baseline', amount: 300, rfpPrep: true },
-      { label: 'Audience mapping', amount: 600, rfpPrep: true },
-      { label: 'Content and technical (Craft) assessment', amount: 950, rfpPrep: true },
+      { label: 'Existing website and UX assessment', amount: 600, rfpPrep: true, detail: 'Including an accessibility baseline' },
+      { label: 'Analytics assessment', amount: 250, rfpPrep: true, detail: 'Including consent and tracking review' },
+      { label: 'SEO assessment', amount: 300, rfpPrep: true },
+      { label: 'Audience mapping', amount: 550, rfpPrep: true },
+      { label: 'Content assessment', amount: 450, rfpPrep: true },
+      { label: 'Technical assessment', amount: 650, rfpPrep: true, detail: 'Craft codebase, plugins and integrations' },
     ],
   },
   {
     id: 'p2',
-    title: 'Architecture and content',
+    title: 'Architecture, UX and content',
     lines: [
-      { label: 'Information architecture and user journeys', amount: 1550 },
-      { label: 'Page UX wireframes and English copy', amount: 4100, detail: '10 priority pages, 4 listing introductions, template labels' },
-      { label: 'Members’ space IA, copy and Odoo handoff', amount: 600 },
+      { label: 'Information architecture and user journeys', amount: 1500 },
+      { label: 'Individual page UX and wireframing', amount: 2000 },
+      { label: 'English copywriting and editorial development', amount: 1900 },
+      { label: 'Members’ space UX and Odoo handoff', amount: 550 },
     ],
   },
   {
     id: 'p3',
-    title: 'Design',
-    lines: [{ label: 'Responsive UI design and developer handoff', amount: 7700, detail: 'Homepage with two hero rounds, then three batches' }],
+    title: 'Creative direction and design',
+    lines: [{ label: 'Creative direction and visual design', amount: 7400, detail: 'Two hero rounds, homepage, three further batches, handoff' }],
   },
   {
     id: 'p4',
-    title: 'Craft implementation',
+    title: 'Craft CMS development',
     lines: [
-      { label: 'Craft front end and template implementation', amount: 8700 },
-      { label: 'Adaptation of existing functionality', amount: 2250, detail: 'Filters, map, forms, search, newsletter, Policy Tracker' },
-      { label: 'Content carry-forward and validation', amount: 3450, detail: 'Model adaptations, priority-page population, record checks' },
+      { label: 'Craft CMS development', amount: 8300, detail: 'Staging, front end, templates, flexible editorial template' },
+      { label: 'Existing functionality adaptation', amount: 2150, detail: 'Map, directory, filters, forms, search, newsletter, Policy Tracker' },
+      { label: 'CMS adaptation and content validation', amount: 3250 },
     ],
   },
   {
     id: 'p5',
-    title: 'Quality and launch',
+    title: 'Quality, launch and handover',
     lines: [
-      { label: 'QA, accessibility testing, SEO redirects and consent', amount: 3400 },
-      { label: 'Launch, editor training and handover', amount: 950 },
+      { label: 'Accessibility, SEO and quality assurance', amount: 3200, detail: 'Including redirects, consent and acceptance support' },
+      { label: 'Launch and handover', amount: 900, detail: 'Deployment, editor guidance, stabilisation' },
     ],
   },
   {
     id: 'p6',
     title: 'Project management',
-    lines: [{ label: 'Project management across all phases', amount: 3400, detail: 'Client lead plus development PM for the build' }],
+    lines: [{ label: 'Project management', amount: 3500, detail: 'Client lead throughout; development PM during the build' }],
   },
 ];
 
 export const subtotal = (p: Phase) => p.lines.reduce((s, l) => s + l.amount, 0);
 export const total = phases.reduce((s, p) => s + subtotal(p), 0);
-export const CEILING = 40000;
+export const FEE = 38500;
 
-if (total !== CEILING) {
-  throw new Error(`Budget total ${total} does not equal the proposed fee ${CEILING}`);
-}
+if (total !== FEE) throw new Error(`Budget total ${total} does not equal the proposed fee ${FEE}`);
 
 export const eur = (n: number) => '€' + n.toLocaleString('en-GB');
 export const pct = (n: number) => Math.round((n / total) * 1000) / 10 + '%';
