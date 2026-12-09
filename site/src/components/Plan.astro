@@ -49,7 +49,7 @@ const gateLines = Math.max(1, lines.length);
           </p>
           <div class="pl-track" aria-hidden="true">
             {row.segs.map((s) => <span class={`pl-seg pl-seg--${s.style ?? 'solid'}`} style={`left:${r(at(s.start))}%;width:${r(endAt(s.end) - at(s.start))}%;--c:${s.color}`}></span>)}
-            {(row.notches ?? []).map((n) => <span class="pl-notch" style={`left:${r(mid(n))}%`}></span>)}
+            {(row.notches ?? []).filter((n) => n !== row.segs[row.segs.length - 1].end).map((n) => <span class="pl-notch" style={`left:${r(mid(n))}%`}></span>)}
             {(row.ticks ?? []).map((n) => <span class="pl-tick" style={`left:${r(mid(n))}%`}></span>)}
           </div>
         </li>

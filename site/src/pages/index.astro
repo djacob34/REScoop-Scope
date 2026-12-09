@@ -67,6 +67,7 @@ if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
       <p class="text lead found-s">inventoried in December. Four templates carry {big} of them; ten are designed individually. The {count(16)} Policy Tracker records could not be inspected: robots.txt excludes them.</p>
     </div>
     <Band
+      labelScale={0.68}
       label={`The ${rows.length} pages by proposed template`}
       segs={[
         { label: 'Editorial detail', value: count(6), color: 'var(--navy)' },
@@ -165,5 +166,6 @@ if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
     .letter-tx { padding: 28px 20px 32px; }
     .letter-tx p { font-size: 19px; }
   }
-  @media (max-width: 700px) { .cover-fee { margin-top: 28px; } .cover-plan { margin-top: 32px; } .found-head + .band { margin-top: 28px; } }
+  @media (max-width: 1200px) { .irow .ti { font-size: 24px; } }
+  @media (max-width: 700px) { .found-fig .unit { display: inline-block; margin: 0 0 0 10px; } .cover-fee { margin-top: 28px; } .cover-plan { margin-top: 32px; } .found-head + .band { margin-top: 28px; } }
 </style>

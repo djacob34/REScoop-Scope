@@ -135,7 +135,7 @@ export const batches = [
   {
     id: 'B1', name: 'Homepage', gate: true,
     wire: '25–26 Jan', design: '25 Jan – 8 Feb', approval: '10 Feb',
-    scope: ['Individual UX', 'Wireframe and copy together', 'Two rounds of hero directions', 'Full responsive homepage'],
+    scope: ['Homepage'],
     focus: 'The creative approval gate. Its visual language guides every later batch.',
   },
   {

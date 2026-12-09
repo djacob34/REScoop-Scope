@@ -59,7 +59,7 @@ const practices = [
   <section class="wrap g sec" id="templates" aria-labelledby="s22">
     <div class="marg"><h2 id="s22" class="folio"><span class="fn">2.2</span>Templates and modules</h2></div>
     <div class="text">
-      <p>The ten priority pages share one flexible template in Craft, but each gets its own goals, hierarchy, wireframe, copy and composition. We expect about 25 reusable modules; that is an estimate, not a cap, and the final set comes from the approved designs. Likely modules: {moduleExamples.join(', ').toLowerCase()}.</p>
+      <p>The ten priority pages share one flexible template in Craft, but each gets its own goals, hierarchy, wireframe, copy and composition. We expect about 25 reusable modules; the final set follows the approved designs. Likely modules: {moduleExamples.join(', ').toLowerCase()}.</p>
     </div>
   </section>
 
@@ -69,7 +69,7 @@ const practices = [
       <p class="note">Backend details are confirmed in the technical assessment, 11–15 January. New standalone applications and replacement engines are not included.</p>
     </div>
     <div class="main">
-      <p class="h2 measure">There is no full migration. The developer adapts a copy of your installation on staging, then validates every template, tool and content type before deployment.</p>
+      <p class="h2 measure">The developer adapts a copy of your Craft installation on staging and validates every template, tool and content type before deployment.</p>
       <ol class="nlist cols-2 small t-steps">{techSteps.map((s) => <li>{s}</li>)}</ol>
       <table class="table t-tools">
         <caption>Existing functionality</caption>
@@ -114,7 +114,7 @@ const practices = [
     <div class="marg">
       <h2 id="s26" class="folio"><span class="fn">2.6</span>Timeline</h2>
       <p class="note">Sara Tachelet is the main contact while Óscar Güell is on leave, January to mid-February.</p>
-      <p class="note">If an approval slips, later dates move; the approval is not skipped.</p>
+      <p class="note">If an approval slips, later dates move with it.</p>
     </div>
     <div class="main"><Timeline /></div>
   </section>
@@ -125,7 +125,7 @@ const practices = [
       <p class="note">Practices from my agency work, adapted to the size of this project. BX Studio is not part of this offer.</p>
     </div>
     <div class="main">
-      <p class="text-in">I lead the client relationship and the design phase. A development project manager coordinates the build and reports to me. You deal with one contractor throughout.</p>
+      <p class="text-in">I lead the client relationship and the design phase. A development project manager coordinates the build and reports to me.</p>
       <ol class="nlist cols-2 small">{practices.map((p) => <li>{p}</li>)}</ol>
     </div>
   </section>
@@ -236,6 +236,8 @@ const practices = [
   .t-tools th[scope='row'] { white-space: nowrap; }
   .g2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gut); }
   .t-batches td.soft { font-size: 15px; }
+  .t-batches th, .t-batches td { padding-right: 24px; }
+  .t-batches th:last-child, .t-batches td:last-child { padding-right: 0; }
   .nowrap { white-space: nowrap; }
   .inv-terms { list-style: none; margin-top: 18px; }
   .inv-terms li + li { margin-top: 8px; }
@@ -247,7 +249,7 @@ const practices = [
   .inv thead + tbody .inv-ph th { padding-top: 16px; }
   .inv .inv-sub th, .inv .inv-sub td { border-top: 1px solid var(--navy); font-weight: 600; padding-top: 8px; }
   .inv .inv-total th, .inv .inv-total td { border-top: 2px solid var(--navy); font-size: 22px; font-weight: 700; color: var(--navy); padding-top: 14px; }
-  .inv .inv-total th { padding-left: 0; }
+  .inv .inv-total th { padding-left: 0; text-align: left; }
   .inv sup { color: var(--navy); font-weight: 700; margin-left: 2px; }
   .inv-foot { margin-top: 16px; }
   @media (max-width: 1200px) { .d-cover-a { grid-column: 1 / 13; } .d-toc { grid-column: 1 / 13; margin-top: 32px; } }

@@ -22,6 +22,8 @@ const career = [
   { name: 'BX Studio', role: 'Project Manager to Technical Design Director', dates: 'Jul 2022 – Feb 2026', a: x(2022, 7), b: x(2026, 2), kind: 'navy' },
   { name: 'New Energy Coalition', role: 'Science Communication Officer', dates: 'Mar 2024 – present', a: x(2024, 3), b: 100, kind: 'open' },
 ];
+const keepCase = /^(English|Craft|Odoo|UX|UI|CMS|SEO|QA)\b/;
+const sentence = (xs: string[]) => xs.map((d, i) => (i === 0 || keepCase.test(d) ? d : d[0].toLowerCase() + d.slice(1))).join(', ') + '.';
 const years = [2021, 2022, 2023, 2024, 2025, 2026];
 ---
 <Base title="Your project partner" chapter="partner" description="Danielle Jacobson’s experience in energy communication and website delivery, and the roles on the REScoop.eu project team.">
@@ -122,13 +124,13 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
             <div class="tm-t">
               <h3 class="tm-role">{m.role}</h3>
               {m.status && <p class="tm-st">{m.who}, {m.status.toLowerCase()}</p>}
-              <p class="tm-does">{m.does.join(', ')}.</p>
+              <p class="tm-does">{sentence(m.does)}</p>
             </div>
-            <p class="tm-ph"><span class="visually-hidden">Works on: {roleMarks[i].map((c) => phaseNames[c]).join(', ')}</span>{Object.values(P).map((c) => <span class={`tm-m${roleMarks[i].includes(c) ? '' : ' is-off'}`} style={roleMarks[i].includes(c) ? `background:${c}` : undefined} aria-hidden="true"></span>)}</p>
+            <p class="tm-ph"><span class="visually-hidden">Works on: {roleMarks[i].map((c) => phaseNames[c]).join(', ')}</span>{roleMarks[i].map((c) => <span class="tm-m" style={`background:${c}`} aria-hidden="true"></span>)}</p>
           </li>
         ))}
       </ol>
-      <p class="note tm-key" aria-hidden="true">Marks, left to right: discovery, structure and copy, design, Craft build, testing and launch.</p>
+      <p class="note tm-key" aria-hidden="true">Marks show the phases each role works in, in phase colours: discovery, structure and copy, design, Craft build, testing and launch.</p>
     </div>
   </section>
 
@@ -192,9 +194,8 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
   .tm-role { font-size: 24px; font-weight: 300; color: var(--navy); line-height: 1.2; }
   .tm-st { font-size: 15px; font-weight: 600; margin-top: 4px; }
   .tm-does { font-size: 15px; color: var(--soft); margin-top: 4px; max-width: 60ch; }
-  .tm-ph { display: flex; gap: 4px; }
+  .tm-ph { display: flex; gap: 4px; justify-content: flex-end; min-width: 86px; }
   .tm-m { width: 14px; height: 6px; display: block; }
-  .tm-m.is-off { background: var(--mist); }
   .tm-key { margin-top: 32px; }
   .p-close { padding-block: 96px; }
   .p-close-t { font-size: 22px; line-height: 1.45; font-weight: 500; }
