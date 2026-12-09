@@ -54,7 +54,8 @@
 
   /* Partner page images */
   .p-banner { max-height: 300px; margin-bottom: 24px !important; }
-  .h2m img { max-height: 300px; width: auto; }
+  .h2m img { max-height: 300px; width: auto !important; max-width: 100%; }
+  .h2m-r img { width: 100% !important; height: 300px !important; object-fit: cover; object-position: top; }
   .bx img { width: auto !important; max-width: 100% !important; max-height: 320px; }
   .ws img { width: auto !important; max-width: 100% !important; max-height: 360px; }
   .ws-wide img { max-height: 220px; }
