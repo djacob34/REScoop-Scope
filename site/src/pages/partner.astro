@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { team, links } from '../data/content';
 import { PHASE } from '../data/timeline';
+import WorkTogether from '../components/WorkTogether.astro';
 
 const P = PHASE;
 const phaseNames: Record<string, string> = { [P.discovery]: 'discovery', [P.structure]: 'structure and copy', [P.design]: 'design', [P.build]: 'Craft build', [P.launch]: 'testing and launch' };
@@ -97,6 +98,57 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
     </article>
   </section>
 
+  <section class="wrap sec--l" aria-labelledby="ws-h">
+    <div class="g">
+      <div class="marg"><h2 id="ws-h" class="folio">Work samples</h2><p class="note">One sample from each project. Both are interactive formats of the kind the new rescoop.eu could use to explain community energy.</p></div>
+      <div class="main">
+
+        <article class="ws" aria-labelledby="ws1">
+          <p class="ws-tag">NESSIE · New Energy Forum, June 2026</p>
+          <h3 id="ws1" class="ws-name">Can Ameland run out of installers? A live simulation</h3>
+          <div class="ws-grid">
+            <figure class="ws-card">
+              <img src="/img/nessie-sim-role-card.jpg" width="777" height="1100" loading="lazy" alt="Role card for Gemeente Ameland: three options, A push for speed, B go phase by phase, C set up an energy education centre, with a QR code to vote by phone" />
+              <figcaption>Role card, one of five</figcaption>
+            </figure>
+            <div class="ws-tx">
+              <h4>What I did</h4>
+              <p>Designed a 30-minute simulation: can Ameland fit batteries in 600 homes before it runs out of skilled people? The audience played five real organisations, each choosing one of three options on their phones. I built the voting tool, which combined the five choices into one of five outcomes.</p>
+              <h4>Why</h4>
+              <p>A skills system only works when every part fits. Playing it out lets a room feel that, instead of hearing it in a talk.</p>
+              <h4>Impact</h4>
+              <p>Only one combination reached “The Island Works”: 570 of 600 homes done with a local workforce. Representatives of all five organisations facilitated their own role.</p>
+            </div>
+          </div>
+          <figure class="ws-wide">
+            <img src="/img/nessie-sim-ameland-map.jpg" width="2000" height="752" loading="lazy" alt="Illustrated map of Ameland with its villages, the municipal office, the solar park and the harbour" />
+            <figcaption>Ameland map used on the screen during the simulation</figcaption>
+          </figure>
+        </article>
+
+        <article class="ws" aria-labelledby="ws2">
+          <p class="ws-tag">InCUBE · REHVA Brussels Summit, November 2026</p>
+          <h3 id="ws2" class="ws-name">From policy to practice: a live Q&amp;A at the EESC</h3>
+          <div class="ws-grid ws-grid--two">
+            <div class="ws-pair">
+              <figure><img src="/img/incube-rehva-poster.jpg" width="781" height="1100" loading="lazy" alt="Session poster: From Policy to Practice, with the Trento, Groningen and Zaragoza demo sites and the programme" /><figcaption>Session poster</figcaption></figure>
+              <figure><img src="/img/incube-rehva-moderator.jpg" width="880" height="1100" loading="lazy" alt="Speaker card: Danielle Jacobson, discussion moderator, New Energy Coalition" /><figcaption>Moderator card</figcaption></figure>
+            </div>
+            <div class="ws-tx">
+              <h4>What I did</h4>
+              <p>InCUBE led Session III of the REHVA Brussels Summit at the European Economic and Social Committee. After talks from the Trento, Groningen and Zaragoza demo sites, I ran the open floor with a live Q&amp;A tool I built: attendees scanned a QR code to send questions and vote Agree or Disagree on statements, shown live on the main screen.</p>
+              <h4>Why</h4>
+              <p>Policy audiences hear many presentations. Direct questions to the people running real renovation sites make the lessons usable for policy.</p>
+              <h4>Impact</h4>
+              <p>The closing session became a dialogue: policymakers questioned the demo-site teams directly and tested statements with live votes.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
   <section class="wrap g sec--l" aria-labelledby="s34">
     <div class="marg">
       <h2 id="s34" class="folio"><span class="fn">3.4</span>Website projects at BX Studio</h2>
@@ -177,8 +229,9 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
   <section class="navy p-close" aria-label="Closing">
     <div class="wrap g">
       <div class="text">
-        <p class="p-close-t">I work inside European energy projects every day, and I have run website projects to fixed dates for four years. You would work with me from kickoff to launch. I would be glad to present this proposal in person.</p>
-        <p class="p-sig">Danielle Jacobson<br /><span>Contact details are in the covering email.</span></p>
+        <p class="p-close-t">I work inside European energy projects every day, and I have run website projects for clients big and small for six years. You would work with me from kickoff to launch. I would be glad to present this proposal in person.</p>
+        <p class="p-sig">Danielle Jacobson<br /><span>Science Communication Specialist</span></p>
+        <div class="p-cta"><WorkTogether dark lead="Tell me what you think of the proposal, or ask for a call to go through it." /></div>
       </div>
     </div>
   </section>
@@ -192,6 +245,21 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
 </Base>
 
 <style>
+  .ws + .ws { margin-top: 96px; padding-top: 48px; border-top: 1px solid var(--mist); }
+  .ws-tag { font-size: 14px; font-weight: 600; color: var(--soft); }
+  .ws-name { margin-top: 6px; font-size: 26px; font-weight: 300; color: var(--navy); line-height: 1.25; }
+  .ws-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--gut); margin-top: 28px; align-items: start; }
+  .ws-grid--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ws-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ws img { display: block; width: 100%; height: auto; border: 1px solid var(--mist); }
+  .ws figcaption { margin-top: 8px; font-size: 13px; color: var(--soft); }
+  .ws-tx h4 { font-size: 13px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .06em; }
+  .ws-tx h4 + p { margin-top: 6px; }
+  .ws-tx p + h4 { margin-top: 20px; }
+  .ws-tx p { font-size: 16px; }
+  .ws-wide { margin-top: 32px; }
+  .p-cta { margin-top: 48px; }
+  @media (max-width: 900px) { .ws-grid, .ws-grid--two { grid-template-columns: 1fr; row-gap: 28px; } .ws-card { max-width: 360px; } }
   .p-role { margin-top: 8px; font-size: 18px; font-weight: 600; color: var(--soft); }
   .p-cover { align-items: start; }
   .p-portrait { grid-column: 1 / 5; width: 100%; max-width: 320px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; }

@@ -34,6 +34,9 @@
   .am-t td, .am-t th { padding-block: 1.5mm !important; }
   .pa-svg { max-height: 85mm; width: auto !important; }
   .p-close { padding-block: 6mm !important; break-inside: avoid; }
+  .ws-card img, .ws-pair img { width: auto !important; max-width: 100% !important; max-height: 75mm; }
+  .ws + .ws { margin-top: 8mm; padding-top: 6mm; }
+  .ws { break-inside: avoid; }
   .site-footer { background: #fff; color: #4a5d80; padding-block: 4mm; }
   .site-footer a { color: #164384; }
   a { color: inherit; text-decoration: none; }

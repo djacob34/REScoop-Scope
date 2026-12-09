@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import WorkTogether from '../components/WorkTogether.astro';
 import Plan from '../components/Plan.astro';
 import Band from '../components/Band.astro';
 import AudienceMatrix from '../components/diagrams/AudienceMatrix.astro';
@@ -157,6 +158,8 @@ if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summa
       </div>
     </div>
   </section>
+
+  <section class="wrap g sec" aria-label="Work together"><div class="main"><WorkTogether /></div></section>
 
   <nav class="wrap sec" aria-label="Continue reading">
     <ol class="onward">

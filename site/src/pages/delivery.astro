@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import WorkTogether from '../components/WorkTogether.astro';
 import ScopeExplorer from '../components/ScopeExplorer.astro';
 import Band from '../components/Band.astro';
 import Timeline from '../components/Timeline.astro';
@@ -110,7 +111,7 @@ const practices = [
     <div class="marg">
       <h2 id="s26" class="folio"><span class="fn">2.6</span>Timeline</h2>
       <p class="note">Sara Tachelet is the main contact while Óscar Güell is on leave, January to mid-February.</p>
-      <p class="note">Timelines are provisional and depend on the final scope and the kickoff date. Weeks are counted from kickoff; calendar dates are set at kickoff. Feedback is due within 24 hours of each presentation; any delay moves the following weeks day for day.</p>
+      <p class="note">Timelines are provisional and depend on the final scope and the kickoff date. Weeks are counted from kickoff; calendar dates are set after kickoff. Feedback is due within 24 hours of each presentation; any delay moves the following weeks day for day.</p>
     </div>
     <div class="main"><Timeline /></div>
   </section>
@@ -204,6 +205,8 @@ const practices = [
       </ol>
     </div>
   </section>
+
+  <section class="wrap g sec" aria-label="Work together"><div class="main"><WorkTogether lead="Questions about the scope, plan or fee? I am happy to go through any part of it with you." /></div></section>
 
   <nav class="wrap sec" aria-label="Continue reading">
     <ol class="onward">
