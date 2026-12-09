@@ -95,11 +95,11 @@ export const lanes: Lane[] = [
     title: 'Content validation, QA and acceptance',
     bars: [
       { label: 'CMS adaptation, content validation and QA', start: '2027-03-22', end: '2027-04-09', kind: 'phase', short: 'Validation and QA' },
-      { label: 'Client acceptance testing', start: '2027-04-12', end: '2027-04-16', kind: 'review', short: '' },
+      { label: 'Client user acceptance testing', start: '2027-04-12', end: '2027-04-16', kind: 'review', short: '' },
     ],
     milestones: [
-      { label: 'Staging ready for client acceptance', date: '2027-04-09', key: true },
-      { label: 'Client acceptance', date: '2027-04-16', gate: true, key: true },
+      { label: 'Staging ready for client user acceptance testing', date: '2027-04-09', key: true },
+      { label: 'Client user acceptance testing complete', date: '2027-04-16', gate: true, key: true },
     ],
   },
   {
@@ -120,7 +120,7 @@ export const lanes: Lane[] = [
     bars: [{ label: 'Members’ space UX and key copy, with the Odoo contractor', start: '2027-03-08', end: '2027-03-26', kind: 'odoo', short: 'UX and copy' }],
     milestones: [
       { label: 'Members’ space UX and key copy handoff', date: '2027-03-26', key: true },
-      { label: 'Public website connection verified', date: '2027-04-14', note: 'During client acceptance; date to agree with the Odoo contractor' },
+      { label: 'Public website connection verified', date: '2027-04-14', note: 'During client user acceptance testing; date to agree with the Odoo contractor' },
     ],
   },
   {
@@ -225,7 +225,7 @@ export const coverPlan: { rows: PlanRow[]; gates: PlanGate[] } = {
     { date: '2027-02-10', label: 'Homepage design approved', row: 2 },
     { date: '2027-02-11', label: 'All wireframes and copy approved', row: 1 },
     { date: '2027-03-02', label: 'All designs approved', row: 2 },
-    { date: '2027-04-16', label: 'Client acceptance', row: 4 },
+    { date: '2027-04-16', label: 'Client user acceptance testing complete', row: 4 },
     { date: '2027-04-23', label: 'Launch', row: 4, strong: true },
   ],
 };
@@ -241,7 +241,7 @@ export const fullPlan: { rows: PlanRow[]; gates: PlanGate[] } = {
     { label: 'Craft technical assessment', role: 'Craft developer', segs: [{ start: '2027-01-25', end: '2027-02-11', color: PHASE.build, style: 'outline' }] },
     { label: 'Craft development', role: 'Craft developer, development PM', segs: [{ start: '2027-02-15', end: '2027-03-26', color: PHASE.build }] },
     { label: 'Members’ space UX and key copy, with the Odoo contractor', role: 'UX specialist, Danielle', segs: [{ start: '2027-03-08', end: '2027-03-26', color: PHASE.structure, style: 'thin' }] },
-    { label: 'Testing and acceptance', role: 'Whole team', segs: [{ start: '2027-03-22', end: '2027-04-16', color: PHASE.launch }] },
+    { label: 'Testing and user acceptance', role: 'Whole team', segs: [{ start: '2027-03-22', end: '2027-04-16', color: PHASE.launch }] },
     { label: 'Launch and stabilisation', role: 'Whole team', segs: [{ start: '2027-04-19', end: '2027-04-23', color: PHASE.launch }, { start: '2027-04-26', end: '2027-04-30', color: PHASE.launch, style: 'outline' }] },
   ],
   gates: [
@@ -251,7 +251,7 @@ export const fullPlan: { rows: PlanRow[]; gates: PlanGate[] } = {
     { date: '2027-02-11', label: 'All wireframes and copy approved', row: 2 },
     { date: '2027-03-02', label: 'All designs approved', row: 4 },
     { date: '2027-03-26', label: 'Members’ space handoff', row: 7 },
-    { date: '2027-04-16', label: 'Client acceptance', row: 8 },
+    { date: '2027-04-16', label: 'Client user acceptance testing complete', row: 8 },
     { date: '2027-04-23', label: 'Launch', row: 9, strong: true },
   ],
 };

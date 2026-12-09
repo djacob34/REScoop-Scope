@@ -44,7 +44,7 @@ export const workstreams = [
   { id: 'design', title: 'Creative direction and visual design', items: ['Two visual design directions for the homepage', 'Homepage-first creative approval', 'Individually designed priority pages', 'Responsive templates and shared patterns', 'Developer-ready handoff'] },
   { id: 'craft', title: 'Craft CMS development', items: ['Technical discovery and staging', 'Responsive front end and templates', 'Flexible editorial template', 'Adaptation of existing functionality', 'CMS adaptation and content validation'] },
   { id: 'members', title: 'Members’ space UX and handoff', items: ['Information architecture and flows', 'Copy for entry points and key screens', 'Public entry points', 'Early collaboration and handoff to the Odoo contractor'], note: 'Odoo product development stays with your contractor.' },
-  { id: 'launch', title: 'Testing, launch and handover', items: ['Accessibility and responsive QA', 'Regression and content validation', 'SEO, redirects, consent and analytics', 'Client acceptance testing', 'Editorial guidance, launch and stabilisation'] },
+  { id: 'launch', title: 'Testing, launch and handover', items: ['Accessibility and responsive QA', 'Regression and content validation', 'SEO, redirects, consent and analytics', 'Client user acceptance testing', 'Editorial guidance, launch and stabilisation'] },
 ];
 
 export const retainEvolveValidate = {
@@ -124,12 +124,12 @@ export const pmPractices = [
   'Structured developer handoff',
   'Parallel design and development',
   'Internal QA and design fidelity review',
-  'Client acceptance testing and launch readiness check',
+  'Client user acceptance testing and launch readiness check',
 ];
 
 export const pmBenefits = ['Less duplicated work', 'Clear accountability', 'Risks surface early', 'Progress you can see', 'Fewer approval cycles', 'A smoother design-to-build transition'];
 
-export const qaSteps = ['Internal functional testing', 'Responsive and cross-browser testing', 'Design fidelity review', 'Accessibility testing against WCAG 2.2 AA', 'Regression testing of existing tools', 'Content and asset validation', 'SEO and redirect checks', 'Consent and analytics checks', 'Client acceptance testing', 'Editorial guide for the CMS', 'Launch readiness checklist', 'Deployment and stabilisation'];
+export const qaSteps = ['Internal functional testing', 'Responsive and cross-browser testing', 'Design fidelity review', 'Accessibility testing against WCAG 2.2 AA', 'Regression testing of existing tools', 'Content and asset validation', 'SEO and redirect checks', 'Consent and analytics checks', 'Client user acceptance testing', 'Editorial guide for the CMS', 'Launch readiness checklist', 'Deployment and stabilisation'];
 
 export const assumptions = [
   'Access to the Craft repository, database, assets and environments in week one',

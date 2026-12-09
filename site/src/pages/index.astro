@@ -22,7 +22,7 @@ const scope = [
   { id: 'p2', what: 'Sitemap and journeys, wireframes and copy in four batches, members’ space UX and key copy', weeks: 'Weeks 2–12', c: PHASE.structure },
   { id: 'p3', what: 'Two visual design directions for the homepage, then three batches of page designs', weeks: 'Weeks 4–9', c: PHASE.design },
   { id: 'p4', what: 'Technical assessment, templates, the component library, existing tools, content validation', weeks: 'Weeks 4–12', c: PHASE.build },
-  { id: 'p5', what: 'Accessibility, SEO and redirects, client acceptance, launch, stabilisation', weeks: 'Weeks 12–17', c: PHASE.launch },
+  { id: 'p5', what: 'Accessibility, SEO and redirects, client user acceptance testing, launch, stabilisation', weeks: 'Weeks 12–17', c: PHASE.launch },
   { id: 'p6', what: 'Danielle throughout; a development project manager during the build', weeks: 'Throughout', c: '' },
 ].map((x) => { const p = phases.find((ph) => ph.id === x.id)!; return { ...x, title: p.title, fee: subtotal(p) }; });
 if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summary does not sum to the fee');
