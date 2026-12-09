@@ -53,6 +53,7 @@ const practices = [
     <div class="marg">
       <h2 id="s21" class="folio"><span class="fn">2.1</span>Page inventory</h2>
       <p class="note">Inventoried from the public site in December 2026. Not counted: 436 supporting routes (pagination, filter states, redirects) and about 1,100 structured records shown inside listings, such as network members and EU projects. They stay in Craft and are validated, not redesigned one by one.</p>
+      <p class="note">The Policy Tracker is excluded from crawling in robots.txt, so its pages were counted from the sitemap and reviewed by hand: an overview page with an interactive country map, and child pages for each country and topic with a traffic-light rating and summary.</p>
       <p class="note">Templates are proposals, confirmed at sitemap approval in week 3.</p>
     </div>
     <div class="main"><ScopeExplorer /></div>
@@ -76,8 +77,8 @@ const practices = [
       <div class="t-arch"><Architecture /></div>
       <table class="table t-tools">
         <caption>Existing functionality</caption>
-        <thead><tr><th scope="col">Tool</th><th scope="col">Treatment</th><th scope="col">Evidence so far</th></tr></thead>
-        <tbody>{tools.map((t) => <tr><th scope="row"><strong>{t.name}</strong></th><td>{t.plan}</td><td class="soft">{t.basis}</td></tr>)}</tbody>
+        <thead><tr><th scope="col">Tool</th><th scope="col">What it does today</th><th scope="col">What we do</th></tr></thead>
+        <tbody>{tools.map((t) => <tr><th scope="row"><strong>{t.name}</strong></th><td class="soft">{t.basis}</td><td>{t.plan}</td></tr>)}</tbody>
       </table>
     </div>
   </section>

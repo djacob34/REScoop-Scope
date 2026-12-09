@@ -70,7 +70,7 @@ export const families: Record<number, { name: string; group: 'Priority pages' | 
   13: { name: 'Search and results', group: 'Functional and utility', batch: 'B4', treatment: 'Existing search retained; results and empty states redesigned' },
   14: { name: 'Forms', group: 'Functional and utility', batch: 'B4', treatment: 'Formie retained; fields, errors, consent and success states redesigned' },
   15: { name: 'Login and members’ entry', group: 'Functional and utility', batch: 'B4', treatment: 'Public entry to the Odoo members’ space' },
-  16: { name: 'Policy Tracker', group: 'Functional and utility', batch: 'B4', treatment: 'Overview page and country child pages; content and functionality kept, refreshed in the new identity' },
+  16: { name: 'Policy Tracker', group: 'Functional and utility', batch: 'B4', treatment: 'Overview page with interactive map; country and topic child pages with traffic-light ratings. Content and functionality kept, refreshed in the new identity' },
   17: { name: 'Legal and 404', group: 'Functional and utility', batch: 'B4', treatment: 'Utility layout; legal text carried forward; new 404' },
 };
 
@@ -86,14 +86,14 @@ export const treatmentLabels: Record<string, string> = {
 export const moduleExamples = ['Editorial hero', 'Rich text', 'Image and text', 'Call to action', 'Resource links', 'Statistics', 'Diagram', 'Process visual', 'Data presentation', 'Interactive information module', 'Accordion and tabs', 'Related content', 'Downloads'];
 
 export const tools = [
-  { name: 'Network map (Mapbox)', plan: 'Retain, adapt and restyle', basis: 'Dedicated map view in public HTML; Mapbox named in the original agency’s case study' },
-  { name: 'Network directory', plan: 'Retain filtering and structured records', basis: 'Country and activity filters on a custom Craft endpoint' },
-  { name: 'Publications (Toolbox)', plan: 'Retain filtering and associated downloads', basis: 'Four filters; multiple and multilingual downloads' },
-  { name: 'EU projects', plan: 'Retain collection and filtering', basis: 'Status filter on a custom Craft endpoint' },
-  { name: 'Policy Tracker', plan: 'Retain content and functionality; restyle', basis: 'Overview page with a child page per country; confirmed in the technical assessment' },
+  { name: 'Network map (Mapbox)', plan: 'Retain, adapt and restyle', basis: 'Full-screen map of the network’s members, with a popup for each' },
+  { name: 'Network directory', plan: 'Retain filtering and structured records', basis: 'List of members, filterable by country and activity' },
+  { name: 'Publications (Toolbox)', plan: 'Retain filtering and associated downloads', basis: 'Library with four filters; publications can have several downloads and languages' },
+  { name: 'EU projects', plan: 'Retain collection and filtering', basis: 'Project list, filterable by status (ongoing or completed)' },
+  { name: 'Policy Tracker', plan: 'Retain content and functionality; restyle', basis: 'Interactive country map, topic tabs and country selector, with a traffic-light rating per country and topic' },
   { name: 'Formie workflows', plan: 'Retain and adapt', basis: 'Project submission and working-group registration forms' },
-  { name: 'Mailchimp', plan: 'Preserve the newsletter connection', basis: 'Mailchimp form action in page HTML' },
-  { name: 'Site search', plan: 'Retain or adapt existing search', basis: 'Search and results routes' },
+  { name: 'Mailchimp', plan: 'Preserve the newsletter connection', basis: 'Newsletter sign-up in the footer' },
+  { name: 'Site search', plan: 'Retain or adapt existing search', basis: 'Search across the site with a results page' },
 ];
 
 export const techSteps = [
