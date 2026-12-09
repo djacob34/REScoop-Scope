@@ -35,7 +35,7 @@ if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summa
         <div class="cover-col">
           <div class="who">
             <img class="who-img" src="/img/danielle-jacobson.jpg" width="999" height="1000" alt="" />
-            <p class="who-name">Danielle Jacobson<span>Lead and creative director</span></p>
+            <p class="who-name">Danielle Jacobson<span>Science Communication Specialist</span></p>
           </div>
           <p class="who-bio">Creative director on website rebuilds at BX Studio, including business.reddit.com, and communication lead on three EU energy projects since 2024.</p>
           <p class="who-more"><a href="/partner/">About me and the team</a></p>
@@ -149,10 +149,10 @@ if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summa
       <img src="/img/danielle-jacobson.jpg" width="999" height="1000" alt="Portrait of Danielle Jacobson" loading="lazy" />
       <div class="letter-tx">
         <h2 id="letter" class="visually-hidden">From Danielle Jacobson</h2>
-        <p>At BX Studio I was creative director on enterprise website rebuilds, including business.reddit.com: more than 200 pages, from kickoff to launch in 15 weeks, on a library of 190 components.</p>
-        <p>Since 2024 I have led communication on three EU energy projects at New Energy Coalition, writing for the same policymakers, partners and public that REScoop.eu addresses. I trained as an environmental engineer.</p>
-        <p>I would lead this project myself, with a UX specialist, a UI designer, a senior Craft developer and a development project manager.</p>
-        <p class="sig">Danielle Jacobson<span>Lead contractor, Groningen</span></p>
+        <p>I trained as an environmental engineer and built my career in design. At BX Studio I led website projects from the first workshop to launch, most recently as creative director on the rebuild of business.reddit.com: more than 200 pages, live in 15 weeks.</p>
+        <p>Since 2024 the two have come together. At New Energy Coalition I lead communication on three EU energy projects, turning research on hydrogen, green skills and building renovation into films, workshops, games and interactive tools that people enjoy using.</p>
+        <p>REScoop.eu speaks to the same policymakers, partners and public, about the same subject. I would lead this project myself from kickoff to launch, with a UX specialist, a UI designer, a senior Craft developer and a development project manager.</p>
+        <p class="sig">Danielle Jacobson<span>Science Communication Specialist, Groningen</span></p>
       </div>
     </div>
   </section>
@@ -205,7 +205,7 @@ if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summa
   .ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 36px; font-size: 15px; line-height: 1.6; }
   .ledger h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
   .letter { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
-  .letter img { width: 100%; height: auto; }
+  .letter img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
   .letter-tx { padding: 64px 72px 64px 64px; max-width: 48rem; }
   .letter-tx p { font-size: 21px; line-height: 1.5; font-weight: 500; }
   .letter-tx .sig { font-size: 18px; font-weight: 600; margin-top: 28px; }
@@ -229,7 +229,7 @@ if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summa
   .nowrap { white-space: nowrap; }
   .ledger { grid-template-columns: 1fr; row-gap: 20px; }
     .letter { grid-template-columns: 1fr; }
-    .letter img { max-width: 400px; }
+    .letter img { max-width: 400px; height: auto; }
     .letter-tx { padding: 28px 20px 32px; }
     .letter-tx p { font-size: 19px; }
   }
