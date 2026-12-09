@@ -36,7 +36,7 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
         <dl class="colophon p-colo">
           <div><dt>Based in</dt><dd>Groningen</dd></div>
           <div><dt>Education</dt><dd>MSc Energy and Environmental Sciences, Groningen<br />BSc Environmental Engineering, Johns Hopkins</dd></div>
-          <div><dt>CV</dt><dd><a href={links.cv} target="_blank" rel="noopener">PDF, 2 pages<span class="visually-hidden"> (opens in a new tab)</span></a></dd></div>
+          <div><dt>CV</dt><dd><a href={links.cv} target="_blank" rel="noopener">PDF<span class="visually-hidden"> (opens in a new tab)</span></a></dd></div>
           <div><dt>Portfolio</dt><dd><a href={links.portfolio} target="_blank" rel="noopener noreferrer">BX Studio work in Figma<span class="visually-hidden"> (opens in a new tab)</span></a></dd></div>
         </dl>
       </div>
@@ -76,24 +76,63 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
       <p class="folio"><span class="fn">3.2</span></p>
       <h3 class="p-name">NESSIE</h3>
       <p class="p-meta">Interreg North Sea · 2024–27 · 15 partners · WP4 lead</p>
-      <p>I lead consortium communication and replication on green skills for the energy transition. I designed three General Assembly workshops, including the game “Journey Through the E-Campus”, and ran a live workforce simulation at the New Energy Forum.</p>
+      <p>I lead consortium communication and replication for a project on green skills for the energy transition.</p>
+      <ul class="p-facts">
+        <li><span class="p-fn">3</span>General Assembly workshops designed for 24 partners, including the game “Journey Through the E-Campus”</li>
+        <li><span class="p-fn">1</span>live workforce simulation with phone voting, run at the New Energy Forum</li>
+        <li><span class="p-fn">+35%</span>LinkedIn followers</li>
+      </ul>
     </article>
     <article class="c-b proj">
       <p class="folio"><span class="fn">3.3</span></p>
       <h3 class="p-name">InCUBE</h3>
       <p class="p-meta">Horizon Europe · 2022–27 · WP9 lead</p>
-      <p>Communication, dissemination and exploitation for a deep renovation project: films, tool demos and a webinar series run with four sister projects.</p>
+      <p>I lead communication, dissemination and exploitation for a deep renovation project.</p>
+      <ul class="p-facts">
+        <li><span class="p-fn">1,800</span>monthly LinkedIn impressions, up from 200, through project films and tool demos</li>
+        <li><span class="p-fn">4</span>sister projects in a joint webinar series</li>
+        <li><span class="p-fn">1</span>live Q&amp;A tool built for the REHVA Summit</li>
+      </ul>
     </article>
   </section>
 
-  <section class="wrap g sec" aria-labelledby="s34">
+  <section class="wrap g sec--l" aria-labelledby="s34">
     <div class="marg">
-      <h2 id="s34" class="folio"><span class="fn">3.4</span>Website projects, 2020–2026</h2>
+      <h2 id="s34" class="folio"><span class="fn">3.4</span>Website projects at BX Studio</h2>
+      <p class="note">I was creative director on each of these. Full case studies are in my <a href={links.portfolio} target="_blank" rel="noopener noreferrer">portfolio<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
       <p class="note">BX Studio and Diamond Hook are not part of this offer.</p>
     </div>
     <div class="main">
+      <figure class="bx bx--lead">
+        <img src="/img/bx-reddit-business.jpg" width="1200" height="723" alt="Reddit for Business homepage, redesigned by BX Studio" loading="lazy" />
+        <figcaption>
+          <h3 class="bx-name">Reddit for Business</h3>
+          <dl class="bx-facts">
+            <div><dt>200+</dt><dd>pages rebuilt</dd></div>
+            <div><dt>15</dt><dd>weeks from kickoff to launch</dd></div>
+            <div><dt>190+</dt><dd>components and variables</dd></div>
+          </dl>
+          <p class="small">A full redesign and rebuild of business.reddit.com, with navigation and journeys for small businesses, creators and partners.</p>
+        </figcaption>
+      </figure>
+      <div class="bx-pair">
+        <figure class="bx">
+          <img src="/img/bx-tiktok-shop.jpg" width="1200" height="1081" alt="TikTok Shop content hub, with topics to browse" loading="lazy" />
+          <figcaption>
+            <h3 class="bx-name">TikTok Shop content hub</h3>
+            <p class="small">A central home for case studies, insights and best practice, browsable by audience, topic and content type. Designed and built; not launched after a change in TikTok’s priorities.</p>
+          </figcaption>
+        </figure>
+        <figure class="bx">
+          <img src="/img/bx-confido.jpg" width="1200" height="864" alt="Confido homepage, with a diagram of its finance workflow" loading="lazy" />
+          <figcaption>
+            <h3 class="bx-name">Confido</h3>
+            <p class="small">A templated SaaS site turned into a story-led one that explains a complex product, with a design system, 40+ custom graphics and four animated walkthroughs.</p>
+          </figcaption>
+        </figure>
+      </div>
       <figure class="car" aria-labelledby="car-cap">
-        <figcaption id="car-cap" class="visually-hidden">Employment from 2020 to 2026, as listed below.</figcaption>
+        <figcaption id="car-cap" class="car-title">Career, 2020 to now</figcaption>
         <ol class="car-rows">
           {career.map((c) => (
             <li class="car-row">
@@ -105,8 +144,8 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
         <div class="car-axis" aria-hidden="true">{years.map((y) => <span style={`left:${x(y, 1)}%`}>{y}</span>)}</div>
       </figure>
       <div class="g2 car-text">
-        <p>At BX Studio, a Webflow design and development studio, I moved from project manager to Technical Design Director. I grew the design department to 15 people and built its services and workflow frameworks.</p>
-        <p>The studio delivered enterprise Webflow sites for Reddit, Weight Watchers and IGN, and was named Webflow’s 2025 Enterprise Partner of the Year. Before that, at Diamond Hook, I led brand, web and growth projects as Associate Creative Director.</p>
+        <p>At BX Studio, a Webflow design and development studio, I moved from project manager to Technical Design Director. I grew the design department to 15 people and built its services and workflow frameworks. The studio was named Webflow’s 2025 Enterprise Partner of the Year; its enterprise clients included Reddit, Weight Watchers and IGN.</p>
+        <p>At Diamond Hook, a creative agency, I moved from marketing associate to Associate Creative Director, leading brand, web and growth projects for e-commerce clients and managing designers, developers and copywriters.</p>
       </div>
     </div>
   </section>
@@ -174,7 +213,22 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
   .proj .folio { margin-bottom: 8px; padding-top: 0; }
   .proj .p-name { font-size: 30px; font-weight: 300; color: var(--navy); line-height: 1.15; }
   .proj .p-meta { font-size: 15px; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; margin: 8px 0 16px; }
-  .car { margin: 8px 0 40px; }
+  .p-facts { list-style: none; margin-top: 24px; }
+  .p-facts li { display: grid; grid-template-columns: 4.5em 1fr; column-gap: 16px; align-items: baseline; font-size: 15px; }
+  .p-facts li + li { margin-top: 14px; }
+  .p-fn { font-size: 22px; font-weight: 300; color: var(--navy); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .bx img { display: block; width: 100%; height: auto; border: 1px solid var(--mist); }
+  .bx figcaption { margin-top: 20px; }
+  .bx-name { font-size: 24px; font-weight: 300; color: var(--navy); margin-bottom: 10px; }
+  .bx--lead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: var(--gut); align-items: start; }
+  .bx--lead figcaption { margin-top: 0; }
+  .bx-facts { display: grid; row-gap: 14px; margin: 8px 0 20px; }
+  .bx-facts div { display: grid; grid-template-columns: 3.4em 1fr; column-gap: 12px; align-items: baseline; }
+  .bx-facts dt { font-size: 30px; font-weight: 300; color: var(--navy); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .bx-facts dd { margin: 0; font-size: 15px; }
+  .bx-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gut); margin-top: 72px; align-items: start; }
+  .car-title { font-size: 15px; font-weight: 600; margin-bottom: 20px; }
+  .car { margin: 96px 0 40px; }
   .car-rows { list-style: none; }
   .car-row { position: relative; height: 52px; }
   .car-lab { position: absolute; top: 0; left: var(--a); font-size: 15px; white-space: nowrap; }
@@ -197,7 +251,7 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
   .tm-ph { display: flex; gap: 4px; justify-content: flex-end; min-width: 86px; }
   .tm-m { width: 14px; height: 6px; display: block; }
   .tm-key { margin-top: 32px; }
-  .p-close { padding-block: 96px; }
+  .p-close { padding-block: 96px; margin-top: var(--gap-m); }
   .p-close-t { font-size: 22px; line-height: 1.45; font-weight: 500; }
   .p-sig { margin-top: 32px; font-size: 17px; }
   .p-sig span { font-size: 15px; opacity: .85; }
@@ -208,6 +262,8 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026];
     .h2m-m { grid-column: 1 / 13; max-width: 160px; }
     .proj + .proj { margin-top: 48px; }
     .g2 { grid-template-columns: 1fr; row-gap: 1em; }
+    .bx--lead, .bx-pair { grid-template-columns: 1fr; row-gap: 48px; }
+    .bx--lead figcaption { margin-top: 20px; }
   }
   @media (max-width: 700px) {
     .p-lead, .p-intro, .p-close-t { font-size: 19px; }

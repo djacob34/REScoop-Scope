@@ -1,0 +1,50 @@
+---
+// How each design batch moves from wireframes to development.
+import { batches, PHASE } from '../../data/timeline';
+const dev = ['From week 7', 'From week 8', 'From week 8', 'From week 9'];
+const stages = [
+  { t: 'Wireframes and copy', c: PHASE.structure },
+  { t: 'Visual design', c: PHASE.design },
+  { t: 'Approved', c: 'node' },
+  { t: 'Development', c: PHASE.build },
+];
+---
+<figure class="bf" aria-labelledby="bf-cap">
+  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="bf-cap">
+    <table class="bf-t">
+      <caption id="bf-cap" class="visually-hidden">Each design batch, its pages, and the week of each stage</caption>
+      <thead><tr><th scope="col">Batch and pages</th>{stages.map((s) => <th scope="col">{s.t}</th>)}</tr></thead>
+      <tbody>
+        {batches.map((b, i) => {
+          const cells = [b.wire, b.design, b.approval, dev[i]];
+          return (
+            <tr>
+              <th scope="row"><span class="bf-n">{i + 1}</span><strong>{b.name}</strong><span class="bf-p">{b.scope.join(', ')}</span></th>
+              {cells.map((c, k) => (
+                <td class={k < 3 ? 'bf-link' : undefined}>
+                  {stages[k].c === 'node'
+                    ? <span class="bf-node"><span class="bf-dot" aria-hidden="true"></span>{c}</span>
+                    : <span class="bf-chip" style={`--c:${stages[k].c}`}>{c}</span>}
+                </td>
+              ))}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<style is:global>
+  .bf-t { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; }
+  .bf-t thead th { text-align: left; font-size: 14px; font-weight: 600; color: var(--soft); padding: 0 16px 12px 0; border-bottom: 2px solid var(--navy); }
+  .bf-t tbody th { text-align: left; font-weight: 400; padding: 22px 24px 22px 0; vertical-align: top; width: 34%; }
+  .bf-n { display: inline-block; width: 1.6em; font-weight: 700; color: var(--navy); }
+  .bf-t tbody th strong { font-weight: 600; }
+  .bf-p { display: block; color: var(--soft); font-size: 14px; margin: 4px 0 0 1.6em; }
+  .bf-t td { padding: 22px 0; vertical-align: top; position: relative; }
+  .bf-link::after { content: ''; position: absolute; top: 37px; left: 0; right: 0; height: 2px; background: var(--mist); z-index: 0; }
+  .bf-chip { position: relative; z-index: 1; display: inline-block; padding: 6px 12px 6px 14px; background: #fff; box-shadow: inset 4px 0 0 var(--c), inset 0 0 0 1px var(--mist); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .bf-node { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 0; background: #fff; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .bf-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--ink); }
+</style>

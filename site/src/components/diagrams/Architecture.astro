@@ -1,0 +1,64 @@
+---
+// What happens to each layer of the Craft installation.
+const layers = [
+  { t: 'Front end and page templates', d: 'New responsive templates for all 17 page types', tag: 'Redesigned', c: 'var(--sky)' },
+  { t: 'Component library', d: 'About 20 components, shared by the priority pages and available to editors', tag: 'New', c: 'var(--sky)', outline: true },
+  { t: 'Craft structures', d: 'Sections, entry types and fields adapted to the new templates', tag: 'Adapted', c: 'var(--blue)' },
+  { t: 'Existing tools', d: 'Network map (Mapbox), network directory, publications (Toolbox), EU projects, Policy Tracker, Formie forms, Mailchimp, site search', tag: 'Kept and restyled', c: 'var(--green)' },
+  { t: 'Content, assets and records', d: 'Pages, publications, members and projects stay in Craft and are validated, not re-entered', tag: 'Kept and validated', c: 'var(--navy)', outline: true },
+];
+const steps = [
+  { t: 'Live site', d: 'Stays online and unchanged during the project' },
+  { t: 'Staging copy', d: 'All work happens on a copy of your installation' },
+  { t: 'Deployment', d: 'Code and structures go live without overwriting content' },
+];
+---
+<figure class="ar" aria-labelledby="ar-cap">
+  <figcaption id="ar-cap" class="visually-hidden">What happens to each layer of the Craft installation, and how changes reach the live site.</figcaption>
+  <ol class="ar-steps">
+    {steps.map((s, i) => <li><span class="ar-sn" aria-hidden="true">{i + 1}</span><strong>{s.t}</strong><span>{s.d}</span></li>)}
+  </ol>
+  <div class="ar-body">
+    <ul class="ar-stack" aria-label="Layers of the Craft installation">
+      {layers.map((l) => (
+        <li class={l.outline ? 'is-outline' : undefined} style={`--c:${l.c}`}>
+          <span class="ar-t">{l.t}</span>
+          <span class="ar-d">{l.d}</span>
+          <span class="ar-tag">{l.tag}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="ar-ext">
+      <p class="ar-ext-h">Odoo members’ space</p>
+      <p class="small soft">Run by the Odoo contractor. The website links to it from login and members’ entry; we test that connection during acceptance.</p>
+    </div>
+  </div>
+</figure>
+
+<style is:global>
+  .ar-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); margin-bottom: 40px; font-size: 15px; }
+  .ar-steps li { display: grid; grid-template-columns: 34px 1fr; row-gap: 2px; position: relative; }
+  .ar-steps li strong { grid-column: 2; font-weight: 600; }
+  .ar-steps li span:last-child { grid-column: 2; color: var(--soft); font-size: 14px; }
+  .ar-sn { grid-row: 1 / 3; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; line-height: 24px; text-align: center; }
+  .ar-steps li + li::before { content: ''; position: absolute; left: calc(-1 * var(--gut) + 6px); top: 11px; width: calc(var(--gut) - 12px); height: 2px; background: var(--pale); }
+  .ar-body { display: grid; grid-template-columns: minmax(0, 1fr) 15em; column-gap: var(--gut); align-items: stretch; }
+  .ar-stack { list-style: none; display: grid; row-gap: 6px; }
+  .ar-stack li { display: grid; grid-template-columns: 14em minmax(0, 1fr) 10em; column-gap: 20px; align-items: baseline; padding: 16px 20px 16px 24px; background: var(--inset); position: relative; font-size: 15px; }
+  .ar-stack li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--c); }
+  .ar-stack li.is-outline::before { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+  .ar-t { font-weight: 600; }
+  .ar-d { color: var(--soft); font-size: 14px; }
+  .ar-tag { text-align: right; font-weight: 600; color: var(--navy); font-size: 14px; }
+  .ar-ext { border: 1.5px dashed var(--pale); padding: 20px; align-self: end; }
+  .ar-ext-h { font-weight: 600; margin-bottom: 6px; }
+  @media (max-width: 1100px) {
+    .ar-body { grid-template-columns: 1fr; row-gap: 20px; }
+    .ar-stack li { grid-template-columns: minmax(0, 1fr) auto; }
+    .ar-d { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; }
+  }
+  @media (max-width: 700px) {
+    .ar-steps { grid-template-columns: 1fr; row-gap: 16px; }
+    .ar-steps li + li::before { display: none; }
+  }
+</style>

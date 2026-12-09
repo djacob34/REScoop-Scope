@@ -41,9 +41,9 @@ export const workstreams = [
   { id: 'discovery', title: 'Discovery and strategy', items: ['Functional and creative kickoffs', 'Stakeholder interviews', 'Website and UX assessment', 'Analytics and SEO assessment', 'Audience mapping', 'Content and technical assessment', 'Strategic recommendations'] },
   { id: 'ia', title: 'Information architecture and journeys', items: ['Research synthesis', 'Audience journeys and user flows', 'Revised sitemap and navigation', 'Confirmed page and template inventory', 'How REScoop’s platforms connect'] },
   { id: 'ux', title: 'Page UX and editorial development', items: ['Page-specific hierarchy', 'Low-fidelity wireframes', 'English copywriting', 'Diagram and interactive content concepts', 'Content and asset requirements'], note: 'Wireframes and copy are written and reviewed together.' },
-  { id: 'design', title: 'Creative direction and visual design', items: ['Two rounds of homepage hero directions', 'Homepage-first creative approval', 'Individually designed priority pages', 'Responsive templates and shared patterns', 'Developer-ready handoff'] },
+  { id: 'design', title: 'Creative direction and visual design', items: ['Two visual design directions for the homepage', 'Homepage-first creative approval', 'Individually designed priority pages', 'Responsive templates and shared patterns', 'Developer-ready handoff'] },
   { id: 'craft', title: 'Craft CMS development', items: ['Technical discovery and staging', 'Responsive front end and templates', 'Flexible editorial template', 'Adaptation of existing functionality', 'CMS adaptation and content validation'] },
-  { id: 'members', title: 'Members’ space UX and handoff', items: ['Information architecture and flows', 'Agreed English copy', 'Public entry points', 'Early collaboration and handoff to the Odoo contractor'], note: 'Odoo product development stays with your contractor.' },
+  { id: 'members', title: 'Members’ space UX and handoff', items: ['Information architecture and flows', 'Agreed copy', 'Public entry points', 'Early collaboration and handoff to the Odoo contractor'], note: 'Odoo product development stays with your contractor.' },
   { id: 'launch', title: 'Testing, launch and handover', items: ['Accessibility and responsive QA', 'Regression and content validation', 'SEO, redirects, consent and analytics', 'Client acceptance testing', 'Editorial guidance, launch and stabilisation'] },
 ];
 
@@ -55,8 +55,8 @@ export const retainEvolveValidate = {
 
 /** Template families in the scope explorer (proposed future treatments). */
 export const families: Record<number, { name: string; group: 'Priority pages' | 'Content collections' | 'Functional and utility'; batch: string; treatment: string }> = {
-  1: { name: 'Homepage', group: 'Priority pages', batch: 'B1', treatment: 'Individual UX, copy and design; two hero rounds; creative gate' },
-  2: { name: 'Editorial flex page', group: 'Priority pages', batch: 'B2', treatment: 'Each page individually designed and written, built on the flexible template' },
+  1: { name: 'Homepage', group: 'Priority pages', batch: 'B1', treatment: 'Custom UX, copy and design; two visual design directions, then approval' },
+  2: { name: 'Editorial flex page', group: 'Priority pages', batch: 'B2', treatment: 'Custom UX and copy for each page, built from the shared library of about 20 components' },
   3: { name: 'Membership', group: 'Priority pages', batch: 'B2', treatment: 'Individual composition around benefits, eligibility and joining' },
   4: { name: 'Policy', group: 'Priority pages', batch: 'B2', treatment: 'Individual composition routing to positions, Policy Tracker and publications' },
   5: { name: 'News and events listing', group: 'Content collections', batch: 'B3', treatment: 'Listing UX, category variants, new introduction' },
@@ -113,7 +113,7 @@ export const discoveryOutputs = ['Findings and prioritised recommendations', 'Va
 export const pmPractices = [
   'Separate functional and creative kickoffs',
   'Formal sitemap and template scope approval',
-  'Homepage-first creative approval, after two hero rounds',
+  'Homepage approved first, after two visual design directions',
   'Rolling wireframe and copy handoffs',
   'Batched design presentations',
   'Internal review two working days before every presentation',
@@ -200,7 +200,7 @@ export const cases = [
 ];
 
 export const team = [
-  { role: 'Project and creative lead', who: 'Danielle Jacobson', status: 'Lead contractor', does: ['Strategic direction and client relationship', 'Design-phase project management', 'Creative direction', 'Page UX and wireframes', 'English copywriting', 'Overall delivery oversight'] },
+  { role: 'Project and creative lead', who: 'Danielle Jacobson', status: 'Lead contractor', does: ['Strategic direction and client relationship', 'Design-phase project management', 'Creative direction', 'Page UX and wireframes', 'Copywriting', 'Overall delivery oversight'] },
   { role: 'UX specialist', does: ['Research synthesis', 'Information architecture', 'Audience journeys and user flows'] },
   { role: 'UI designer', does: ['High-fidelity responsive design', 'Visual storytelling and information design', 'Shared patterns and developer handoff'] },
   { role: 'Senior Craft CMS developer', does: ['Technical discovery', 'CMS adaptation', 'Front-end and template build', 'Existing functionality', 'Deployment'] },

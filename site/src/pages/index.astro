@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Plan from '../components/Plan.astro';
 import Band from '../components/Band.astro';
-import { coverPlan, PHASE } from '../data/timeline';
-import { total, eur } from '../data/budget';
+import AudienceMatrix from '../components/diagrams/AudienceMatrix.astro';
+import PageAnatomy from '../components/diagrams/PageAnatomy.astro';
+import { coverPlan, batches, PHASE, TOTAL_WEEKS } from '../data/timeline';
+import { phases, subtotal, total, eur } from '../data/budget';
 import inventory from '../data/inventory.json';
 
 type Row = [string, string, string, string, number, string, string, string];
@@ -11,26 +13,27 @@ const rows = inventory.rows as Row[];
 const count = (id: number) => rows.filter((r) => r[4] === id).length;
 const big = [6, 9, 16, 7].reduce((s, id) => s + count(id), 0);
 
+const priority = batches.slice(0, 2).flatMap((b) => b.scope);
+const templated = ['News and events', 'Editorial and event detail', 'Publication listing and detail', 'EU projects', 'Network directory and map', 'Policy Tracker', 'Search', 'Forms', 'Login and members’ entry', 'Legal and 404'];
+
+// Phase-level scope for the summary; the line-by-line breakdown is in 2.10.
 const scope = [
-  { no: '01', title: 'Discovery and strategy', ds: 'Two kickoffs, interviews, website and UX, analytics, SEO, audience, content and technical assessment', dt: '4–15 Jan', fee: 3850, c: PHASE.discovery },
-  { no: '02', title: 'Structure and journeys', ds: 'Sitemap, navigation and the confirmed template inventory', dt: '11–22 Jan', fee: 1500, c: PHASE.structure },
-  { no: '03', title: 'Wireframes and English copy', ds: 'Written and reviewed together, in four batches', dt: '25 Jan – 11 Feb', fee: 3900, c: PHASE.structure },
-  { no: '04', title: 'Visual design', ds: 'Homepage first with two hero rounds, then three batches', dt: '25 Jan – 2 Mar', fee: 7400, c: PHASE.design },
-  { no: '05', title: 'Craft development', ds: 'Templates, flexible modules, existing tools, content validation', dt: '11 Jan – 26 Mar', fee: 13700, c: PHASE.build },
-  { no: '06', title: 'Members’ space handoff', ds: 'UX and copy for the Odoo contractor', dt: '11 Jan – 12 Feb', fee: 550, c: PHASE.structure },
-  { no: '07', title: 'Testing, launch and handover', ds: 'Accessibility, SEO and redirects, acceptance, launch, stabilisation', dt: '22 Mar – 30 Apr', fee: 4100, c: PHASE.launch },
-  { no: '08', title: 'Project management', ds: 'Danielle throughout; a development project manager during the build', dt: 'Throughout', fee: 3500, c: '' },
-];
-const scopeSum = scope.reduce((s, x) => s + x.fee, 0);
-if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
+  { id: 'p1', what: 'Kickoffs, stakeholder interviews, and website, UX, analytics, SEO, audience and content assessments', weeks: 'Weeks 1–2', c: PHASE.discovery },
+  { id: 'p2', what: 'Sitemap and journeys, wireframes and copy in four batches, members’ space UX and copy', weeks: 'Weeks 2–10', c: PHASE.structure },
+  { id: 'p3', what: 'Two visual design directions for the homepage, then three batches of page designs', weeks: 'Weeks 4–9', c: PHASE.design },
+  { id: 'p4', what: 'Technical assessment, templates, the component library, existing tools, content validation', weeks: 'Weeks 4–12', c: PHASE.build },
+  { id: 'p5', what: 'Accessibility, SEO and redirects, client acceptance, launch, stabilisation', weeks: 'Weeks 12–17', c: PHASE.launch },
+  { id: 'p6', what: 'Danielle throughout; a development project manager during the build', weeks: 'Throughout', c: '' },
+].map((x) => { const p = phases.find((ph) => ph.id === x.id)!; return { ...x, title: p.title, fee: subtotal(p) }; });
+if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summary does not sum to the fee');
 ---
 <Base title="The proposal" chapter="proposal" description="A redesign of rescoop.eu on its existing Craft CMS installation: scope, plan and fee.">
   <section class="plane cover" aria-labelledby="cover-title">
     <div class="wrap">
       <div class="g cover-top">
-        <h1 id="cover-title" class="display cover-h">A redesign of rescoop.eu on the Craft site you already run, <b>live on 23&nbsp;April&nbsp;2027.</b></h1>
+        <h1 id="cover-title" class="display cover-h">A redesign of rescoop.eu, <b>built on the Craft site you already&nbsp;run.</b></h1>
         <dl class="colophon cover-col">
-          <dt>Programme</dt><dd>4 Jan – 30 Apr 2027</dd>
+          <dt>Programme</dt><dd>{TOTAL_WEEKS} weeks from kickoff</dd>
           <dt>Platform</dt><dd>Craft CMS, retained</dd>
           <dt>Lead</dt><dd>Danielle Jacobson</dd>
           <dt>Prepared</dt><dd>9 December 2026</dd>
@@ -38,7 +41,7 @@ if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
       </div>
       <p class="figure cover-fee">{eur(total)}<span class="unit">excluding VAT</span></p>
       <div class="cover-plan">
-        <Plan rows={coverPlan.rows} gates={coverPlan.gates} compact label="Plan in five phases from 4 January to 30 April 2027, with approvals on 22 January, 10 February, 2 March and 16 April and launch on 23 April." />
+        <Plan rows={coverPlan.rows} gates={coverPlan.gates} compact label={`Plan in five phases over ${TOTAL_WEEKS} weeks`} />
       </div>
     </div>
   </section>
@@ -54,8 +57,9 @@ if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
     </div>
     <div class="c-b">
       <p>Your Craft installation, its content models and its tools (map, directory, publication filters, forms, newsletter) work. Rebuilding them would spend the budget on things that already function.</p>
-      <p>The fee goes into a new structure, ten individually designed pages, seventeen templates and a module set your editors can keep using.</p>
+      <p>The fee goes into a new structure, ten pages with their own UX and copy, a set of templates and a shared component library your editors can keep using.</p>
     </div>
+    <div class="main am-wrap"><AudienceMatrix /></div>
   </section>
 
   <section class="wrap sec--l" id="scope-findings" aria-labelledby="found">
@@ -64,7 +68,7 @@ if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
         <h2 id="found" class="folio"><span class="fn">1.2</span>What we found</h2>
         <p class="figure found-fig">{rows.length}<span class="unit">pages</span></p>
       </div>
-      <p class="text lead found-s">inventoried in December. Four templates carry {big} of them; ten are designed individually. The {count(16)} Policy Tracker records could not be inspected: robots.txt excludes them.</p>
+      <p class="text lead found-s">inventoried in December. Four templates carry {big} of them. The {count(16)} Policy Tracker records could not be inspected: robots.txt excludes them.</p>
     </div>
     <Band
       labelScale={0.68}
@@ -76,41 +80,69 @@ if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
         { label: 'Event detail', value: count(7), color: 'var(--pale)' },
         { label: 'Other', value: rows.length - big, color: 'var(--yellow)' },
       ]}
-      note={`${rows.length - big} more: the ten individually designed pages and twelve listing and flexible pages.`}
+      note={`${rows.length - big} more: the ten priority pages and twelve listing and utility pages.`}
     />
-    <p class="g found-link"><a class="main" href="/delivery/#detailed-scope">Every page, and what happens to it (2.1)</a></p>
+    <p class="g found-link"><a class="main" href="/delivery/#detailed-scope">Page inventory (2.1)</a></p>
+  </section>
+
+  <section class="wrap g sec--l" id="pages" aria-labelledby="pg">
+    <div class="marg">
+      <h2 id="pg" class="folio"><span class="fn">1.3</span>Pages and templates</h2>
+      <p class="note">The list is confirmed at sitemap approval in week 3.</p>
+    </div>
+    <div class="main">
+      <ul class="pg-figs" aria-label="Scope in numbers">
+        <li><span class="pg-n">10</span>priority pages with custom UX and copy</li>
+        <li><span class="pg-n">17</span>templates across the site</li>
+        <li><span class="pg-n">~20</span>shared components</li>
+      </ul>
+      <div class="pg-anat"><PageAnatomy /></div>
+      <div class="pg-cols">
+        <div>
+          <h3>Priority pages</h3>
+          <p class="small soft pg-intro">Each has its own goals, structure, wireframe, copy and design, built from the shared components.</p>
+          <ol class="nlist small">{priority.map((p) => <li>{p}</li>)}</ol>
+        </div>
+        <div>
+          <h3>Templates for everything else</h3>
+          <p class="small soft pg-intro">Existing content moves onto redesigned templates. The text carries over; new introductions are written for listings.</p>
+          <ul class="list small">{templated.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="wrap g sec--l" id="scope" aria-labelledby="sc">
     <div class="marg">
-      <h2 id="sc" class="folio"><span class="fn">1.3</span>Scope, dates and fee</h2>
-      <p class="note">The seven preparatory activities you asked for (€3,400) are priced as separate lines: <a href="/delivery/#investment">2.10</a></p>
+      <h2 id="sc" class="folio"><span class="fn">1.4</span>Scope and fee</h2>
+      <p class="note">The line-by-line breakdown, with the preparatory activities priced separately as requested, is in <a href="/delivery/#investment">2.10</a>.</p>
     </div>
     <div class="main">
-      <p class="index-head" aria-hidden="true"><span></span><span></span><span>Dates</span><span>Fee</span></p>
-      <ol class="index">
-        {scope.map((s) => (
-          <li class="irow">
-            <span class="no">{s.no}</span>
-            <span class="ti"><span class={`pmark${s.c ? '' : ' pmark--none'}`} style={s.c ? `background:${s.c}` : undefined} aria-hidden="true"></span>{s.title}</span>
-            <span class="dt"><span class="visually-hidden">Dates: </span>{s.dt}</span>
-            <span class="fe"><span class="visually-hidden">Fee: </span>{eur(s.fee)}</span>
-            <span class="ds">{s.ds}</span>
-          </li>
-        ))}
-      </ol>
-      <p class="index-total"><span>Total, excluding VAT</span><span>{eur(total)}</span></p>
+      <table class="table stack sc-t">
+        <caption class="visually-hidden">Scope and fee by phase, EUR excluding VAT</caption>
+        <thead><tr><th scope="col">Phase</th><th scope="col">Weeks</th><th scope="col" class="r">Fee</th></tr></thead>
+        <tbody>
+          {scope.map((s) => (
+            <tr>
+              <th scope="row"><span class="sc-ti"><span class={`pmark${s.c ? '' : ' pmark--none'}`} style={s.c ? `background:${s.c}` : undefined} aria-hidden="true"></span>{s.title}</span><span class="detail">{s.what}</span></th>
+              <td data-label="Weeks" class="nowrap">{s.weeks}</td>
+              <td data-label="Fee" class="r num">{eur(s.fee)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot><tr class="sc-total"><th scope="row" colspan="2">Total, excluding VAT</th><td class="r num">{eur(total)}</td></tr></tfoot>
+      </table>
     </div>
   </section>
 
-  <section class="wrap g sec" id="technical-approach" aria-labelledby="cr">
-    <div class="marg"><p class="folio"><span class="fn">1.4</span>Platform</p></div>
+  <section class="wrap g sec--l" id="technical-approach" aria-labelledby="cr">
+    <div class="marg"><p class="folio"><span class="fn">1.5</span>Platform</p></div>
     <div class="main">
       <h2 id="cr" class="h2">Craft stays</h2>
       <div class="ledger">
         <div><h3>Kept</h3><p>Craft CMS, content models and relationships, the editorial workflow, map, directory, publication filters, forms, the newsletter connection and your identity.</p></div>
-        <div><h3>Redesigned</h3><p>Structure and navigation, journeys for each audience, the ten priority pages and their copy, seventeen templates and the responsive front end.</p></div>
-        <div><h3>Checked before launch</h3><p>Content and assets, integrations and permissions, WCAG 2.2 AA, SEO and redirects, performance. No full migration: the developer adapts a copy of your installation on staging.</p></div>
+        <div><h3>Redesigned</h3><p>Structure and navigation, journeys for each audience, the ten priority pages and their copy, the templates and the responsive front end.</p></div>
+        <div><h3>Checked before launch</h3><p>Content and assets, integrations and permissions, WCAG 2.2 AA, SEO and redirects, performance. The developer adapts a copy of your installation on staging; there is no full migration.</p></div>
       </div>
     </div>
   </section>
@@ -120,7 +152,8 @@ if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
       <img src="/img/danielle-jacobson.jpg" width="511" height="512" alt="Portrait of Danielle Jacobson" loading="lazy" />
       <div class="letter-tx">
         <h2 id="letter" class="visually-hidden">From Danielle Jacobson</h2>
-        <p>From 2022 to 2026 I ran website projects at BX Studio, latterly as Technical Design Director. Since 2024 I have led communication on three EU energy projects at New Energy Coalition.</p>
+        <p>At BX Studio I was creative director on enterprise website rebuilds, including business.reddit.com: more than 200 pages, from kickoff to launch in 15 weeks, on a library of 190 components.</p>
+        <p>Since 2024 I have led communication on three EU energy projects at New Energy Coalition, writing for the same policymakers, partners and public that REScoop.eu addresses. I trained as an environmental engineer.</p>
         <p>I would lead this project myself, with a UX specialist, a UI designer, a senior Craft developer and a development project manager.</p>
         <p class="sig">Danielle Jacobson<span>Lead contractor, Groningen</span></p>
       </div>
@@ -129,9 +162,9 @@ if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
 
   <nav class="wrap sec" aria-label="Continue reading">
     <ol class="onward">
-      <li><span class="fn">2.1</span><a href="/delivery/#detailed-scope">Every page, and what happens to it</a><span class="meta">997 pages</span></li>
-      <li><span class="fn">2.6</span><a href="/delivery/#timeline">Timeline</a><span class="meta">4 Jan – 30 Apr</span></li>
-      <li><span class="fn">2.10</span><a href="/delivery/#investment">Investment</a><span class="meta">€38,500</span></li>
+      <li><span class="fn">2.1</span><a href="/delivery/#detailed-scope">Page inventory</a><span class="meta">{rows.length} pages</span></li>
+      <li><span class="fn">2.6</span><a href="/delivery/#timeline">Timeline</a><span class="meta">{TOTAL_WEEKS} weeks</span></li>
+      <li><span class="fn">2.10</span><a href="/delivery/#investment">Investment</a><span class="meta">{eur(total)}</span></li>
       <li><span class="fn">3</span><a href="/partner/">Your project partner</a><span class="meta">Experience and team</span></li>
     </ol>
   </nav>
@@ -141,31 +174,58 @@ if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
   .cover-top { align-items: end; }
   .cover-h { grid-column: 1 / 9; }
   .cover-col { grid-column: 9 / 13; }
-  .cover-fee { margin-top: 40px; }
-  .cover-plan { margin-top: 48px; }
+  .cover-fee { margin-top: 56px; }
+  .cover-plan { margin-top: 72px; }
   .found-head { align-items: start; }
   .found-fig { margin-top: 18px; }
   .found-s { padding-top: 36px; }
-  .found-head + .band { margin-top: 56px; }
-  .found-link { margin-top: 8px; }
-  .ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 28px; font-size: 15px; }
-  .ledger h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .found-head + :global(.band) { margin-top: 72px; }
+  .found-link { margin-top: 24px; }
+  .pg-figs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); font-size: 15px; color: var(--soft); }
+  .pg-n { display: block; font-size: 64px; line-height: 1; font-weight: 300; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 10px; font-variant-numeric: lining-nums tabular-nums; }
+  .am-wrap { margin-top: 80px; }
+  .pg-anat { margin-top: 80px; }
+  .pg-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gut); margin-top: 64px; }
+  .pg-cols h3 { margin-bottom: 8px; }
+  .pg-intro { margin-bottom: 20px; max-width: 40ch; }
+  .sc-t .sc-ti { display: block; font-size: 22px; font-weight: 400; color: var(--navy); line-height: 1.25; }
+  .sc-t .detail { margin-top: 6px; padding-left: 20px; max-width: 58ch; }
+  .sc-t tbody th, .sc-t td { padding-top: 20px; padding-bottom: 20px; }
+  .sc-t td { font-size: 16px; padding-top: 24px; }
+  .sc-t td.r { font-weight: 700; }
+  .sc-t .sc-total th, .sc-t .sc-total td { border-top: 2px solid var(--navy); font-size: 22px; font-weight: 700; color: var(--navy); padding-top: 18px; text-align: left; }
+  .sc-t .sc-total td { text-align: right; }
+  .nowrap { white-space: nowrap; }
+  .ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 36px; font-size: 15px; line-height: 1.6; }
+  .ledger h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
   .letter { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
   .letter img { width: 100%; height: auto; }
-  .letter-tx { padding: 48px 64px 48px 56px; max-width: 46rem; }
-  .letter-tx p { font-size: 22px; line-height: 1.45; font-weight: 500; }
+  .letter-tx { padding: 64px 72px 64px 64px; max-width: 48rem; }
+  .letter-tx p { font-size: 21px; line-height: 1.5; font-weight: 500; }
   .letter-tx .sig { font-size: 18px; font-weight: 600; margin-top: 28px; }
   .letter-tx .sig span { display: block; font-size: 14px; font-weight: 400; color: var(--on-navy-soft); }
   @media (max-width: 1200px) { .cover-h { grid-column: 1 / 13; } .cover-col { grid-column: 1 / 8; margin-top: 28px; } .letter-tx p { font-size: 20px; } }
   @media (max-width: 900px) {
     .cover-col { grid-column: 1 / -1; justify-self: stretch; width: 100%; }
     .found-s { padding-top: 12px; }
-    .ledger { grid-template-columns: 1fr; row-gap: 20px; }
+    .pg-figs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); font-size: 15px; color: var(--soft); }
+  .pg-n { display: block; font-size: 64px; line-height: 1; font-weight: 300; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 10px; font-variant-numeric: lining-nums tabular-nums; }
+  .pg-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gut); margin-top: 64px; }
+  .pg-cols h3 { margin-bottom: 8px; }
+  .pg-intro { margin-bottom: 20px; max-width: 40ch; }
+  .sc-t .sc-ti { display: block; font-size: 22px; font-weight: 400; color: var(--navy); line-height: 1.25; }
+  .sc-t .detail { margin-top: 6px; padding-left: 20px; max-width: 58ch; }
+  .sc-t tbody th, .sc-t td { padding-top: 20px; padding-bottom: 20px; }
+  .sc-t td { font-size: 16px; padding-top: 24px; }
+  .sc-t td.r { font-weight: 700; }
+  .sc-t .sc-total th, .sc-t .sc-total td { border-top: 2px solid var(--navy); font-size: 22px; font-weight: 700; color: var(--navy); padding-top: 18px; text-align: left; }
+  .sc-t .sc-total td { text-align: right; }
+  .nowrap { white-space: nowrap; }
+  .ledger { grid-template-columns: 1fr; row-gap: 20px; }
     .letter { grid-template-columns: 1fr; }
     .letter img { max-width: 400px; }
     .letter-tx { padding: 28px 20px 32px; }
     .letter-tx p { font-size: 19px; }
   }
-  @media (max-width: 1200px) { .irow .ti { font-size: 24px; } }
-  @media (max-width: 700px) { .found-fig .unit { display: inline-block; margin: 0 0 0 10px; } .cover-fee { margin-top: 28px; } .cover-plan { margin-top: 32px; } .found-head + .band { margin-top: 28px; } }
+  @media (max-width: 700px) { .pg-figs { grid-template-columns: 1fr; row-gap: 20px; } .pg-n { font-size: 48px; } .sc-t .sc-ti { font-size: 19px; } .sc-t .detail { padding-left: 0; } .found-fig .unit { display: inline-block; margin: 0 0 0 10px; } .cover-fee { margin-top: 28px; } .cover-plan { margin-top: 32px; } .found-head + :global(.band) { margin-top: 28px; } }
 </style>

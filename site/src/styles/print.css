@@ -27,6 +27,13 @@
   .letter img, .p-portrait { width: 38mm !important; max-width: 38mm !important; height: auto !important; }
   .h2m-m { max-width: 32mm !important; }
   .h2m-a { max-width: 130mm; }
+  .bx img { width: auto !important; max-width: 100% !important; max-height: 68mm; }
+  .bx--lead { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) !important; }
+  .am-t { min-width: 0 !important; font-size: 7.5pt !important; }
+  .am-t th[scope='row'] { width: 38mm; }
+  .am-t td, .am-t th { padding-block: 1.5mm !important; }
+  .pa-svg { max-height: 85mm; width: auto !important; }
+  .p-close { padding-block: 6mm !important; break-inside: avoid; }
   .site-footer { background: #fff; color: #4a5d80; padding-block: 4mm; }
   .site-footer a { color: #164384; }
   a { color: inherit; text-decoration: none; }

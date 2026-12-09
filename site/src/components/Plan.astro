@@ -1,121 +1,90 @@
 ---
-// Editorial plan graphic (D1): constant-height flat bars in phase colours,
-// month ticks on one axis, approval gates as notches cut through the bars.
-// No gridlines and no long vertical lines.
+// Editorial plan graphic: constant-height flat bars in phase colours on a
+// project-week axis. Milestones are numbered nodes on the bar they close,
+// keyed in a list below. No gridlines and no long vertical lines.
+// On narrow screens the chart keeps its proportions and scrolls sideways.
 import type { PlanRow, PlanGate } from '../data/timeline';
-import { toDate, fmt } from '../data/timeline';
+import { toDate, wkNo, wkRange, CHART_START, CHART_END } from '../data/timeline';
 
-interface Props { rows: PlanRow[]; gates: PlanGate[]; start?: string; end?: string; label: string; roles?: boolean; compact?: boolean }
-const { rows, gates, start = '2027-01-04', end = '2027-04-30', label, roles = false, compact = false } = Astro.props;
+interface Props { rows: PlanRow[]; gates: PlanGate[]; label: string; roles?: boolean; compact?: boolean }
+const { rows, gates, label, roles = false, compact = false } = Astro.props;
 const DAY = 86_400_000;
+const start = CHART_START, end = CHART_END;
 const span = (toDate(end).getTime() - toDate(start).getTime()) / DAY + 1;
 const at = (iso: string) => ((toDate(iso).getTime() - toDate(start).getTime()) / DAY / span) * 100;
 const endAt = (iso: string) => at(iso) + 100 / span;
-const mid = (iso: string) => at(iso) + 50 / span;
 const r = (n: number) => Math.round(n * 100) / 100;
-
-const months: { name: string; x: number }[] = [];
-for (let t = toDate(start).getTime(); t <= toDate(end).getTime(); t += DAY) {
-  const d = new Date(t);
-  if (d.getUTCDate() === 1 || t === toDate(start).getTime()) months.push({ name: d.toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' }), x: at(d.toISOString().slice(0, 10)) });
-}
-// Place gate labels on the fewest lines without collisions. Labels near the
-// right edge extend leftwards, so each label is treated as an interval.
-const perChar = compact ? 0.62 : 0.92; // approx. % of width per character
-const lines: [number, number][][] = [];
-const placed = gates.map((g) => {
-  const x = mid(g.date);
-  const w = (fmt(g.date).length + 1 + g.label.length) * perChar + 2;
-  const right = x + w > 100;
-  const iv: [number, number] = right ? [x - w, x] : [x, x + w];
-  let line = lines.findIndex((L) => L.every(([a, b]) => iv[1] < a || iv[0] > b));
-  if (line < 0) { lines.push([]); line = lines.length - 1; }
-  lines[line].push(iv);
-  return { ...g, x, line, right };
-});
-const gateLines = Math.max(1, lines.length);
+const weekCount = Math.ceil(span / 7);
+const weeks = Array.from({ length: weekCount }, (_, i) => ({ n: i + 1, x: ((i * 7) / span) * 100 }));
+const sorted = [...gates].sort((a, b) => a.date.localeCompare(b.date)).map((g, i) => ({ ...g, n: i + 1, x: endAt(g.date) }));
 ---
-<figure class={`plan${compact ? ' plan--compact' : ''}`} aria-label={label}>
-  <ol class="pl-rows">
-    {rows.map((row) => {
-      const a = at(row.segs[0].start);
-      const b = endAt(row.segs[row.segs.length - 1].end);
-      const right = a > 58;
-      return (
-        <li class="pl-row" style={`--a:${r(a)}%;--b:${r(100 - b)}%`}>
-          <p class={`pl-lab${right ? ' is-right' : ''}`}>
-            <span class="pl-name">{row.label}</span> <span class="pl-dates">{row.dates}</span>
-            {roles && row.role && <span class="pl-role">{row.role}</span>}
-          </p>
-          <div class="pl-track" aria-hidden="true">
-            {row.segs.map((s) => <span class={`pl-seg pl-seg--${s.style ?? 'solid'}`} style={`left:${r(at(s.start))}%;width:${r(endAt(s.end) - at(s.start))}%;--c:${s.color}`}></span>)}
-            {(row.notches ?? []).filter((n) => n !== row.segs[row.segs.length - 1].end).map((n) => <span class="pl-notch" style={`left:${r(mid(n))}%`}></span>)}
-            {(row.ticks ?? []).map((n) => <span class="pl-tick" style={`left:${r(mid(n))}%`}></span>)}
-          </div>
-        </li>
-      );
-    })}
-  </ol>
-  <div class="pl-axis" aria-hidden="true">
-    {months.map((m) => <span style={`left:${r(m.x)}%`}><i class="mo-l">{m.name}</i><i class="mo-s">{m.name.slice(0, 3)}</i></span>)}
+<figure class={`plan${compact ? ' plan--compact' : ''}`} aria-labelledby={`pl-cap-${label.length}`}>
+  <figcaption id={`pl-cap-${label.length}`} class="visually-hidden">{label}. Milestones are listed after the chart.</figcaption>
+  <div class="pl-scroll" tabindex="0" role="region" aria-label={`${label}, scrollable`}>
+    <div class="pl-inner">
+      <ol class="pl-rows">
+        {rows.map((row, ri) => {
+          const a = at(row.segs[0].start);
+          const b = endAt(row.segs[row.segs.length - 1].end);
+          const right = a > 55;
+          return (
+            <li class="pl-row">
+              <p class={`pl-lab${right ? ' is-right' : ''}`} style={right ? `--b:${r(100 - b)}%` : `--a:${r(a)}%`}>
+                <span class="pl-name">{row.label}</span> <span class="pl-dates">{wkRange(row.segs[0].start, row.segs[row.segs.length - 1].end)}</span>
+                {roles && row.role && <span class="pl-role">{row.role}</span>}
+              </p>
+              <div class="pl-track" aria-hidden="true">
+                {row.segs.map((s) => <span class={`pl-seg pl-seg--${s.style ?? 'solid'}`} style={`left:${r(at(s.start))}%;width:${r(endAt(s.end) - at(s.start))}%;--c:${s.color}`}></span>)}
+                {sorted.filter((g) => g.row === ri).map((g) => <span class={`pl-node${g.strong ? ' is-strong' : ''}`} style={`left:${r(g.x)}%`}>{g.n}</span>)}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <div class="pl-axis" aria-hidden="true">
+        <span class="pl-axis-t">Week</span>
+        {weeks.map((w) => <span class="pl-wk" style={`left:${r(w.x)}%;width:${r(700 / span)}%`}>{w.n}</span>)}
+      </div>
+    </div>
   </div>
-  <ol class="pl-gates" style={`--lines:${gateLines}`}>
-    {placed.map((g) => (
-      <li class={`l${g.line}${g.right ? ' is-right' : ''}${g.strong ? ' is-strong' : ''}`} style={`--x:${r(g.x)}%`}>
-        <span class="num">{fmt(g.date)}</span> {g.label}
-      </li>
+  <ol class="pl-key">
+    {sorted.map((g) => (
+      <li class={g.strong ? 'is-strong' : undefined}><span class="pl-key-n" aria-hidden="true">{g.n}</span><span class="pl-key-w">Week {wkNo(g.date)}</span> {g.label}</li>
     ))}
   </ol>
 </figure>
 
 <style is:global>
-  .plan { position: relative; font-size: 14px; line-height: 1.3; }
+  .plan { font-size: 14px; line-height: 1.3; }
+  .pl-scroll { overflow-x: auto; position: relative; }
+  .pl-scroll:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+  .pl-inner { position: relative; min-width: 720px; padding-bottom: 4px; }
   .pl-rows { list-style: none; }
-  .pl-row + .pl-row { margin-top: 14px; }
-  .plan--compact .pl-row + .pl-row { margin-top: 10px; }
-  .pl-lab { margin-left: var(--a); white-space: nowrap; margin-bottom: 5px; }
+  .pl-row + .pl-row { margin-top: 18px; }
+  .plan--compact .pl-row + .pl-row { margin-top: 14px; }
+  .pl-lab { position: relative; margin: 0 0 7px var(--a, 0); white-space: nowrap; }
   .pl-lab.is-right { margin-left: 0; margin-right: var(--b); text-align: right; }
   .pl-name { font-weight: 600; color: var(--ink); }
-  .pl-dates { color: var(--soft); font-variant-numeric: lining-nums tabular-nums; margin-left: 6px; }
-  .pl-role { color: var(--soft); margin-left: 6px; }
+  .pl-dates { color: var(--soft); margin-left: 8px; font-variant-numeric: lining-nums tabular-nums; }
+  .pl-role { color: var(--soft); margin-left: 8px; }
   .pl-role::before { content: '· '; }
   .pl-track { position: relative; height: 14px; }
   .pl-seg { position: absolute; top: 0; height: 14px; background: var(--c); }
-  .pl-seg--thin { top: 4px; height: 6px; }
-  .pl-seg--outline { background: none; box-shadow: inset 0 0 0 1.5px var(--c); }
-  .pl-notch { position: absolute; top: 0; width: 3px; height: 14px; margin-left: -1.5px; background: #fff; }
-  .plane .pl-notch { background: var(--plane); }
-  .pl-tick { position: absolute; top: -5px; width: 2px; height: 5px; margin-left: -1px; background: var(--ink); }
-  .pl-axis { position: relative; height: 26px; margin-top: 18px; }
-  .pl-axis span { position: absolute; top: 0; padding-left: 7px; font-size: 13px; font-weight: 600; color: var(--navy); }
-  .pl-axis i { font-style: normal; }
-  .pl-axis .mo-s { display: none; }
-  .pl-axis span::before { content: ''; position: absolute; left: 0; top: -1px; width: 1px; height: 7px; background: var(--navy); }
-  .pl-gates { list-style: none; position: relative; height: calc(var(--lines, 2) * 20px + 4px); }
-  .pl-gates li { position: absolute; left: var(--x); white-space: nowrap; color: var(--ink); padding-left: 7px; }
-  .pl-gates li::before { content: ''; position: absolute; left: 0; top: 4px; width: 3px; height: 10px; background: var(--ink); }
-  .pl-gates li.l1 { top: 20px; }
-  .pl-gates li.l2 { top: 40px; }
-  .pl-gates li.l3 { top: 60px; }
-  .pl-gates li.is-right { left: auto; right: calc(100% - var(--x)); padding: 0 7px 0 0; }
-  .pl-gates li.is-right::before { left: auto; right: 0; }
-  .pl-gates li .num { font-weight: 600; }
-  .pl-gates li.is-strong { font-weight: 700; color: var(--navy); }
-  @media (max-width: 1200px) { .pl-role { display: none; } }
-  @media (max-width: 900px) {
-    .pl-gates { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin-top: 4px; }
-    .pl-gates li, .pl-gates li.is-right, .pl-gates li.l1, .pl-gates li.l2, .pl-gates li.l3 { position: relative; top: auto; left: auto; right: auto; padding: 0 0 0 10px; white-space: normal; }
-    .pl-gates li.is-right::before { left: 0; right: auto; }
-  }
-  @media (max-width: 700px) {
-    .pl-lab, .pl-lab.is-right { margin: 0 0 4px; text-align: left; white-space: normal; }
-    .pl-role { display: none; }
-    .pl-track, .pl-seg { height: 10px; }
-    .pl-seg--thin { top: 3px; height: 4px; }
-    .pl-notch { height: 10px; }
-    .pl-row + .pl-row { margin-top: 12px; }
-    .pl-axis span { font-size: 12px; }
-    .pl-axis .mo-l { display: none; }
-    .pl-axis .mo-s { display: inline; }
-  }
+  .pl-seg--outline { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c); }
+  .pl-seg--thin { top: 5px; height: 4px; }
+  .pl-node { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--ink); color: #fff; border: 2px solid #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
+  .plane .pl-node { border-color: var(--plane); }
+  .pl-node.is-strong { background: var(--navy); width: 26px; height: 26px; margin: -13px 0 0 -13px; line-height: 22px; font-size: 12px; }
+  .pl-axis { position: relative; height: 22px; margin-top: 22px; font-size: 12px; color: var(--soft); font-variant-numeric: lining-nums tabular-nums; }
+  .pl-axis-t { position: absolute; right: 100%; margin-right: 10px; top: 3px; white-space: nowrap; display: none; }
+  .pl-wk { position: absolute; top: 0; padding-top: 6px; text-align: center; }
+  .pl-wk::before { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 5px; background: var(--pale); }
+  .pl-key { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 32px; margin-top: 28px; font-size: 14px; }
+  .pl-key li { display: grid; grid-template-columns: 22px 4.6em 1fr; column-gap: 10px; align-items: baseline; }
+  .pl-key-n { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; align-self: center; }
+  .pl-key li.is-strong .pl-key-n { background: var(--navy); }
+  .pl-key-w { color: var(--soft); font-variant-numeric: lining-nums tabular-nums; }
+  .pl-key li.is-strong { font-weight: 700; color: var(--navy); }
+  @media (max-width: 1100px) { .pl-role { display: none; } }
+  @media print { .pl-inner { min-width: 0; } .pl-scroll { overflow: visible; } }
 </style>

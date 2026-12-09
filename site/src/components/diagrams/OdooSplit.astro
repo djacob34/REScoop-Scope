@@ -1,0 +1,46 @@
+---
+// Who does what on the members' space, and what is still open.
+---
+<figure class="os" aria-labelledby="os-cap">
+  <figcaption id="os-cap" class="visually-hidden">Responsibilities for the members’ space: the website team, the Odoo contractor, the shared handover, and one open question.</figcaption>
+  <div class="os-grid">
+    <section class="os-z os-us" aria-labelledby="os-us">
+      <h3 id="os-us">Website team</h3>
+      <ul class="list small">
+        <li>Members’ space structure and user flows</li>
+        <li>Agreed copy</li>
+        <li>Public entry points: login and members’ entry</li>
+        <li>Connection test during acceptance</li>
+      </ul>
+    </section>
+    <section class="os-z os-mid" aria-labelledby="os-mid">
+      <h3 id="os-mid">Handover, weeks 7–10</h3>
+      <p class="small">Flows, copy and entry points worked out together and handed over in week 10, while the website is in development.</p>
+    </section>
+    <section class="os-z os-them" aria-labelledby="os-them">
+      <h3 id="os-them">Odoo contractor</h3>
+      <ul class="list small">
+        <li>Application development</li>
+        <li>Product implementation</li>
+        <li>Ongoing product management</li>
+      </ul>
+    </section>
+  </div>
+  <div class="os-q">
+    <h3>To confirm with you</h3>
+    <p class="small">Who designs the detailed screens of the members’ space: the Odoo contractor or us? This proposal assumes the Odoo contractor. If you would like us to design them, we will quote it as an addition before kickoff.</p>
+  </div>
+</figure>
+
+<style is:global>
+  .os-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr); align-items: stretch; }
+  .os-z { padding: 28px 28px 32px; }
+  .os-z h3 { margin-bottom: 12px; font-size: 17px; }
+  .os-us { background: var(--plane); }
+  .os-them { background: #fff; box-shadow: inset 0 0 0 1.5px var(--pale); }
+  .os-mid { background: var(--mist); display: flex; flex-direction: column; justify-content: center; }
+  .os-q { margin-top: 32px; max-width: 64ch; }
+  .os-q h3::before { content: ''; display: inline-block; width: 10px; height: 10px; background: var(--yellow); margin-right: 10px; vertical-align: 1px; }
+  .os-q h3 { font-size: 17px; margin-bottom: 6px; }
+  @media (max-width: 900px) { .os-grid { grid-template-columns: 1fr; } }
+</style>

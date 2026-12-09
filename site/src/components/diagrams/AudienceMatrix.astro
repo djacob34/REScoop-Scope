@@ -1,0 +1,47 @@
+---
+// Who arrives, with what question, and where the new structure answers them.
+// A proposal to be tested in discovery, not a finding.
+const pages = ['Policy and Policy Tracker', 'Publications', 'News and events', 'Network map and directory', 'Membership', 'Members’ space', 'Starters', 'EU projects', 'About and the REScoop Model'];
+const audiences: { who: string; q: string; to: number[] }[] = [
+  { who: 'EU policymakers', q: 'What does the sector want from EU policy?', to: [0, 1, 8] },
+  { who: 'Members', q: 'What is new, and where do I log in?', to: [2, 5, 1] },
+  { who: 'Prospective members', q: 'Should we join, and what do we get?', to: [4, 8, 3] },
+  { who: 'Journalists', q: 'What is the story, and who can I quote?', to: [2, 1, 3] },
+  { who: 'Funders', q: 'What has REScoop.eu delivered?', to: [7, 1, 8] },
+  { who: 'General public', q: 'What is an energy community, and is there one near me?', to: [6, 3, 8] },
+];
+---
+<figure class="am" aria-labelledby="am-cap">
+  <div class="table-scroll am-scroll" tabindex="0" role="region" aria-labelledby="am-cap">
+    <table class="am-t">
+      <caption id="am-cap">Proposed entry points for each audience. Filled marks are the first page each audience needs; rings are the next. To be tested with interviews and analytics in discovery.</caption>
+      <thead>
+        <tr><th scope="col" class="am-corner"><span class="visually-hidden">Audience and question</span></th>{pages.map((p) => <th scope="col" class="am-col"><span>{p}</span></th>)}</tr>
+      </thead>
+      <tbody>
+        {audiences.map((a) => (
+          <tr>
+            <th scope="row"><strong>{a.who}</strong><span class="am-q">{a.q}</span></th>
+            {pages.map((_, i) => {
+              const k = a.to.indexOf(i);
+              return <td>{k === 0 ? <span class="am-dot is-first"><span class="visually-hidden">First</span></span> : k > 0 ? <span class="am-dot"><span class="visually-hidden">Next</span></span> : null}</td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<style is:global>
+  .am-t { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+  .am-t caption { caption-side: bottom; text-align: left; font-size: 14px; color: var(--soft); padding-top: 20px; max-width: 70ch; font-weight: 400; }
+  .am-corner { width: 30%; border-bottom: 2px solid var(--navy); }
+  .am-col { vertical-align: bottom; text-align: left; font-weight: 600; font-size: 13px; color: var(--ink); padding: 0 6px 12px; border-bottom: 2px solid var(--navy); width: 7.7%; line-height: 1.25; }
+  .am-t tbody th { text-align: left; font-weight: 400; padding: 16px 24px 16px 0; vertical-align: top; }
+  .am-t tbody th strong { display: block; font-weight: 600; font-size: 15px; }
+  .am-q { display: block; color: var(--soft); margin-top: 2px; }
+  .am-t td { text-align: center; vertical-align: middle; padding: 16px 6px; }
+  .am-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--blue); }
+  .am-dot.is-first { background: var(--navy); box-shadow: none; }
+</style>

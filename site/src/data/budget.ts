@@ -16,7 +16,7 @@ export const phases: Phase[] = [
       { label: 'SEO assessment', amount: 300, rfpPrep: true },
       { label: 'Audience mapping', amount: 550, rfpPrep: true },
       { label: 'Content assessment', amount: 450, rfpPrep: true },
-      { label: 'Technical assessment', amount: 650, rfpPrep: true, detail: 'Craft codebase, plugins and integrations' },
+      { label: 'Technical assessment', amount: 650, rfpPrep: true, detail: 'Craft codebase, plugins and integrations, checked against the wireframes' },
     ],
   },
   {
@@ -25,14 +25,14 @@ export const phases: Phase[] = [
     lines: [
       { label: 'Information architecture and user journeys', amount: 1500 },
       { label: 'Individual page UX and wireframing', amount: 2000 },
-      { label: 'English copywriting and editorial development', amount: 1900 },
+      { label: 'Copywriting and editorial development', amount: 1900 },
       { label: 'Members’ space UX and Odoo handoff', amount: 550 },
     ],
   },
   {
     id: 'p3',
     title: 'Creative direction and design',
-    lines: [{ label: 'Creative direction and visual design', amount: 7400, detail: 'Two hero rounds, homepage, three further batches, handoff' }],
+    lines: [{ label: 'Creative direction and visual design', amount: 7400, detail: 'Two visual design directions, homepage, three further batches, handoff' }],
   },
   {
     id: 'p4',
