@@ -3,7 +3,7 @@
 // (inventory.json) is a sanitised extract with public fields only.
 
 export const meta = {
-  title: 'A thoughtful evolution of REScoop.eu',
+  title: 'A redesign of rescoop.eu on the Craft site you already run',
   author: 'Danielle Jacobson',
   client: 'REScoop.eu',
   date: '9 December 2026',
@@ -13,9 +13,9 @@ export const meta = {
 };
 
 export const nav = [
-  { href: '/', label: 'The proposal', n: '01' },
-  { href: '/delivery/', label: 'Project delivery', n: '02' },
-  { href: '/partner/', label: 'Your project partner', n: '03' },
+  { href: '/', label: 'The proposal', short: 'Proposal', n: '01' },
+  { href: '/delivery/', label: 'Project delivery', short: 'Delivery', n: '02' },
+  { href: '/partner/', label: 'Your project partner', short: 'Partner', n: '03' },
 ];
 
 export const pillars = [

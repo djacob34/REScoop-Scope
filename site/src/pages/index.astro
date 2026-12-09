@@ -1,180 +1,169 @@
 ---
 import Base from '../layouts/Base.astro';
-import Motif from '../components/Motif.astro';
+import Plan from '../components/Plan.astro';
+import Band from '../components/Band.astro';
+import { coverPlan, PHASE } from '../data/timeline';
+import { total, eur } from '../data/budget';
 import inventory from '../data/inventory.json';
-import { meta, pillars, workstreams, retainEvolveValidate as rev, families } from '../data/content';
-import { eur, total } from '../data/budget';
 
 type Row = [string, string, string, string, number, string, string, string];
 const rows = inventory.rows as Row[];
-const verified = rows.filter((r) => r[7] === 'V').length;
-const priority = rows.filter((r) => r[6] === 'P').length;
+const count = (id: number) => rows.filter((r) => r[4] === id).length;
+const big = [6, 9, 16, 7].reduce((s, id) => s + count(id), 0);
 
-// Real distribution of the 997 URLs by proposed template (largest four, then the rest).
-const byTpl = Object.entries(families).map(([n, f]) => ({ name: f.name, n: rows.filter((r) => r[4] === Number(n)).length }))
-  .sort((a, b) => b.n - a.n);
-const top = byTpl.slice(0, 4);
-const rest = byTpl.slice(4).reduce((s, x) => s + x.n, 0);
-const dist = [...top, { name: 'All other templates', n: rest }];
-const colours = ['#164384', '#086ea0', '#96c3d7', '#189bb9', '#7ebb47'];
-const textOn = ['#fff', '#fff', '#0c1119', '#0c1119', '#0c1119'];
-
-const months = [
-  { m: 'January', items: ['Kickoffs and discovery', 'IA and user journeys', 'Wireframes and copy begin', 'Hero directions, round 1'] },
-  { m: 'February', items: ['Wireframes and copy in four batches', 'Homepage creative approval', 'Batched high-fidelity design', 'Craft development starts'] },
-  { m: 'March', items: ['Craft implementation', 'Final design handoff', 'CMS adaptation', 'Content validation and QA'] },
-  { m: 'April', items: ['Client acceptance testing', 'Launch on 23 April', 'Handover', 'Stabilisation to 30 April'] },
+const scope = [
+  { no: '01', title: 'Discovery and strategy', ds: 'Two kickoffs, interviews, website and UX, analytics, SEO, audience, content and technical assessment', dt: '4–15 Jan', fee: 3850, c: PHASE.discovery },
+  { no: '02', title: 'Structure and journeys', ds: 'Sitemap, navigation and the confirmed template inventory', dt: '11–22 Jan', fee: 1500, c: PHASE.structure },
+  { no: '03', title: 'Wireframes and English copy', ds: 'Written and reviewed together, in four batches', dt: '25 Jan – 11 Feb', fee: 3900, c: PHASE.structure },
+  { no: '04', title: 'Visual design', ds: 'Homepage first with two hero rounds, then three batches', dt: '25 Jan – 2 Mar', fee: 7400, c: PHASE.design },
+  { no: '05', title: 'Craft development', ds: 'Templates, flexible modules, existing tools, content validation', dt: '11 Jan – 26 Mar', fee: 13700, c: PHASE.build },
+  { no: '06', title: 'Members’ space handoff', ds: 'UX and copy for the Odoo contractor', dt: '11 Jan – 12 Feb', fee: 550, c: PHASE.structure },
+  { no: '07', title: 'Testing, launch and handover', ds: 'Accessibility, SEO and redirects, acceptance, launch, stabilisation', dt: '22 Mar – 30 Apr', fee: 4100, c: PHASE.launch },
+  { no: '08', title: 'Project management', ds: 'Danielle throughout; a development project manager during the build', dt: 'Throughout', fee: 3500, c: '' },
 ];
+const scopeSum = scope.reduce((s, x) => s + x.fee, 0);
+if (scopeSum !== total) throw new Error('Scope index does not sum to the fee');
 ---
-<Base title="The proposal" chapter="proposal" description="Website revamp proposal for REScoop.eu by Danielle Jacobson: strategy, scope and delivery overview.">
-  <section class="hero" aria-labelledby="hero-title">
-    <Motif class="hero-motif" />
+<Base title="The proposal" chapter="proposal" description="A redesign of rescoop.eu on its existing Craft CMS installation: scope, plan and fee.">
+  <section class="plane cover" aria-labelledby="cover-title">
     <div class="wrap">
-      <p class="eyebrow">Website revamp proposal for REScoop.eu</p>
-      <h1 id="hero-title">A thoughtful evolution of <em>REScoop.eu</em></h1>
-      <p class="lede">A user-centred redesign that strengthens your communication, opens up your resources and builds on the Craft platform you already have.</p>
-      <p class="byline">Prepared by <strong>{meta.author}</strong> · {meta.date}</p>
-      <p class="hero-ctas"><a class="btn" href="#scope">See the proposed scope</a> <a class="btn btn--ghost" href="/delivery/#investment">Delivery plan and investment</a></p>
-    </div>
-  </section>
-
-  <section class="glance-strip" aria-labelledby="glance-title">
-    <div class="wrap">
-      <h2 id="glance-title" class="visually-hidden">Project at a glance</h2>
-      <dl class="glance-row">
-        <div><dt>Proposed investment</dt><dd>{eur(total)} <span>excl. VAT</span></dd></div>
-        <div><dt>Programme</dt><dd>January – April 2027 <span>about sixteen weeks to launch</span></dd></div>
-        <div><dt>Target launch</dt><dd>23 April 2027 <span>then stabilisation to 30 April</span></dd></div>
-        <div><dt>Platform</dt><dd>Craft CMS retained</dd></div>
-        <div><dt>Team</dt><dd>Specialists led by Danielle</dd></div>
-      </dl>
-      <p class="glance-links"><a href="/delivery/#investment">Detailed investment</a> <a href="/delivery/#timeline">Project timeline</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="introduction" aria-labelledby="intro-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">Introduction</p></div>
-      <div class="intro">
-        <h2 id="intro-title">A partner who understands both energy and digital</h2>
-        <p class="lede">I’m Danielle Jacobson, an independent communications and digital project lead. My work with New Energy Coalition gives me a grounding in European energy communication; my earlier design leadership at BX Studio gave me proven ways to run website projects. For REScoop.eu, I would lead the project personally, with dedicated specialists alongside me.</p>
-        <p><a class="arrow-link" href="/partner/">More about my experience and the proposed team</a></p>
+      <div class="g cover-top">
+        <h1 id="cover-title" class="display cover-h">A redesign of rescoop.eu on the Craft site you already run, <b>live on 23&nbsp;April&nbsp;2027.</b></h1>
+        <dl class="colophon cover-col">
+          <dt>Programme</dt><dd>4 Jan – 30 Apr 2027</dd>
+          <dt>Platform</dt><dd>Craft CMS, retained</dd>
+          <dt>Lead</dt><dd>Danielle Jacobson</dd>
+          <dt>Prepared</dt><dd>9 December 2026</dd>
+        </dl>
+      </div>
+      <p class="figure cover-fee">{eur(total)}<span class="unit">excluding VAT</span></p>
+      <div class="cover-plan">
+        <Plan rows={coverPlan.rows} gates={coverPlan.gates} compact label="Plan in five phases from 4 January to 30 April 2027, with approvals on 22 January, 10 February, 2 March and 16 April and launch on 23 April." />
       </div>
     </div>
   </section>
 
-  <section class="section section--tint" id="proposal" aria-labelledby="prop-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">What I propose</p></div>
-      <div>
-        <h2 id="prop-title">Reflect the federation REScoop.eu has become</h2>
-        <p>Your role, priorities and digital ecosystem have grown since the current site launched in 2020. The redesign should show that, while keeping the content, identity and functionality that already work.</p>
-        <ol class="pillars">
-          {pillars.map((p, i) => (
-            <li style={`--c:${['var(--navy)', 'var(--sky)', 'var(--green)', 'var(--yellow)'][i]}`}>
-              <span class="pn" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+  <section class="wrap g sec" aria-labelledby="rec">
+    <div class="marg">
+      <h2 id="rec" class="folio"><span class="fn">1.1</span>Recommendation</h2>
+      <p class="note">Retained tools and how they are adapted: <a href="/delivery/#technical">2.3</a></p>
+    </div>
+    <div class="c-a">
+      <p><strong>Keep Craft, and redesign the structure, the priority pages and the templates.</strong> The site launched in 2020. Since then REScoop.eu has taken on more policy work, more EU projects and a members’ space in Odoo, and the content has outgrown the structure that holds it.</p>
+      <p>Most of what you publish is sound and carries over. The work is in how people find it: members, policymakers, journalists and funders each arrive with a different question.</p>
+    </div>
+    <div class="c-b">
+      <p>Your Craft installation, its content models and its tools (map, directory, publication filters, forms, newsletter) work. Rebuilding them would spend the budget on things that already function.</p>
+      <p>The fee goes into a new structure, ten individually designed pages, seventeen templates and a module set your editors can keep using.</p>
     </div>
   </section>
 
-  <section class="section" id="platform" aria-labelledby="plat-title">
-    <div class="wrap grid-ed">
-      <div class="label-col">
-        <p class="eyebrow">Preliminary findings</p>
-        <p class="small muted">From a December 2026 review of the public site. Backend details are confirmed in discovery.</p>
+  <section class="wrap sec--l" id="scope-findings" aria-labelledby="found">
+    <div class="g found-head">
+      <div class="marg">
+        <h2 id="found" class="folio"><span class="fn">1.2</span>What we found</h2>
+        <p class="figure found-fig">{rows.length}<span class="unit">pages</span></p>
       </div>
-      <div>
-        <h2 id="plat-title">The groundwork has already started</h2>
-        <ul class="evidence">
-          <li><span class="fig">{rows.length}</span><span class="cap">original content URLs inventoried</span></li>
-          <li><span class="fig">{verified}</span><span class="cap">inspected at HTML level</span></li>
-          <li><span class="fig">17</span><span class="cap">proposed template families, from 14 observed page structures</span></li>
-          <li><span class="fig">{priority}</span><span class="cap">priority pages to design individually</span></li>
-        </ul>
-
-        <figure class="dist">
-          <figcaption>How the {rows.length} URLs fall across the proposed templates</figcaption>
-          <div class="dist-bar" role="img" aria-label={dist.map((d) => `${d.name}: ${d.n}`).join('; ')}>
-            {dist.map((d, i) => <span style={`flex:${d.n};background:${colours[i]};color:${textOn[i]}`}>{d.n > 90 ? d.n : ''}</span>)}
-          </div>
-          <ul class="dist-key">
-            {dist.map((d, i) => <li><span class="sw" style={`background:${colours[i]}`}></span>{d.name} <strong>{d.n}</strong></li>)}
-          </ul>
-        </figure>
-
-        <div class="cols-2 implications">
-          <p><strong>Your content is an asset.</strong> Hundreds of articles, publications and policy records carry forward into redesigned templates.</p>
-          <p><strong>Recurring structures make templates efficient.</strong> Many records share one design; priority pages still get individual UX.</p>
-          <p><strong>Specialist tools stay.</strong> Map, directory, filters and forms are retained and adapted, not rebuilt.</p>
-          <p><strong>Some things need access to confirm.</strong> The 197 Policy Tracker URLs were not inspected; robots.txt excludes them.</p>
-        </div>
-        <p><a class="arrow-link strong" href="/delivery/#detailed-scope">Explore the detailed page and template inventory</a></p>
-      </div>
+      <p class="text lead found-s">inventoried in December. Four templates carry {big} of them; ten are designed individually. The {count(16)} Policy Tracker records could not be inspected: robots.txt excludes them.</p>
     </div>
+    <Band
+      label={`The ${rows.length} pages by proposed template`}
+      segs={[
+        { label: 'Editorial detail', value: count(6), color: 'var(--navy)' },
+        { label: 'Publication detail', value: count(9), color: 'var(--blue)' },
+        { label: 'Policy Tracker, not inspected', value: count(16), color: 'var(--navy)', outline: true },
+        { label: 'Event detail', value: count(7), color: 'var(--pale)' },
+        { label: 'Other', value: rows.length - big, color: 'var(--yellow)' },
+      ]}
+      note={`${rows.length - big} more: the ten individually designed pages and twelve listing and flexible pages.`}
+    />
+    <p class="g found-link"><a class="main" href="/delivery/#detailed-scope">Every page, and what happens to it (2.1)</a></p>
   </section>
 
-  <section class="section section--tint" id="scope" aria-labelledby="scope-title">
-    <div class="wrap">
-      <p class="eyebrow">Proposed scope</p>
-      <h2 id="scope-title">Seven workstreams, one team</h2>
-      <ol class="workstreams">
-        {workstreams.map((w, i) => (
-          <li>
-            <h3><span aria-hidden="true">{i + 1}</span> {w.title}</h3>
-            <ul>{w.items.map((it) => <li>{it}</li>)}</ul>
-            {w.note && <p class="ws-note">{w.note}</p>}
+  <section class="wrap g sec--l" id="scope" aria-labelledby="sc">
+    <div class="marg">
+      <h2 id="sc" class="folio"><span class="fn">1.3</span>Scope, dates and fee</h2>
+      <p class="note">The seven preparatory activities you asked for (€3,400) are priced as separate lines: <a href="/delivery/#investment">2.10</a></p>
+    </div>
+    <div class="main">
+      <p class="index-head" aria-hidden="true"><span></span><span></span><span>Dates</span><span>Fee</span></p>
+      <ol class="index">
+        {scope.map((s) => (
+          <li class="irow">
+            <span class="no">{s.no}</span>
+            <span class="ti"><span class={`pmark${s.c ? '' : ' pmark--none'}`} style={s.c ? `background:${s.c}` : undefined} aria-hidden="true"></span>{s.title}</span>
+            <span class="dt"><span class="visually-hidden">Dates: </span>{s.dt}</span>
+            <span class="fe"><span class="visually-hidden">Fee: </span>{eur(s.fee)}</span>
+            <span class="ds">{s.ds}</span>
           </li>
         ))}
       </ol>
-      <p><a class="arrow-link" href="/delivery/#methodology">Full methodology and detailed scope</a></p>
+      <p class="index-total"><span>Total, excluding VAT</span><span>{eur(total)}</span></p>
     </div>
   </section>
 
-  <section class="section" id="technical-approach" aria-labelledby="tech-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">Build on what works</p></div>
-      <div>
-        <h2 id="tech-title">Preserve the foundations. Improve the experience.</h2>
-        <p>Keeping Craft removes the need for a conventional full-site migration. Schema changes, content transformations and validation are still included, and technical discovery confirms the installation is suitable.</p>
-        <div class="rev">
-          <div class="rev-col rev-retain"><h3>Retain</h3><ul>{rev.retain.map((x) => <li>{x}</li>)}</ul></div>
-          <div class="rev-arrow" aria-hidden="true">→</div>
-          <div class="rev-col rev-evolve"><h3>Evolve</h3><ul>{rev.evolve.map((x) => <li>{x}</li>)}</ul></div>
-          <div class="rev-arrow" aria-hidden="true">→</div>
-          <div class="rev-col rev-validate"><h3>Validate</h3><ul>{rev.validate.map((x) => <li>{x}</li>)}</ul></div>
-        </div>
-        <p><a class="arrow-link" href="/delivery/#technical">Technical approach and existing functionality</a></p>
+  <section class="wrap g sec" id="technical-approach" aria-labelledby="cr">
+    <div class="marg"><p class="folio"><span class="fn">1.4</span>Platform</p></div>
+    <div class="main">
+      <h2 id="cr" class="h2">Craft stays</h2>
+      <div class="ledger">
+        <div><h3>Kept</h3><p>Craft CMS, content models and relationships, the editorial workflow, map, directory, publication filters, forms, the newsletter connection and your identity.</p></div>
+        <div><h3>Redesigned</h3><p>Structure and navigation, journeys for each audience, the ten priority pages and their copy, seventeen templates and the responsive front end.</p></div>
+        <div><h3>Checked before launch</h3><p>Content and assets, integrations and permissions, WCAG 2.2 AA, SEO and redirects, performance. No full migration: the developer adapts a copy of your installation on staging.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section section--tint" id="delivery-overview" aria-labelledby="dov-title">
-    <div class="wrap">
-      <p class="eyebrow">Delivery overview</p>
-      <h2 id="dov-title">Four months to launch on 23 April</h2>
-      <ol class="months">
-        {months.map((m) => <li><h3>{m.m}</h3><ul>{m.items.map((x) => <li class={x.startsWith('Launch') ? 'launch' : ''}>{x}</li>)}</ul></li>)}
-      </ol>
-      <ul class="link-row">
-        <li><a href="/delivery/#detailed-scope">Detailed scope</a></li>
-        <li><a href="/delivery/#methodology">Methodology</a></li>
-        <li><a href="/delivery/#timeline">Timeline and milestones</a></li>
-        <li><a href="/delivery/#investment">Investment</a></li>
-      </ul>
+  <section class="wrap sec--l" aria-labelledby="letter">
+    <div class="letter navy">
+      <img src="/img/danielle-jacobson.jpg" width="511" height="512" alt="Portrait of Danielle Jacobson" loading="lazy" />
+      <div class="letter-tx">
+        <h2 id="letter" class="visually-hidden">From Danielle Jacobson</h2>
+        <p>From 2022 to 2026 I ran website projects at BX Studio, latterly as Technical Design Director. Since 2024 I have led communication on three EU energy projects at New Energy Coalition.</p>
+        <p>I would lead this project myself, with a UX specialist, a UI designer, a senior Craft developer and a development project manager.</p>
+        <p class="sig">Danielle Jacobson<span>Lead contractor, Groningen</span></p>
+      </div>
     </div>
   </section>
 
-  <section class="section section--navy next-chapter-wrap" aria-label="Next chapter">
-    <div class="wrap">
-      <a class="next-chapter" href="/delivery/">
-        <span class="k">02 · Project delivery</span>
-        <span class="t">Explore the delivery plan and investment <span aria-hidden="true">→</span></span>
-      </a>
-    </div>
-  </section>
+  <nav class="wrap sec" aria-label="Continue reading">
+    <ol class="onward">
+      <li><span class="fn">2.1</span><a href="/delivery/#detailed-scope">Every page, and what happens to it</a><span class="meta">997 pages</span></li>
+      <li><span class="fn">2.6</span><a href="/delivery/#timeline">Timeline</a><span class="meta">4 Jan – 30 Apr</span></li>
+      <li><span class="fn">2.10</span><a href="/delivery/#investment">Investment</a><span class="meta">€38,500</span></li>
+      <li><span class="fn">3</span><a href="/partner/">Your project partner</a><span class="meta">Experience and team</span></li>
+    </ol>
+  </nav>
 </Base>
+
+<style>
+  .cover-top { align-items: end; }
+  .cover-h { grid-column: 1 / 9; }
+  .cover-col { grid-column: 9 / 13; }
+  .cover-fee { margin-top: 40px; }
+  .cover-plan { margin-top: 48px; }
+  .found-head { align-items: start; }
+  .found-fig { margin-top: 18px; }
+  .found-s { padding-top: 36px; }
+  .found-head + .band { margin-top: 56px; }
+  .found-link { margin-top: 8px; }
+  .ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gut); margin-top: 28px; font-size: 15px; }
+  .ledger h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .letter { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+  .letter img { width: 100%; height: auto; }
+  .letter-tx { padding: 48px 64px 48px 56px; max-width: 46rem; }
+  .letter-tx p { font-size: 22px; line-height: 1.45; font-weight: 500; }
+  .letter-tx .sig { font-size: 18px; font-weight: 600; margin-top: 28px; }
+  .letter-tx .sig span { display: block; font-size: 14px; font-weight: 400; color: var(--on-navy-soft); }
+  @media (max-width: 1200px) { .cover-h { grid-column: 1 / 13; } .cover-col { grid-column: 1 / 8; margin-top: 28px; } .letter-tx p { font-size: 20px; } }
+  @media (max-width: 900px) {
+    .cover-col { grid-column: 1 / -1; justify-self: stretch; width: 100%; }
+    .found-s { padding-top: 12px; }
+    .ledger { grid-template-columns: 1fr; row-gap: 20px; }
+    .letter { grid-template-columns: 1fr; }
+    .letter img { max-width: 400px; }
+    .letter-tx { padding: 28px 20px 32px; }
+    .letter-tx p { font-size: 19px; }
+  }
+  @media (max-width: 700px) { .cover-fee { margin-top: 28px; } .cover-plan { margin-top: 32px; } .found-head + .band { margin-top: 28px; } }
+</style>

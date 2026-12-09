@@ -1,10 +1,10 @@
 ---
+import '@fontsource/raleway/latin-300.css';
 import '@fontsource/raleway/latin-400.css';
 import '@fontsource/raleway/latin-500.css';
 import '@fontsource/raleway/latin-600.css';
 import '@fontsource/raleway/latin-700.css';
 import '../styles/global.css';
-import '../styles/site.css';
 import '../styles/print.css';
 import { meta, nav } from '../data/content';
 
@@ -20,79 +20,45 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Proposal to {meta.client} by {meta.author}</title>
     <meta name="description" content={description} />
-    <!-- Private proposal preview. noindex is NOT access control: host behind authentication. -->
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="author" content={meta.author} />
-    <meta name="theme-color" content="#164384" />
+    <meta name="theme-color" content="#eaf4f9" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body data-chapter={chapter}>
     <a class="skip-link" href="#main">Skip to content</a>
-
     <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="author-mark" href="/">
-          <span class="am-name">{meta.author}</span>
-          <span class="am-sub">Proposal for {meta.client}</span>
-        </a>
-        <nav aria-label="Proposal chapters">
-          <ul class="chapters">
-            {nav.map((n) => (
-              <li>
-                <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>
-                  <span class="n" aria-hidden="true">{n.n}</span>
-                  <span>{n.label}</span>
-                </a>
-              </li>
-            ))}
+      <div class="wrap">
+        <a class="who" href="/">{meta.author} <span>· Proposal for {meta.client}</span></a>
+        <nav aria-label="Proposal">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.short}</a></li>)}
+            <li><a href="/proposal-danielle-jacobson-rescoop.pdf" download>PDF<span class="visually-hidden"> of the full proposal</span></a></li>
           </ul>
         </nav>
-        <a class="pdf-link" href="/proposal-danielle-jacobson-rescoop.pdf" download aria-label="Download the full proposal (PDF)">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Full proposal <abbr title="Portable Document Format">PDF</abbr></span>
-        </a>
       </div>
     </header>
-
-    <div class="print-only print-masthead">
-      <p><strong>{meta.title}</strong></p>
-      <p>{meta.version} for {meta.client} · {meta.author} · {meta.date}</p>
-    </div>
-
+    <div class="print-only print-masthead"><p>Website revamp proposal for {meta.client} · {meta.author} · {meta.date}</p></div>
     <main id="main" tabindex="-1">
       <slot />
     </main>
-
     <footer class="site-footer">
-      <div class="wrap footer-grid">
-        <div>
-          <p class="footer-title">{meta.title}</p>
-          <p class="small">An independent proposal by {meta.author} in response to the {meta.client} call for tenders for its website revamp. This is not a {meta.client} website and is not affiliated with or endorsed by {meta.client}.</p>
-        </div>
-        <nav aria-label="Proposal chapters (footer)">
-          <ul class="footer-nav">
-            {nav.map((n) => <li><a href={n.href}>{n.n} {n.label}</a></li>)}
-            <li><a href="/proposal-danielle-jacobson-rescoop.pdf" download>Full proposal (PDF)</a></li>
-          </ul>
-        </nav>
-        <div class="small">
-          <p>Confidential: prepared for the REScoop.eu selection panel. Fees exclude VAT. Dates are indicative planning assumptions.</p>
-          <p>{meta.date} · {meta.contact.location}</p>
-        </div>
+      <div class="wrap g">
+        <p class="marg">{meta.author}<br /><span class="fl">{meta.date}</span></p>
+        <p class="text">An independent proposal in response to the {meta.client} call for tenders for its website revamp. Not affiliated with or endorsed by {meta.client}. Fees exclude VAT; dates are planning assumptions until award.</p>
+        <ul class="side">
+          {nav.map((n) => <li><a href={n.href}>{n.n} {n.label}</a></li>)}
+          <li><a href="/proposal-danielle-jacobson-rescoop.pdf" download>Full proposal (PDF)</a></li>
+        </ul>
       </div>
     </footer>
-
     <script is:inline>
-      // Expand every accordion for printing so no detail is lost, then restore.
       (function () {
         var opened = [];
         window.addEventListener('beforeprint', function () {
           document.querySelectorAll('details:not([open]):not([data-noprint])').forEach(function (d) { d.setAttribute('open', ''); opened.push(d); });
         });
-        window.addEventListener('afterprint', function () {
-          opened.forEach(function (d) { d.removeAttribute('open'); });
-          opened = [];
-        });
+        window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.removeAttribute('open'); }); opened = []; });
       })();
     </script>
   </body>

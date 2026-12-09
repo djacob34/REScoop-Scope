@@ -197,3 +197,72 @@ for (const l of lanes) {
     if (wd === 0 || wd === 6) throw new Error('Weekend milestone ' + m.label);
   }
 }
+
+// ---- Phase plans for the editorial plan graphic (D1) ----
+// Colour encodes phase, in brand order: navy, blue, sky, green, yellow.
+export const PHASE = { discovery: '#164384', structure: '#086ea0', design: '#189bb9', build: '#7ebb47', launch: '#fbb81d' } as const;
+export interface PlanSeg { start: string; end: string; color: string; style?: 'solid' | 'outline' | 'thin'; label?: string }
+export interface PlanRow { label: string; dates: string; segs: PlanSeg[]; notches?: string[]; ticks?: string[]; role?: string }
+export interface PlanGate { date: string; label: string; strong?: boolean }
+
+/** The whole programme in five phases (proposal cover, delivery timeline). */
+export const coverPlan: { rows: PlanRow[]; gates: PlanGate[] } = {
+  rows: [
+    { label: 'Discovery', dates: '4–15 Jan', segs: [{ start: '2027-01-04', end: '2027-01-15', color: PHASE.discovery }], notches: ['2027-01-15'] },
+    { label: 'Structure, wireframes and copy', dates: '11 Jan – 11 Feb', segs: [{ start: '2027-01-11', end: '2027-02-11', color: PHASE.structure }], notches: ['2027-01-22', '2027-02-11'] },
+    { label: 'Visual design', dates: '25 Jan – 2 Mar', segs: [{ start: '2027-01-25', end: '2027-03-02', color: PHASE.design }], notches: ['2027-02-10', '2027-03-02'] },
+    { label: 'Craft development', dates: '11 Jan – 26 Mar', segs: [{ start: '2027-01-11', end: '2027-01-15', color: PHASE.build }, { start: '2027-02-15', end: '2027-03-26', color: PHASE.build }] },
+    { label: 'Testing, launch and handover', dates: '22 Mar – 30 Apr', segs: [{ start: '2027-03-22', end: '2027-04-23', color: PHASE.launch }, { start: '2027-04-26', end: '2027-04-30', color: PHASE.launch, style: 'outline' }], notches: ['2027-04-16', '2027-04-23'] },
+  ],
+  gates: [
+    { date: '2027-01-22', label: 'Sitemap approved' },
+    { date: '2027-02-10', label: 'Homepage approved' },
+    { date: '2027-03-02', label: 'Design approved' },
+    { date: '2027-04-16', label: 'Acceptance' },
+    { date: '2027-04-23', label: 'Launch', strong: true },
+  ],
+};
+
+/** The full plan for the delivery timeline. */
+export const fullPlan: { rows: PlanRow[]; gates: PlanGate[] } = {
+  rows: [
+    { label: 'Discovery and kickoffs', dates: '4–15 Jan', role: 'Danielle, UX', segs: [{ start: '2027-01-04', end: '2027-01-15', color: PHASE.discovery }], ticks: ['2027-01-04', '2027-01-06'], notches: ['2027-01-15'] },
+    { label: 'Structure and journeys', dates: '11–22 Jan', role: 'UX, Danielle', segs: [{ start: '2027-01-11', end: '2027-01-22', color: PHASE.structure }], notches: ['2027-01-22'] },
+    { label: 'Wireframes and copy, four batches', dates: '25 Jan – 11 Feb', role: 'Danielle', segs: [{ start: '2027-01-25', end: '2027-02-11', color: PHASE.structure }], notches: ['2027-01-27', '2027-02-01', '2027-02-03', '2027-02-11'] },
+    { label: 'Homepage: two hero rounds, full page', dates: '25 Jan – 10 Feb', role: 'UI designer', segs: [{ start: '2027-01-25', end: '2027-02-10', color: PHASE.design }], notches: ['2027-01-29', '2027-02-03', '2027-02-10'] },
+    { label: 'Design batches 2 to 4', dates: '10 Feb – 2 Mar', role: 'UI designer', segs: [{ start: '2027-02-10', end: '2027-03-02', color: PHASE.design }], notches: ['2027-02-23', '2027-02-25', '2027-03-02'] },
+    { label: 'Craft: assessment, then development', dates: '11–15 Jan · 15 Feb – 26 Mar', role: 'Craft developer, dev PM', segs: [{ start: '2027-01-11', end: '2027-01-15', color: PHASE.build }, { start: '2027-02-15', end: '2027-03-26', color: PHASE.build }] },
+    { label: 'Validation, QA and acceptance', dates: '22 Mar – 16 Apr', role: 'Whole team', segs: [{ start: '2027-03-22', end: '2027-04-16', color: PHASE.launch }], notches: ['2027-04-09', '2027-04-16'] },
+    { label: 'Launch and stabilisation', dates: '19–30 Apr', role: 'Whole team', segs: [{ start: '2027-04-19', end: '2027-04-23', color: PHASE.launch }, { start: '2027-04-26', end: '2027-04-30', color: PHASE.launch, style: 'outline' }], notches: ['2027-04-23'] },
+    { label: 'Members’ space, with the Odoo contractor', dates: '11 Jan – 12 Feb', role: 'UX, Danielle', segs: [{ start: '2027-01-11', end: '2027-02-12', color: PHASE.structure, style: 'thin' }] },
+  ],
+  gates: [
+    { date: '2027-01-15', label: 'Findings approved' },
+    { date: '2027-01-22', label: 'Sitemap approved' },
+    { date: '2027-02-10', label: 'Homepage approved' },
+    { date: '2027-02-11', label: 'Wireframes approved' },
+    { date: '2027-03-02', label: 'Design approved' },
+    { date: '2027-04-16', label: 'Acceptance' },
+    { date: '2027-04-23', label: 'Launch', strong: true },
+  ],
+};
+
+/** Close-up of how the work hands over, 4 Jan – 5 Mar. */
+export const handoverPlan: { start: string; end: string; rows: PlanRow[]; gates: PlanGate[] } = {
+  start: '2027-01-04', end: '2027-03-05',
+  rows: [
+    { label: 'Kickoffs and discovery', dates: '4–15 Jan', role: 'Danielle, UX specialist', segs: [{ start: '2027-01-04', end: '2027-01-15', color: PHASE.discovery }], ticks: ['2027-01-04', '2027-01-06'], notches: ['2027-01-15'] },
+    { label: 'Structure and journeys', dates: '11–22 Jan', role: 'UX specialist, Danielle', segs: [{ start: '2027-01-11', end: '2027-01-22', color: PHASE.structure }], notches: ['2027-01-22'] },
+    { label: 'Wireframes and copy, written together', dates: '25 Jan – 11 Feb', role: 'Danielle', segs: [{ start: '2027-01-25', end: '2027-02-11', color: PHASE.structure }], notches: ['2027-01-27', '2027-02-01', '2027-02-03', '2027-02-11'] },
+    { label: 'Homepage first: hero rounds 29 Jan and 3 Feb', dates: '25 Jan – 10 Feb', role: 'UI designer', segs: [{ start: '2027-01-25', end: '2027-02-10', color: PHASE.design }], notches: ['2027-01-29', '2027-02-03', '2027-02-10'] },
+    { label: 'Batches 2 to 4 in high fidelity', dates: '10 Feb – 2 Mar', role: 'UI designer', segs: [{ start: '2027-02-10', end: '2027-03-02', color: PHASE.design }], notches: ['2027-02-23', '2027-02-25', '2027-03-02'] },
+    { label: 'Craft: technical assessment, then build from approved designs', dates: '11–15 Jan · from 15 Feb', role: 'Craft developer', segs: [{ start: '2027-01-11', end: '2027-01-15', color: PHASE.build }, { start: '2027-02-15', end: '2027-03-05', color: PHASE.build }] },
+    { label: 'Members’ space UX and handoff', dates: '11 Jan – 12 Feb', role: 'UX specialist, Danielle', segs: [{ start: '2027-01-11', end: '2027-02-12', color: PHASE.structure, style: 'thin' }] },
+  ],
+  gates: [
+    { date: '2027-01-22', label: 'Sitemap approved' },
+    { date: '2027-02-10', label: 'Homepage approved', strong: true },
+    { date: '2027-02-11', label: 'Wireframes approved' },
+    { date: '2027-03-02', label: 'Design approved' },
+  ],
+};

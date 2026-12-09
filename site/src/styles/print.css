@@ -1,49 +1,35 @@
 @media print {
   @page { size: A4; margin: 16mm 15mm 18mm; }
-  :root { --fs-hero: 30pt; --fs-h2: 20pt; --fs-h3: 13pt; --fs-body: 10.5pt; --fs-small: 9pt; --fs-label: 7.5pt; --space-6: 10mm; --space-5: 8mm; --space-4: 6mm; }
+  :root { --m: 0; --gut: 5mm; --gap-s: 7mm; --gap-m: 10mm; --gap-l: 14mm; }
   html { scroll-padding-top: 0; }
-  body { color: #000; background: #fff; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .site-header, .skip-link, .pdf-link, .hero-motif, .next-chapter-wrap, .no-print { display: none !important; }
+  body { font-size: 10pt; line-height: 1.45; color: #000; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .site-header, .skip-link, .site-footer nav, .site-footer .side, .d-toc, .onward, nav[aria-label='Continue reading'] { display: none !important; }
   .print-only { display: block !important; }
-  .print-masthead { border-bottom: 2px solid #164384; padding-bottom: 3mm; margin-bottom: 4mm; font-size: 9pt; color: #45577a; }
-  .print-masthead p { margin: 0; max-width: none; }
-  .wrap { width: 100%; }
-  .section { padding-block: 6mm; break-inside: auto; }
-  .section--navy { background: #fff !important; color: #000; border-top: 2px solid #164384; }
-  .section--navy h2, .section--navy h3, .section--navy strong, .section--navy .lede, .section--navy a { color: #164384 !important; }
-  .section--navy .eyebrow { color: #086ea0; }
-  .glance { background: #fff; color: #000; border: 2px solid #164384; }
-  .glance h2, .glance dd, .glance a { color: #164384; }
-  .glance dt { color: #45577a; }
-  .glance dl > div { border-top-color: #d0e4ee; }
-  .contact-card { border-color: #164384; }
-  .contact-card dt { color: #45577a; }
-  .signature { color: #164384; }
-  .grid-ed { display: block; }
-  .grid-ed > .label-col { position: static; }
-  h2, h3 { break-after: avoid; }
-  li, tr, .case, .batch, .evidence li, .gov li, .team li { break-inside: avoid; }
-  details.acc > summary::after { display: none; }
-  details.acc > .acc-body { display: block !important; }
-  a { color: inherit; text-decoration: none; }
-  .table-wrap { overflow: visible; }
+  .print-masthead { font-size: 8.5pt; color: #4a5d80; padding-bottom: 3mm; margin-bottom: 4mm; border-bottom: 1px solid #164384; }
+  .wrap { width: 100%; max-width: none; padding: 0; }
+  .plane { background: #eaf4f9; padding: 8mm 6mm; }
+  .display { font-size: 28pt; }
+  .figure { font-size: 34pt; }
+  .h2, .lead, .p-lead, .p-intro, .p-close-t { font-size: 13pt; }
+  .irow .ti { font-size: 15pt; }
+  .tm-role, .proj .p-name, .ex-name { font-size: 13pt; }
+  h2, h3, .folio, .marg { break-after: avoid; }
+  li, tr, figure, .irow, .tm, .proj, .ex-fam { break-inside: avoid; }
+  .plan, .band { break-inside: avoid; }
   table { font-size: 8.5pt; }
-  .gantt-figure { display: block !important; }
-  .gantt-scroll { overflow: visible; }
-  .gantt { min-width: 0; --label-w: 34mm; font-size: 6.5pt; }
-  .gantt-bar { font-size: 6pt; }
-  .mobile-timeline { display: none !important; }
-  .site-footer { background: #fff; color: #45577a; border-top: 1px solid #d0e4ee; padding-block: 4mm; }
-  .site-footer a, .footer-title { color: #164384; }
-  .footer-nav { display: none; }
-  .facts .fig, .evidence .fig, .budget-total { font-size: 22pt; }
-  .chapter-hero .chapter-no { font-size: 40pt; color: #d0e4ee; }
-  .chapter-hero, .hero { padding-block: 4mm; }
-  .steps > li::after { display: none; }
-  .eyebrow, h2, h3, .label-col { break-after: avoid; page-break-after: avoid; }
-  .label-col + * { break-before: avoid; }
+  .table-scroll { overflow: visible; }
   #investment { break-before: page; }
   #investment tfoot { display: table-row-group; }
-  .gantt-figure { break-inside: avoid; overflow: visible; }
-  .ex-controls, .ex-count { display: none !important; }
+  #timeline { break-before: page; }
+  .navy { background: #fff !important; color: #000; border-top: 2px solid #164384; }
+  .navy a, .navy strong, .navy .p-close-t, .navy h2 { color: #164384 !important; }
+  .letter { display: block !important; }
+  .letter img, .p-portrait { width: 38mm !important; max-width: 38mm !important; height: auto !important; }
+  .h2m-m { max-width: 32mm !important; }
+  .h2m-a { max-width: 130mm; }
+  .site-footer { background: #fff; color: #4a5d80; padding-block: 4mm; }
+  .site-footer a { color: #164384; }
+  a { color: inherit; text-decoration: none; }
+  .ex-controls, .ex-count, .ex-body, .ex-more { display: none !important; }
+  details:not([data-noprint]) > *:not(summary) { display: block; }
 }

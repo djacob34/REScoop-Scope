@@ -1,6 +1,7 @@
 ---
 import inventory from '../data/inventory.json';
 import { families, treatmentLabels } from '../data/content';
+import Band from './Band.astro';
 
 type Row = [string, string, string, string, number, string, string, string];
 const rows = inventory.rows as Row[];
@@ -11,106 +12,92 @@ const groups = Object.entries(families).map(([n, f]) => {
   return { id, ...f, count: rs.length, verified };
 });
 const groupOrder = ['Priority pages', 'Content collections', 'Functional and utility'] as const;
-const verLabel = (g: { count: number; verified: number }) =>
-  g.count === 0 ? 'No existing URL' : g.verified === g.count ? 'HTML inspected' : g.verified === 0 ? 'Not yet verified' : `${g.verified} of ${g.count} inspected`;
+const byId = (id: number) => groups.find((g) => g.id === id)!;
+const others = rows.length - [6, 9, 16, 7].reduce((s, id) => s + byId(id).count, 0);
+const batchName: Record<string, string> = { B1: 'Batch 1', B2: 'Batch 2', B3: 'Batch 3', B4: 'Batch 4' };
 ---
 <div class="explorer" data-explorer>
-  <form class="ex-controls" role="search" aria-label="Filter the page inventory" data-controls hidden>
-    <div class="ex-field ex-search">
-      <label for="ex-q">Search titles, URLs and templates</label>
-      <input id="ex-q" name="q" type="search" autocomplete="off" placeholder="e.g. membership, toolbox, Policy Tracker" />
-    </div>
-    <div class="ex-field">
-      <label for="ex-t">Proposed template</label>
-      <select id="ex-t" name="t">
-        <option value="">All templates</option>
-        {groups.map((g) => <option value={g.id}>{g.id}. {g.name}</option>)}
-      </select>
-    </div>
-    <div class="ex-field">
-      <label for="ex-b">Design batch</label>
-      <select id="ex-b" name="b">
-        <option value="">All batches</option>
-        <option value="B1">Batch 1: Homepage</option>
-        <option value="B2">Batch 2: Priority pages</option>
-        <option value="B3">Batch 3: Collections</option>
-        <option value="B4">Batch 4: Functional and utility</option>
-      </select>
-    </div>
-    <div class="ex-field">
-      <label for="ex-d">Design treatment</label>
-      <select id="ex-d" name="d">
-        <option value="">All treatments</option>
-        {Object.entries(treatmentLabels).map(([k, v]) => <option value={k}>{v}</option>)}
-      </select>
-    </div>
-    <div class="ex-field">
-      <label for="ex-v">Verification</label>
-      <select id="ex-v" name="v">
-        <option value="">Any status</option>
-        <option value="V">HTML inspected</option>
-        <option value="U">Not yet verified</option>
-      </select>
-    </div>
-    <div class="ex-actions">
-      <button type="button" class="btn btn--ghost btn--sm" data-priority>Show individually designed pages</button>
-      <button type="reset" class="btn btn--ghost btn--sm">Reset</button>
-    </div>
+  <Band
+    label="The 997 inventoried pages by proposed template. Select a segment to filter the index below."
+    interactive
+    segs={[
+      { label: 'Editorial detail', value: byId(6).count, color: 'var(--navy)', filter: '6' },
+      { label: 'Publication detail', value: byId(9).count, color: 'var(--blue)', filter: '9' },
+      { label: 'Policy Tracker, not inspected', value: byId(16).count, color: 'var(--navy)', outline: true, filter: '16' },
+      { label: 'Event detail', value: byId(7).count, color: 'var(--pale)', filter: '7' },
+      { label: 'Other templates', value: others, color: 'var(--yellow)', filter: 'other' },
+    ]}
+    note={`${others} more in thirteen other templates, including the ten individually designed pages.`}
+  />
+
+  <form class="ex-controls" role="search" aria-label="Filter the page index" data-controls hidden>
+    <label class="ex-q"><span class="visually-hidden">Search titles and addresses</span>
+      <input name="q" type="search" autocomplete="off" placeholder="Search titles and addresses" />
+    </label>
+    <label>Template
+      <select name="t"><option value="">all</option>{groups.map((g) => <option value={g.id}>{g.name}</option>)}</select>
+    </label>
+    <label>Batch
+      <select name="b"><option value="">all</option><option value="B1">1, homepage</option><option value="B2">2, priority pages</option><option value="B3">3, collections</option><option value="B4">4, functional</option></select>
+    </label>
+    <label>Treatment
+      <select name="d"><option value="">all</option>{Object.entries(treatmentLabels).map(([k, v]) => <option value={k}>{v.toLowerCase()}</option>)}</select>
+    </label>
+    <label>Status
+      <select name="v"><option value="">all</option><option value="V">inspected</option><option value="U">not inspected</option></select>
+    </label>
+    <button type="reset" class="ex-reset">Clear</button>
   </form>
-  <p class="ex-count" aria-live="polite" data-count><strong>{rows.length}</strong> original content URLs in 17 proposed template families</p>
+
+  <p class="ex-count lead" aria-live="polite" data-count><strong class="num">{rows.length}</strong> pages in 17 template families</p>
 
   {groupOrder.map((go) => (
     <section class="ex-group" aria-labelledby={`exg-${go.replace(/\W+/g, '')}`}>
       <h3 id={`exg-${go.replace(/\W+/g, '')}`} class="ex-group-title">{go}</h3>
       {groups.filter((g) => g.group === go).map((g) => (
-        <details class="acc ex-fam" data-noprint data-fam={g.id}>
+        <details class="ex-fam" data-fam={g.id} data-noprint>
           <summary>
-            <span class="ex-fam-head">
-              <span class="ex-fam-name">{g.id}. {g.name}</span>
-              <span class="ex-fam-n"><span data-n>{g.count}</span> <span class="ex-unit">{g.count === 1 ? 'URL' : 'URLs'}</span></span>
-            </span>
-            <span class="sum-meta">Batch {g.batch.slice(1)} · {g.treatment} · <span class={g.verified < g.count ? 'unv' : ''}>{verLabel(g)}</span></span>
+            <span class="no num">{String(g.id).padStart(2, '0')}</span>
+            <span class="ex-name">{g.name}</span>
+            <span class="ex-meta">{g.treatment}. <span class="ex-batch">{batchName[g.batch]}</span>{g.verified < g.count && <strong class="ex-unv"> Not inspected.</strong>}</span>
+            <span class="ex-n num"><span data-n>{g.count}</span><span class="visually-hidden"> pages</span></span>
           </summary>
-          <div class="acc-body" data-body>
-            {g.count === 0 && <p class="small muted">No existing URL. The 404 page is designed as a new utility treatment.</p>}
-            <noscript><p class="small muted">Turn on JavaScript to list the individual URLs.</p></noscript>
+          <div class="ex-body" data-body>
+            <noscript><p class="note">Turn on JavaScript to list the individual pages.</p></noscript>
           </div>
         </details>
       ))}
     </section>
   ))}
-  <p class="small muted ex-foot">Observed HTML families are what the December 2026 review found in the public page source. Proposed templates are future design treatments, confirmed at sitemap approval. Policy Tracker URLs were not inspected because robots.txt excludes them. Supporting routes (pagination, filter states, redirects) and the structured records inside listings are counted separately and are not listed here.</p>
-  <script type="application/json" data-inventory set:html={JSON.stringify(inventory)}></script>
+  <script type="application/json" data-inventory set:html={JSON.stringify(inventory)} />
 </div>
 
 <script>
   type Row = [string, string, string, string, number, string, string, string];
-  const TREAT: Record<string, string> = { P: 'Individual page design', L: 'Listing UX and introduction', I: 'Inherits shared template', F: 'Existing functionality, redesigned', U: 'Utility treatment', D: 'Carried forward, client decision' };
-  const PAGE = 25;
-
+  const PAGE = 40;
   for (const root of document.querySelectorAll<HTMLElement>('[data-explorer]')) {
     const data = JSON.parse(root.querySelector('[data-inventory]')!.textContent || '{}');
     const rows: Row[] = data.rows;
-    const fam: Record<string, string> = data.families;
     const form = root.querySelector<HTMLFormElement>('[data-controls]')!;
     const countEl = root.querySelector<HTMLElement>('[data-count]')!;
     const famEls = [...root.querySelectorAll<HTMLDetailsElement>('details[data-fam]')];
+    const segs = [...root.querySelectorAll<HTMLButtonElement>('button.bd-seg')];
     const names: Record<number, string> = {};
-    famEls.forEach((d) => { names[Number(d.dataset.fam)] = d.querySelector('.ex-fam-name')!.textContent!.replace(/^\d+\.\s*/, ''); });
+    famEls.forEach((d) => { names[Number(d.dataset.fam)] = d.querySelector('.ex-name')!.textContent || ''; });
+    const MAIN = ['6', '9', '16', '7'];
+    let other = false;
     form.hidden = false;
-
     const shown: Record<number, number> = {};
     let current: Row[] = rows;
-
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-    const shortUrl = (u: string) => { try { const p = decodeURIComponent(new URL(u).pathname); return p === '/' ? '/' : p; } catch { return u; } };
+    const path = (u: string) => { try { const p = decodeURIComponent(new URL(u).pathname); return p === '/' ? '/' : p; } catch { return u; } };
 
     function filter(): Row[] {
       const f = new FormData(form);
       const q = String(f.get('q') || '').trim().toLowerCase();
       const t = String(f.get('t') || ''), b = String(f.get('b') || ''), d = String(f.get('d') || ''), v = String(f.get('v') || '');
       return rows.filter((r) =>
-        (!t || String(r[4]) === t) && (!b || r[5] === b) && (!d || r[6] === d) && (!v || r[7] === v) &&
+        (!t || String(r[4]) === t) && (!other || !MAIN.includes(String(r[4]))) && (!b || r[5] === b) && (!d || r[6] === d) && (!v || r[7] === v) &&
         (!q || r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q) || (names[r[4]] || '').toLowerCase().includes(q)));
     }
 
@@ -118,27 +105,21 @@ const verLabel = (g: { count: number; verified: number }) =>
       const id = Number(det.dataset.fam);
       const body = det.querySelector<HTMLElement>('[data-body]')!;
       const rs = current.filter((r) => r[4] === id);
-      if (!rs.length) { body.innerHTML = '<p class="small muted">No URLs match the current filters.</p>'; return; }
+      if (!rs.length) { body.innerHTML = '<p class="note">No pages match the current filters.</p>'; return; }
       const n = Math.min(shown[id] || PAGE, rs.length);
-      const trs = rs.slice(0, n).map((r) =>
-        `<tr><th scope="row"><a href="${esc(r[1])}" rel="noopener noreferrer">${esc(r[0])}</a><span class="ex-url">${esc(shortUrl(r[1]))}</span></th>` +
-        `<td data-label="Category">${esc(r[2])}</td>` +
-        `<td data-label="Observed HTML">${esc(fam[r[3]] || r[3])}</td>` +
-        `<td data-label="Design treatment">${esc(TREAT[r[6]] || r[6])}</td>` +
-        `<td data-label="Verification">${r[7] === 'V' ? 'HTML inspected' : '<span class="unv">Not yet verified</span>'}</td></tr>`).join('');
       body.innerHTML =
-        `<div class="table-wrap ex-table"><table class="stack"><caption class="visually-hidden">${esc(names[id])}: ${rs.length} ${rs.length === 1 ? 'URL' : 'URLs'}</caption>` +
-        `<thead><tr><th scope="col">Page and URL</th><th scope="col">Category</th><th scope="col">Observed HTML</th><th scope="col">Design treatment</th><th scope="col">Verification</th></tr></thead>` +
-        `<tbody>${trs}</tbody></table></div>` +
-        (n < rs.length ? `<p class="ex-more"><span>Showing ${n} of ${rs.length}</span> <button type="button" class="btn btn--ghost btn--sm" data-more="${id}">Show ${Math.min(PAGE * 4, rs.length - n)} more</button></p>` : '');
+        `<ul class="ex-urls" aria-label="${esc(names[id])}: ${rs.length} ${rs.length === 1 ? 'page' : 'pages'}">` +
+        rs.slice(0, n).map((r) => `<li><a href="${esc(r[1])}" rel="noopener noreferrer">${esc(r[0])}</a><span>${esc(path(r[1]))}${r[7] === 'U' ? ' · not inspected' : ''}</span></li>`).join('') +
+        `</ul>` +
+        (n < rs.length ? `<p class="ex-more">${n} of ${rs.length} shown. <button type="button" data-more="${id}">Show ${Math.min(PAGE * 3, rs.length - n)} more</button></p>` : '');
     }
 
     function update() {
       current = filter();
       const active = current.length !== rows.length;
       countEl.innerHTML = active
-        ? (current.length ? `<strong>${current.length}</strong> of ${rows.length} URLs match` : `<strong>0</strong> of ${rows.length} URLs match. Try a broader search or reset the filters.`)
-        : `<strong>${rows.length}</strong> original content URLs in 17 proposed template families`;
+        ? (current.length ? `<strong class="num">${current.length}</strong> of ${rows.length} pages match` : `<strong class="num">0</strong> of ${rows.length} pages match. Clear the filters or try another word.`)
+        : `<strong class="num">${rows.length}</strong> pages in 17 template families`;
       famEls.forEach((d) => {
         const id = Number(d.dataset.fam);
         const n = current.filter((r) => r[4] === id).length;
@@ -149,46 +130,71 @@ const verLabel = (g: { count: number; verified: number }) =>
       });
       root.querySelectorAll<HTMLElement>('.ex-group').forEach((g) => { g.hidden = [...g.querySelectorAll('details')].every((d) => d.hidden); });
       if (active && current.length <= 60) famEls.forEach((d) => { if (!d.hidden && !d.open) d.open = true; });
+      const t = (form.elements.namedItem('t') as HTMLSelectElement).value;
+      segs.forEach((s) => s.setAttribute('aria-pressed', String((s.dataset.filter === 'other' && other) || (!!t && s.dataset.filter === t))));
     }
 
     famEls.forEach((d) => d.addEventListener('toggle', () => { if (d.open) renderBody(d); }));
+    segs.forEach((s) => s.addEventListener('click', () => {
+      const sel = form.elements.namedItem('t') as HTMLSelectElement;
+      const on = s.getAttribute('aria-pressed') === 'true';
+      if (s.dataset.filter === 'other') { other = !on; sel.value = ''; } else { other = false; sel.value = on ? '' : s.dataset.filter!; }
+      update();
+    }));
     root.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-more]');
-      if (btn) { const id = Number(btn.dataset.more); shown[id] = (shown[id] || PAGE) + PAGE * 4; const det = btn.closest('details') as HTMLDetailsElement; renderBody(det); const rowsNow = det.querySelectorAll('tbody tr'); const target = rowsNow[Math.min(shown[id] - PAGE * 4, rowsNow.length - 1)]?.querySelector('a') as HTMLElement | null; if (target) target.focus(); }
-      if ((e.target as HTMLElement).closest('[data-priority]')) { (form.elements.namedItem('d') as HTMLSelectElement).value = 'P'; update(); }
+      if (!btn) return;
+      const id = Number(btn.dataset.more);
+      const before = shown[id] || PAGE;
+      shown[id] = before + PAGE * 3;
+      const det = btn.closest('details') as HTMLDetailsElement;
+      renderBody(det);
+      (det.querySelectorAll('.ex-urls a')[before] as HTMLElement | undefined)?.focus();
     });
     form.addEventListener('input', update);
     form.addEventListener('change', update);
     form.addEventListener('submit', (e) => e.preventDefault());
-    form.addEventListener('reset', () => setTimeout(() => { famEls.forEach((d) => (d.open = false)); update(); }, 0));
+    form.addEventListener('reset', () => setTimeout(() => { other = false; famEls.forEach((d) => (d.open = false)); update(); }, 0));
   }
 </script>
 
 <style is:global>
-  .ex-controls { display: grid; gap: var(--space-2); grid-template-columns: 1fr; padding: var(--space-3) 0; border-top: 2px solid var(--navy); }
-  @media (min-width: 48rem) { .ex-controls { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 72rem) { .ex-controls { grid-template-columns: 2fr repeat(4, 1fr); } }
-  .ex-field { display: grid; gap: 0.3rem; }
-  .ex-field label { font-size: var(--fs-label); font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
-  .ex-field input, .ex-field select { font: inherit; font-size: 0.95rem; padding: 0.6rem 0.7rem; border: 1px solid var(--muted); border-radius: 3px; background: var(--white); color: var(--ink); min-height: 2.75rem; width: 100%; }
-  .ex-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: end; }
-  @media (min-width: 72rem) { .ex-actions { grid-column: 1 / -1; } }
-  .ex-count { font-size: 1rem; margin: var(--space-2) 0 var(--space-3); }
-  .ex-group { margin-bottom: var(--space-3); }
-  .ex-group-title { font-size: var(--fs-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin: var(--space-3) 0 0.25rem; }
-  .ex-fam-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
-  .ex-fam-n { font-variant-numeric: tabular-nums; color: var(--ink-strong); white-space: nowrap; }
-  .ex-unit { font-weight: 500; color: var(--muted); font-size: var(--fs-small); }
-  .unv { color: #8a4b00; font-weight: 600; }
-  .ex-url { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); overflow-wrap: anywhere; word-break: break-word; }
-  .ex-table table { font-size: 0.88rem; }
-  .ex-table th[scope='row'] { min-width: 14rem; max-width: 26rem; font-weight: 600; }
-  .ex-table th[scope='row'] a { overflow-wrap: anywhere; }
-  .ex-more { display: flex; align-items: center; gap: 1rem; font-size: var(--fs-small); color: var(--muted); }
-  .ex-foot { max-width: 46rem; margin-top: var(--space-3); }
-  @media print {
-    .ex-controls, .ex-count { display: none !important; }
-    .ex-fam > summary::after { display: none; }
-    .ex-fam .acc-body { display: none !important; }
+  .explorer .band { margin-bottom: 8px; }
+  .ex-controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; margin: 40px 0 24px; font-size: 15px; }
+  .ex-controls label { color: var(--soft); }
+  .ex-controls select { font: inherit; color: var(--ink); font-weight: 600; border: 0; border-bottom: 1px solid var(--pale); background: transparent; padding: 2px 18px 2px 4px; margin-left: 6px; max-width: 14em; }
+  .ex-q input { font: inherit; font-size: 16px; color: var(--ink); border: 1px solid var(--pale); padding: 8px 12px; width: 19em; max-width: 100%; background: #fff; }
+  .ex-reset { font: inherit; color: var(--blue); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .ex-count { margin-bottom: 8px; }
+  .ex-group-title { font-size: 20px; font-weight: 600; margin-top: 56px; margin-bottom: 8px; }
+  .ex-fam { margin: 0; }
+  .ex-fam summary { display: grid; grid-template-columns: 2.5em minmax(0, 1fr) minmax(0, 1.25fr) 4.5em; column-gap: var(--gut); align-items: baseline; padding: 12px 0; cursor: pointer; list-style: none; }
+  .ex-fam summary::-webkit-details-marker { display: none; }
+  .ex-fam summary .no { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .ex-name { font-size: 24px; font-weight: 300; line-height: 1.2; color: var(--navy); }
+  .ex-fam summary:hover .ex-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .ex-fam[open] .ex-name { font-weight: 500; }
+  .ex-meta { font-size: 15px; color: var(--soft); }
+  .ex-batch { font-weight: 500; color: var(--ink); }
+  .ex-unv { color: var(--ink); font-weight: 600; }
+  .ex-n { font-size: 24px; font-weight: 700; text-align: right; color: var(--ink); }
+  .ex-body { background: var(--inset); padding: 20px 24px; margin: 4px 0 16px; }
+  .ex-urls { list-style: none; columns: 2; column-gap: 40px; font-size: 14px; line-height: 1.35; }
+  .ex-urls li { break-inside: avoid; padding: 5px 0; }
+  .ex-urls a { color: var(--ink); text-decoration-color: var(--pale); }
+  .ex-urls span { display: block; color: var(--soft); font-size: 13px; overflow-wrap: anywhere; }
+  .ex-more { margin-top: 14px; font-size: 14px; color: var(--soft); }
+  .ex-more button { font: inherit; color: var(--blue); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  @media (max-width: 700px) {
+    .ex-controls { gap: 10px 18px; margin-top: 28px; }
+    .ex-q { flex-basis: 100%; } .ex-q input { width: 100%; }
+    .ex-fam summary { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+    .ex-fam summary .no { grid-column: 1 / -1; }
+    .ex-name { font-size: 20px; grid-column: 1; }
+    .ex-n { font-size: 20px; grid-column: 2; grid-row: 2; }
+    .ex-meta { grid-column: 1 / -1; }
+    .ex-body { padding: 14px 16px; }
+    .ex-urls { columns: 1; }
   }
+  @media print { .ex-controls, .ex-body { display: none !important; } }
 </style>

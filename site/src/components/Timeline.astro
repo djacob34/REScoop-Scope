@@ -1,0 +1,56 @@
+---
+import Plan from './Plan.astro';
+import { lanes, fullPlan, fmt, fmtRange, fmtLong } from '../data/timeline';
+
+const typeOf: Record<string, string> = { batch: 'Wireframe and copy draft', design: 'High-fidelity design', odoo: 'Odoo collaboration', contact: 'Contact arrangement', review: 'Activity', phase: 'Activity' };
+type Row = { what: string; when: string; sort: string; type: string; review?: string; note?: string };
+const rows: Row[] = [];
+for (const l of lanes) {
+  for (const b of l.bars) rows.push({ what: b.label, when: fmtRange(b.start, b.end), sort: b.start + '0', type: typeOf[b.kind], note: b.note });
+  for (const m of l.milestones) rows.push({ what: m.label, when: fmtLong(m.date), sort: m.date + '1', type: m.gate ? 'Approval' : 'Milestone', review: m.internalReview ? fmt(m.internalReview) : undefined, note: m.note });
+}
+rows.sort((a, b) => a.sort.localeCompare(b.sort));
+const keyDates = lanes.flatMap((l) => l.milestones).filter((m) => m.key).sort((a, b) => a.date.localeCompare(b.date));
+---
+<Plan rows={fullPlan.rows} gates={fullPlan.gates} roles label="Delivery plan from 4 January to 30 April 2027. Key dates follow as a list." />
+
+<h3 class="kd-head">Key dates</h3>
+<ol class="kd">
+  {keyDates.map((m) => (
+    <li><span class="kd-d num">{fmtLong(m.date)}</span><span class="kd-t">{m.label}{m.gate && <span class="kd-g"> · approval</span>}</span></li>
+  ))}
+</ol>
+
+<details class="tl-all">
+  <summary>Show all activities, presentations and internal reviews</summary>
+  <div class="table-scroll" role="region" aria-labelledby="tl-cap" tabindex="0">
+    <table class="table stack tl-table">
+      <caption id="tl-cap">Every activity and milestone, in date order</caption>
+      <thead><tr><th scope="col">Activity or milestone</th><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Internal review</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.what}{r.note && <span class="detail">{r.note}</span>}</th>
+            <td data-label="Date" class="nowrap">{r.when}</td>
+            <td data-label="Type">{r.type}</td>
+            <td data-label="Internal review">{r.review ?? '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<style is:global>
+  .kd-head { margin-top: 56px; margin-bottom: 16px; }
+  .kd { list-style: none; columns: 2; column-gap: var(--gut); }
+  .kd li { break-inside: avoid; display: grid; grid-template-columns: 8.5em 1fr; column-gap: 12px; padding: 4px 0; font-size: 16px; }
+  .kd-d { font-weight: 600; }
+  .kd-g { color: var(--soft); font-size: 14px; }
+  .tl-all { margin-top: 32px; }
+  .tl-all summary { cursor: pointer; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+  .tl-all[open] summary { margin-bottom: 20px; }
+  .tl-table .nowrap { white-space: nowrap; }
+  @media (max-width: 900px) { .kd { columns: 1; } }
+  @media (max-width: 700px) { .kd li { grid-template-columns: 7.5em 1fr; font-size: 15px; } }
+</style>

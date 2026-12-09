@@ -1,299 +1,265 @@
 ---
 import Base from '../layouts/Base.astro';
-import Gantt from '../components/Gantt.astro';
 import ScopeExplorer from '../components/ScopeExplorer.astro';
-import inventory from '../data/inventory.json';
-import { moduleExamples, tools, techSteps, discoveryOutputs, pmPractices, pmBenefits, qaSteps, assumptions } from '../data/content';
-import { batches } from '../data/timeline';
-import { phases, subtotal, total, eur } from '../data/budget';
+import Plan from '../components/Plan.astro';
+import Band from '../components/Band.astro';
+import Timeline from '../components/Timeline.astro';
+import { handoverPlan, batches, PHASE } from '../data/timeline';
+import { phases, subtotal, total, eur, pct } from '../data/budget';
+import { tools, techSteps, qaSteps, moduleExamples } from '../data/content';
 
-type Row = [string, string, string, string, number, string, string, string];
-const rows = inventory.rows as Row[];
-const verified = rows.filter((r) => r[7] === 'V').length;
-const priority = rows.filter((r) => r[6] === 'P').length;
 const prep = phases[0].lines.filter((l) => l.rfpPrep).reduce((s, l) => s + l.amount, 0);
-
-// Stage overview: approximate week spans (1 = week of 4 Jan) to show overlap.
-const stages = [
-  { name: 'Discover', from: 1, to: 2 },
-  { name: 'Define', from: 2, to: 3 },
-  { name: 'Design and write', from: 4, to: 8 },
-  { name: 'Develop', from: 7, to: 12 },
-  { name: 'Validate and launch', from: 12, to: 17 },
+const phaseColor: Record<string, string> = { p1: PHASE.discovery, p2: PHASE.structure, p3: PHASE.design, p4: PHASE.build, p5: PHASE.launch, p6: '' };
+const contents = [
+  ['2.1', 'detailed-scope', 'Every page, and what happens to it'],
+  ['2.2', 'templates', 'Templates and modules'],
+  ['2.3', 'technical', 'Craft and the tools built on it'],
+  ['2.4', 'methodology', 'How the work hands over'],
+  ['2.5', 'batches', 'Homepage first, then three batches'],
+  ['2.6', 'timeline', 'Timeline'],
+  ['2.7', 'management', 'How the project is run'],
+  ['2.8', 'odoo', 'Where our work meets the Odoo contractor’s'],
+  ['2.9', 'quality', 'Testing before acceptance'],
+  ['2.10', 'investment', 'Investment'],
+  ['2.11', 'boundaries', 'What we need, and what is excluded'],
+];
+const practices = [
+  'Separate functional and creative kickoffs',
+  'Written approval of the sitemap and template scope',
+  'Homepage approved before other pages go to high fidelity',
+  'Internal review two working days before every presentation',
+  'One consolidated round of feedback per presentation, in one place',
+  'Weekly progress meeting and written change control',
+  'Structured handoff to development for each approved batch',
+  'Design fidelity review and an acceptance checklist before launch',
 ];
 ---
-<Base title="Project delivery" chapter="delivery" description="Detailed scope, page and template inventory, methodology, timeline and investment for the REScoop.eu website revamp.">
-  <section class="chapter-hero" aria-labelledby="ch-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="chapter-no" aria-hidden="true">02</p></div>
-      <div>
-        <p class="eyebrow">Project delivery</p>
-        <h1 id="ch-title">How the project is delivered, and what it costs</h1>
-        <p class="lede">One accountable lead, specialist depth and clear milestones. Design and development run in parallel, and you give input at the moments that matter.</p>
-        <figure class="stages">
-          <figcaption class="visually-hidden">Delivery stages and how they overlap, January to April 2027</figcaption>
-          <ol>
-            {stages.map((s) => (
-              <li style={`--from:${s.from};--to:${s.to}`}>
-                <span class="st-name">{s.name}</span>
-                <span class="st-bar" aria-hidden="true"></span>
-              </li>
-            ))}
-          </ol>
-          <div class="st-scale" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
-        </figure>
-        <nav class="toc" aria-label="On this page">
-          <a href="#detailed-scope">Detailed scope</a><a href="#technical">Technical approach</a><a href="#methodology">Methodology</a><a href="#batches">Design batches</a><a href="#timeline">Timeline</a><a href="#investment">Investment</a><a href="#boundaries">Assumptions</a>
-        </nav>
+<Base title="Project delivery" chapter="delivery" description="Page inventory, method, timeline and fee for the REScoop.eu website revamp.">
+  <section class="plane" aria-labelledby="d-title">
+    <div class="wrap g d-cover">
+      <div class="d-cover-a">
+        <h1 id="d-title" class="display">Project delivery</h1>
+        <p class="lead d-stand">The detailed scope, plan and fee behind the proposal. Dates are planning assumptions until award.</p>
+      </div>
+      <nav class="d-toc" aria-label="Contents of this page">
+        <ol>{contents.map(([n, id, t]) => <li><a href={`#${id}`}><span class="fn">{n}</span>{t}</a></li>)}</ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap g sec" id="detailed-scope" aria-labelledby="s21">
+    <div class="marg">
+      <h2 id="s21" class="folio"><span class="fn">2.1</span>Every page, and what happens to it</h2>
+      <p class="note">Inventoried from the public site in December 2026. Not counted: 436 supporting routes (pagination, filter states, redirects) and about 1,100 structured records shown inside listings, such as network members and EU projects. They stay in Craft and are validated, not redesigned one by one.</p>
+      <p class="note">Templates are proposals, confirmed at sitemap approval on 22 January.</p>
+    </div>
+    <div class="main"><ScopeExplorer /></div>
+  </section>
+
+  <section class="wrap g sec" id="templates" aria-labelledby="s22">
+    <div class="marg"><h2 id="s22" class="folio"><span class="fn">2.2</span>Templates and modules</h2></div>
+    <div class="text">
+      <p>The ten priority pages share one flexible template in Craft, but each gets its own goals, hierarchy, wireframe, copy and composition. We expect about 25 reusable modules; that is an estimate, not a cap, and the final set comes from the approved designs. Likely modules: {moduleExamples.join(', ').toLowerCase()}.</p>
+    </div>
+  </section>
+
+  <section class="wrap g sec" id="technical" aria-labelledby="s23">
+    <div class="marg">
+      <h2 id="s23" class="folio"><span class="fn">2.3</span>Craft and the tools built on it</h2>
+      <p class="note">Backend details are confirmed in the technical assessment, 11–15 January. New standalone applications and replacement engines are not included.</p>
+    </div>
+    <div class="main">
+      <p class="h2 measure">There is no full migration. The developer adapts a copy of your installation on staging, then validates every template, tool and content type before deployment.</p>
+      <ol class="nlist cols-2 small t-steps">{techSteps.map((s) => <li>{s}</li>)}</ol>
+      <table class="table t-tools">
+        <caption>Existing functionality</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Treatment</th><th scope="col">Evidence so far</th></tr></thead>
+        <tbody>{tools.map((t) => <tr><th scope="row"><strong>{t.name}</strong></th><td>{t.plan}</td><td class="soft">{t.basis}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap g sec--l" id="methodology" aria-labelledby="s24">
+    <div class="marg">
+      <h2 id="s24" class="folio"><span class="fn">2.4</span>How the work hands over</h2>
+      <p class="note">White notches are approvals. Each presentation has an internal review two working days earlier.</p>
+    </div>
+    <div class="main">
+      <div class="g2">
+        <p>Discovery starts with two kickoffs: a functional one on 4 January (roles, access, schedule, approvals) and a creative one on 6 January (positioning, audiences, references). Interviews, analytics, SEO, content and technical assessment run in parallel and are reported on 15 January.</p>
+        <p>Structure work starts before discovery ends. Wireframes and copy are written together, so you approve what a page will actually say. The homepage is designed first, and its approval on 10 February sets the visual language for every other batch. Development starts on approved designs while later batches are still in design.</p>
+      </div>
+      <div class="sec--s">
+        <Plan rows={handoverPlan.rows} gates={handoverPlan.gates} start={handoverPlan.start} end={handoverPlan.end} roles label="How the work hands over between 4 January and 5 March 2027" />
       </div>
     </div>
   </section>
 
-  <section class="section section--tint" id="detailed-scope" aria-labelledby="ds-title">
-    <div class="wrap">
-      <p class="eyebrow">Detailed scope</p>
-      <h2 id="ds-title">Every existing page, and what happens to it</h2>
-      <p class="lede">Search and filter all {rows.length} original content URLs by their proposed template, batch, treatment and verification status.</p>
-      <ul class="evidence evidence--compact">
-        <li><span class="fig">{rows.length}</span><span class="cap">original content URLs</span></li>
-        <li><span class="fig">{verified}</span><span class="cap">HTML inspected</span></li>
-        <li><span class="fig">17</span><span class="cap">proposed template families</span></li>
-        <li><span class="fig">{priority}</span><span class="cap">individually designed priority pages</span></li>
+  <section class="wrap g sec" id="batches" aria-labelledby="s25">
+    <div class="marg"><h2 id="s25" class="folio"><span class="fn">2.5</span>Homepage first, then three batches</h2></div>
+    <div class="main">
+      <p class="text-in">Two rounds of hero directions (29 January and 3 February) lead to a full responsive homepage on 8 February. Each later batch is presented, receives one consolidated round of feedback, is approved in writing and handed to development with responsive, CMS and interaction notes.</p>
+      <div class="table-scroll">
+        <table class="table stack t-batches">
+          <thead><tr><th scope="col">Batch</th><th scope="col">Pages</th><th scope="col">Wireframes</th><th scope="col">Design</th><th scope="col" class="r">Approved</th></tr></thead>
+          <tbody>{batches.map((b, i) => (
+            <tr><th scope="row"><strong>{i + 1}</strong> {b.name}</th><td data-label="Pages" class="soft">{b.scope.join(', ')}</td><td data-label="Wireframes" class="num nowrap">{b.wire}</td><td data-label="Design" class="num nowrap">{b.design}</td><td data-label="Approved" class="r num"><strong>{b.approval}</strong></td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap g sec--l" id="timeline" aria-labelledby="s26">
+    <div class="marg">
+      <h2 id="s26" class="folio"><span class="fn">2.6</span>Timeline</h2>
+      <p class="note">Sara Tachelet is the main contact while Óscar Güell is on leave, January to mid-February.</p>
+      <p class="note">If an approval slips, later dates move; the approval is not skipped.</p>
+    </div>
+    <div class="main"><Timeline /></div>
+  </section>
+
+  <section class="wrap g sec" id="management" aria-labelledby="s27">
+    <div class="marg">
+      <h2 id="s27" class="folio"><span class="fn">2.7</span>How the project is run</h2>
+      <p class="note">Practices from my agency work, adapted to the size of this project. BX Studio is not part of this offer.</p>
+    </div>
+    <div class="main">
+      <p class="text-in">I lead the client relationship and the design phase. A development project manager coordinates the build and reports to me. You deal with one contractor throughout.</p>
+      <ol class="nlist cols-2 small">{practices.map((p) => <li>{p}</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="wrap g sec" id="odoo" aria-labelledby="s28">
+    <div class="marg"><h2 id="s28" class="folio"><span class="fn">2.8</span>Where our work meets the Odoo contractor’s</h2></div>
+    <div class="c-a">
+      <h3>Ours</h3>
+      <p class="small">Members’ space structure and flows, agreed English copy and the public entry points, worked out with the contractor from 11 to 22 January and handed over on 12 February. During acceptance we check the website’s connection to the members’ space.</p>
+    </div>
+    <div class="c-b">
+      <h3>The contractor’s</h3>
+      <p class="small">Application development, product implementation and ongoing product management. Detailed screen design stays with them unless agreed otherwise.</p>
+    </div>
+  </section>
+
+  <section class="wrap g sec" id="quality" aria-labelledby="s29">
+    <div class="marg"><h2 id="s29" class="folio"><span class="fn">2.9</span>Testing before acceptance</h2></div>
+    <div class="main">
+      <p class="text-in">We test against WCAG 2.2 AA and fix what we find before you see it. Retained third-party tools, the Odoo space and existing PDFs may have their own barriers; we assess them and agree who owns each fix.</p>
+      <ol class="nlist cols-2 small">{qaSteps.map((s) => <li>{s}</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="wrap g sec--l" id="investment" aria-labelledby="s210">
+    <div class="marg">
+      <h2 id="s210" class="folio"><span class="fn">2.10</span>Investment</h2>
+      <ul class="note inv-terms">
+        <li>Fixed fee for the scope described, excluding VAT.</li>
+        <li>Wireframing and copywriting are priced separately but delivered as one workstream.</li>
+        <li>Hosting, maintenance, licences and Odoo development are not included.</li>
+        <li>Changes to scope are agreed in writing before work starts.</li>
       </ul>
-      <p class="small muted">Not counted above: 436 supporting routes (pagination, filter states, redirects) and roughly 1,100 structured records referenced by listings, such as network members and EU projects. These stay in Craft and are validated, not redesigned one by one.</p>
-      <ScopeExplorer />
-
-      <div class="cols-2 flex-explainer">
-        <div>
-          <h3>Individually designed, flexibly built</h3>
-          <p>Priority pages share a flexible editorial template in Craft, but each gets its own goals, hierarchy, wireframe, copy and responsive composition. Shared backend, individual design.</p>
-          <p class="small muted">We plan for about 25 reusable modules. That is a development estimate, not a cap. The final set comes from the approved page designs, and gives your editors freedom to compose new pages later.</p>
-        </div>
-        <div>
-          <h3>Possible modules <span class="muted small">(illustrative)</span></h3>
-          <ul class="module-list">{moduleExamples.map((m) => <li>{m}</li>)}</ul>
-        </div>
-      </div>
     </div>
-  </section>
-
-  <section class="section" id="technical" aria-labelledby="tech-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">Technical approach</p></div>
-      <div>
-        <h2 id="tech-title">CMS adaptation and content validation</h2>
-        <p>Craft stays. There is no conventional migration: the developer adapts the existing installation on staging, then validates every template, tool and content type before deployment.</p>
-        <ol class="tech-steps">{techSteps.map((s) => <li>{s}</li>)}</ol>
-        <div class="table-wrap" role="region" aria-labelledby="tools-cap" tabindex="0">
-          <table class="stack">
-            <caption id="tools-cap">Existing functionality and proposed treatment</caption>
-            <thead><tr><th scope="col">Functionality</th><th scope="col">Proposed treatment</th><th scope="col">Evidence so far</th></tr></thead>
-            <tbody>{tools.map((t) => <tr><th scope="row">{t.name}</th><td data-label="Treatment">{t.plan}</td><td data-label="Evidence" class="muted">{t.basis}</td></tr>)}</tbody>
-          </table>
-        </div>
-        <p class="small muted">Backend details are verified during technical discovery. New standalone applications or replacement engines are not included.</p>
+    <div class="main">
+      <p class="figure">{eur(total)}<span class="unit">excluding VAT</span></p>
+      <div class="inv-band">
+        <Band
+          label="Share of the fee by phase"
+          height={16}
+          minPct={8}
+          segs={phases.map((p) => ({ label: p.title, value: subtotal(p), color: phaseColor[p.id] || 'var(--ink)', outline: !phaseColor[p.id], figure: eur(subtotal(p)), sub: pct(subtotal(p)) }))}
+        />
       </div>
-    </div>
-  </section>
-
-  <section class="section section--tint" id="methodology" aria-labelledby="meth-title">
-    <div class="wrap">
-      <p class="eyebrow">Methodology · Discovery, 4–15 January</p>
-      <h2 id="meth-title">Two kickoffs, then evidence</h2>
-      <div class="kickoffs">
-        <div>
-          <h3><span class="kn">4 Jan</span> Functional kickoff</h3>
-          <p>Objectives and deliverables, roles, stakeholder availability, communication channels, schedule, access, dependencies and approvals.</p>
-        </div>
-        <div>
-          <h3><span class="kn">6 Jan</span> Creative kickoff</h3>
-          <p>Positioning, communication priorities, audience needs, the existing identity, references, design expectations and success criteria.</p>
-        </div>
-      </div>
-      <div class="cols-2 research">
-        <div>
-          <h3>Research and assessment</h3>
-          <p class="small">Stakeholder interviews · website and UX assessment · analytics · SEO · audience mapping · content assessment · technical assessment, with the senior Craft developer</p>
-        </div>
-        <div>
-          <h3>You receive on 15 January</h3>
-          <ul class="small">{discoveryOutputs.map((o) => <li>{o}</li>)}</ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="ux" aria-labelledby="ux-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">11 January – 11 February</p></div>
-      <div>
-        <h2 id="ux-title">Structure first, then pages with real words</h2>
-        <ol class="flow">
-          <li><span class="fl-who">UX specialist, with Danielle</span><h3>IA and journeys</h3><p>Research synthesis, journeys, flows, sitemap and navigation. Approved 22 January.</p></li>
-          <li><span class="fl-who">Danielle</span><h3>Page UX and copy</h3><p>Hierarchy, low-fidelity wireframes, English copy, diagram concepts and module needs, delivered together in rolling batches.</p></li>
-          <li><span class="fl-who">UI designer</span><h3>Visual design</h3><p>Designs from substantive content, never placeholder text.</p></li>
-        </ol>
-        <p class="small muted">You review structure, content and communication approach together, so approval means approving what the page will actually say.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint" id="homepage-first" aria-labelledby="hf-title">
-    <div class="wrap">
-      <p class="eyebrow">Creative direction</p>
-      <h2 id="hf-title">Homepage first</h2>
-      <ol class="hf-steps">
-        <li><span>1</span><h3>Wireframe and copy</h3><p>Message, hierarchy and audience pathways.</p></li>
-        <li><span>2</span><h3>Hero directions, round 1</h3><p>Typography, composition, imagery, colour and graphic language. 29 Jan.</p></li>
-        <li><span>3</span><h3>Hero directions, round 2</h3><p>The preferred direction, refined. 3 Feb.</p></li>
-        <li><span>4</span><h3>Full homepage</h3><p>The chosen direction, responsive, end to end. 8 Feb.</p></li>
-        <li class="gate"><span>◆</span><h3>Creative approval</h3><p>Sets the visual language. 10 Feb.</p></li>
-        <li><span>5</span><h3>Later batches</h3><p>High-fidelity design follows the approved direction.</p></li>
-      </ol>
-      <p class="small muted">Wireframes and copy for later batches keep moving while the homepage is designed. Only their high-fidelity design waits for the creative approval.</p>
-    </div>
-  </section>
-
-  <section class="section" id="batches" aria-labelledby="batch-title">
-    <div class="wrap">
-      <p class="eyebrow">Design batches</p>
-      <h2 id="batch-title">Four batches, each approved before it is built</h2>
-      <ol class="batches">
-        {batches.map((b) => (
-          <li class={`batch${b.gate ? ' gate' : ''}`}>
-            <span class="bid">Batch {b.id.slice(1)}</span>
-            <h3>{b.name}</h3>
-            <dl><dt>Wireframes</dt><dd>{b.wire}</dd><dt>Design</dt><dd>{b.design}</dd><dt>Approval</dt><dd>{b.approval}</dd></dl>
-            <ul>{b.scope.map((p) => <li>{p}</li>)}</ul>
-            <p>{b.focus}</p>
-          </li>
+      <table class="table inv">
+        <caption class="visually-hidden">Fee by phase and line item, EUR excluding VAT</caption>
+        <thead><tr><th scope="col">Phase and line item</th><th scope="col" class="r">EUR</th></tr></thead>
+        {phases.map((p, i) => (
+          <tbody>
+            <tr class="inv-ph"><th scope="rowgroup" colspan="2"><span class={`pmark${phaseColor[p.id] ? '' : ' pmark--none'}`} style={phaseColor[p.id] ? `background:${phaseColor[p.id]}` : undefined} aria-hidden="true"></span>{i + 1}. {p.title}</th></tr>
+            {p.lines.map((l) => (
+              <tr><th scope="row">{l.label}{l.rfpPrep && <sup aria-label=" (preparatory activity)">†</sup>}{l.detail && <span class="detail">{l.detail}</span>}</th><td class="r num">{eur(l.amount)}</td></tr>
+            ))}
+            <tr class="inv-sub"><th scope="row">Subtotal</th><td class="r num">{eur(subtotal(p))}</td></tr>
+          </tbody>
         ))}
+        <tfoot><tr class="inv-total"><th scope="row">Total, excluding VAT</th><td class="r num">{eur(total)}</td></tr></tfoot>
+      </table>
+      <p class="note inv-foot">† Preparatory activities, {eur(prep)} in total, priced as separate lines as requested.</p>
+    </div>
+  </section>
+
+  <section class="wrap g sec" id="boundaries" aria-labelledby="s211">
+    <div class="marg"><h2 id="s211" class="folio"><span class="fn">2.11</span>What we need, and what is excluded</h2></div>
+    <div class="c-a">
+      <h3>We need</h3>
+      <ol class="nlist small">
+        <li>Access to the Craft repository, database, assets and environments in week one</li>
+        <li>Technical discovery to confirm codebase and plugin compatibility</li>
+        <li>Consolidated feedback within the agreed turnaround</li>
+        <li>Priority pages and template inventory confirmed at sitemap approval</li>
+        <li>New bespoke illustrations from REScoop’s own graphic designer</li>
       </ol>
-      <p class="batch-cycle"><strong>Every batch:</strong> presented in a review meeting → one consolidated round of feedback in Figma → written approval → handoff with responsive, CMS and interaction specifications → development.</p>
-      <p><a class="arrow-link" href="#detailed-scope">See which pages and URLs sit in each batch</a></p>
+    </div>
+    <div class="c-b">
+      <h3>Excluded or limited</h3>
+      <ol class="nlist small">
+        <li>New English copy covers the priority pages and listing introductions; the archive keeps its text</li>
+        <li>Odoo development and product management stay with the external contractor</li>
+        <li>Diagrams and standard interactive modules are included; standalone applications are not</li>
+        <li>Additional templates or new functionality follow change control</li>
+        <li>Hosting and maintenance; post-launch support can be quoted</li>
+      </ol>
     </div>
   </section>
 
-  <section class="section section--tint" id="management" aria-labelledby="pm-title">
-    <div class="wrap grid-ed">
-      <div class="label-col">
-        <p class="eyebrow">Project management</p>
-        <p class="small muted">Practices from my design leadership at BX Studio, adapted for this project. BX Studio is not involved in this offer.</p>
-      </div>
-      <div>
-        <h2 id="pm-title">Established practices, sized for your team</h2>
-        <ul class="practice-list">{pmPractices.map((p) => <li>{p}</li>)}</ul>
-        <p class="benefits"><strong>What you get:</strong> {pmBenefits.join(' · ')}</p>
-        <p>I lead the client relationship and the design phase. A dedicated development project manager coordinates the build and reports to me. You never coordinate individual subcontractors.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="odoo" aria-labelledby="odoo-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">Members’ space</p></div>
-      <div>
-        <h2 id="odoo-title">A clear line with your Odoo contractor</h2>
-        <div class="resp">
-          <div>
-            <h3>This team</h3>
-            <ul><li>Members’ space IA</li><li>User journeys and flows</li><li>Agreed English copy</li><li>Public website entry points</li><li>Early collaboration, 11–22 Jan</li><li>Structured UX and copy handoff, 12 Feb</li></ul>
-          </div>
-          <div>
-            <h3>Odoo contractor</h3>
-            <ul><li>Application development</li><li>Product implementation</li><li>Ongoing product management</li><li>Detailed screen design, unless agreed otherwise</li></ul>
-          </div>
-        </div>
-        <p class="small muted">Later, we only clarify interfaces where needed and verify the website’s connection to the members’ space during acceptance.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint" id="timeline" aria-labelledby="tl-title">
-    <div class="wrap">
-      <p class="eyebrow">Timeline · indicative, 2027</p>
-      <h2 id="tl-title">Sixteen weeks to launch on 23 April</h2>
-      <p>Rolling draft handoffs are separate from approvals, and each presentation has an internal review two working days earlier. Sara Tachelet is the main contact while Óscar Güell is on leave in January and early February.</p>
-      <Gantt />
-      <p class="note">Dates are planning assumptions, not contractual dates. They depend on award, access in week one, team availability and consolidated feedback. If an approval gate moves, later dates are rebaselined rather than the gate being skipped.</p>
-    </div>
-  </section>
-
-  <section class="section" id="quality" aria-labelledby="qa-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">Quality and handover</p></div>
-      <div>
-        <h2 id="qa-title">Tested by us before you see it</h2>
-        <ol class="qa-seq">{qaSteps.map((s) => <li>{s}</li>)}</ol>
-        <p class="small muted">We test against WCAG 2.2 AA and fix what we find. Retained third-party tools, the Odoo space and existing PDFs may have their own barriers; we assess them and agree ownership rather than certify the whole site.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint" id="investment" aria-labelledby="inv-title">
-    <div class="wrap">
-      <p class="eyebrow">Investment</p>
-      <h2 id="inv-title">{eur(total)} excluding VAT</h2>
-      <div class="budget-layout">
-        <div class="table-wrap" role="region" aria-labelledby="budget-cap" tabindex="0">
-          <table class="budget-table">
-            <caption id="budget-cap">Proposed investment by phase, EUR excluding VAT</caption>
-            <thead><tr><th scope="col">Phase and line item</th><th scope="col" class="num">Fee</th></tr></thead>
-            {phases.map((p, i) => (
-              <tbody class="phase">
-                <tr><th scope="rowgroup" colspan="2">{i + 1}. {p.title}</th></tr>
-                {p.lines.map((l) => (
-                  <tr>
-                    <th scope="row" class="li">{l.label}{l.rfpPrep && <span class="tag-prep"><span class="visually-hidden">, </span>Preparatory</span>}{l.detail && <span class="line-detail"><span class="visually-hidden">. </span>{l.detail}</span>}</th>
-                    <td class="num">{eur(l.amount)}</td>
-                  </tr>
-                ))}
-                <tr class="sub"><th scope="row">Subtotal</th><td class="num">{eur(subtotal(p))}</td></tr>
-              </tbody>
-            ))}
-            <tfoot><tr><th scope="row">Total, excluding VAT</th><td class="num">{eur(total)}</td></tr></tfoot>
-          </table>
-        </div>
-        <aside aria-labelledby="split-title">
-          <h3 id="split-title">By phase</h3>
-          <ul class="budget-bars">
-            {phases.map((p) => (
-              <li>
-                <span class="bl"><span>{p.title}</span><span>{eur(subtotal(p))}</span></span>
-                <span class="bt" aria-hidden="true"><span class="bf" style={`display:block;width:${(subtotal(p) / total) * 100}%`}></span></span>
-              </li>
-            ))}
-          </ul>
-          <h3>Commercial assumptions</h3>
-          <ul class="small">
-            <li>Fixed fee for the scope described, excluding VAT</li>
-            <li>The seven preparatory activities ({eur(prep)}) are separate lines, as requested</li>
-            <li>Wireframing and copywriting are priced separately but delivered as one workstream</li>
-            <li>Hosting, maintenance, licences and Odoo development are not included</li>
-            <li>Changes to scope are agreed in writing before work starts</li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="boundaries" aria-labelledby="bound-title">
-    <div class="wrap grid-ed">
-      <div class="label-col"><p class="eyebrow">Assumptions</p></div>
-      <div>
-        <h2 id="bound-title">What we need, and where scope ends</h2>
-        <ul class="assume">{assumptions.map((a) => <li>{a}</li>)}</ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--navy next-chapter-wrap" aria-label="Next chapter">
-    <div class="wrap">
-      <a class="next-chapter" href="/partner/">
-        <span class="k">03 · Your project partner</span>
-        <span class="t">Who delivers it, and why <span aria-hidden="true">→</span></span>
-      </a>
-      <p class="chapter-links"><a href="/">Proposal overview</a> <a href="/proposal-danielle-jacobson-rescoop.pdf" download>Printable proposal (PDF)</a></p>
-    </div>
-  </section>
+  <nav class="wrap sec" aria-label="Continue reading">
+    <ol class="onward">
+      <li><span class="fn">1</span><a href="/">The proposal</a><span class="meta">Summary</span></li>
+      <li><span class="fn">3</span><a href="/partner/">Your project partner</a><span class="meta">Experience and team</span></li>
+    </ol>
+  </nav>
 </Base>
+
+<style>
+  .d-cover { align-items: start; }
+  .d-cover-a { grid-column: 1 / 7; }
+  .d-stand { margin-top: 24px; max-width: 30ch; }
+  .d-toc { grid-column: 8 / 13; font-size: 15px; padding-top: 12px; }
+  .d-toc ol { list-style: none; columns: 2; column-gap: var(--gut); }
+  .d-toc li { break-inside: avoid; padding: 3px 0; }
+  .d-toc a { color: var(--ink); text-decoration: none; display: grid; grid-template-columns: 2.4em 1fr; }
+  .d-toc a:hover { text-decoration: underline; }
+  .d-toc .fn { font-weight: 600; color: var(--navy); font-variant-numeric: lining-nums tabular-nums; }
+  .text-in { max-width: 66ch; margin-bottom: 28px; }
+  .t-steps { margin: 32px 0 48px; }
+  .t-tools caption { font-size: 20px; }
+  .t-tools th[scope='row'] { white-space: nowrap; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gut); }
+  .t-batches td.soft { font-size: 15px; }
+  .nowrap { white-space: nowrap; }
+  .inv-terms { list-style: none; margin-top: 18px; }
+  .inv-terms li + li { margin-top: 8px; }
+  .inv-band { margin: 40px 0 8px; }
+  .inv { margin-top: 24px; }
+  .inv tbody th[scope='row'] { padding-left: 20px; }
+  .inv td, .inv tbody th { padding-top: 7px; padding-bottom: 7px; }
+  .inv .inv-ph th { padding: 28px 0 6px; font-size: 20px; font-weight: 600; }
+  .inv thead + tbody .inv-ph th { padding-top: 16px; }
+  .inv .inv-sub th, .inv .inv-sub td { border-top: 1px solid var(--navy); font-weight: 600; padding-top: 8px; }
+  .inv .inv-total th, .inv .inv-total td { border-top: 2px solid var(--navy); font-size: 22px; font-weight: 700; color: var(--navy); padding-top: 14px; }
+  .inv .inv-total th { padding-left: 0; }
+  .inv sup { color: var(--navy); font-weight: 700; margin-left: 2px; }
+  .inv-foot { margin-top: 16px; }
+  @media (max-width: 1200px) { .d-cover-a { grid-column: 1 / 13; } .d-toc { grid-column: 1 / 13; margin-top: 32px; } }
+  @media (max-width: 900px) { .g2 { grid-template-columns: 1fr; row-gap: 1em; } .d-toc ol { columns: 1; } }
+  @media (max-width: 700px) {
+    .inv tbody th[scope='row'] { padding-left: 0; }
+    .inv .inv-ph th { font-size: 18px; }
+    .inv .inv-total th, .inv .inv-total td { font-size: 19px; }
+    .t-tools, .t-tools tbody, .t-tools tr, .t-tools td, .t-tools th { display: block; }
+    .t-tools thead { display: none; }
+    .t-tools tr { padding: 10px 0; }
+    .t-tools td, .t-tools th { padding: 0; }
+    .t-tools th[scope='row'] { white-space: normal; }
+  }
+</style>
