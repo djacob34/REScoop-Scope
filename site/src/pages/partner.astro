@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { meta, expertise, cases, team, whyModel } from '../data/content';
+import { meta, expertise, cases, team, whyModel, links } from '../data/content';
 ---
 <Base title="Your project partner" chapter="partner" description="Danielle Jacobson’s experience in energy communication and digital delivery, and the proposed specialist team for the REScoop.eu website revamp.">
   <section class="chapter-hero" aria-labelledby="ch-title">
@@ -10,6 +10,7 @@ import { meta, expertise, cases, team, whyModel } from '../data/content';
         <p class="eyebrow">Your project partner</p>
         <h1 id="ch-title">Bridging energy and digital communication</h1>
         <p class="lede">I trained as an environmental engineer and energy scientist, then spent years in digital design leadership, and now work in European energy communication. REScoop.eu needs all three: someone who understands the substance, can shape how it is told, and knows how to deliver a website.</p>
+        <p class="chapter-links no-print"><a href={links.cv} target="_blank" rel="noopener">My CV (PDF)</a> <a href={links.portfolio} target="_blank" rel="noopener noreferrer">Creative direction portfolio (Figma)</a></p>
       </div>
     </div>
   </section>
@@ -69,12 +70,13 @@ import { meta, expertise, cases, team, whyModel } from '../data/content';
       <div class="label-col"><p class="eyebrow">Digital and website experience</p></div>
       <div>
         <h2 id="dig-title">Running website projects from the inside</h2>
-        <p>In my previous role as Technical Design Director at BX Studio, I built and led a design department, setting creative direction and running scoping, resourcing and cross-functional delivery across website projects.</p>
+        <p>From 2022 to early 2026 I worked at BX Studio, a website design and development studio, moving from project manager to Technical Design Director. I grew the design department to 15 people and built its services and workflow frameworks. The team delivered enterprise sites for clients including Reddit, Weight Watchers and IGN, and was named Webflow’s 2025 Enterprise Partner of the Year. Before that, as Associate Creative Director at Diamond Hook, I led brand and web projects, managing designers, developers and copywriters.</p>
         <div class="cols-2">
           <ul class="small"><li>Website strategy and scoping for content-heavy sites</li><li>UX and visual design leadership</li><li>Stakeholder coordination and approvals</li></ul>
           <ul class="small"><li>Design-to-development handoff</li><li>Quality assurance and design fidelity</li><li>Delivery across design, development and client teams</li></ul>
         </div>
-        <p class="small muted">The delivery practices on the project delivery page come from this experience. I am happy to walk through selected agency projects, and my role in them, at the shortlist conversation. BX Studio is not part of this offer.</p>
+        <p><a class="arrow-link strong" href={links.portfolio} target="_blank" rel="noopener noreferrer">See case studies in my creative direction portfolio</a></p>
+        <p class="small muted">The delivery practices on the project delivery page come from this experience. BX Studio and Diamond Hook are not part of this offer.</p>
       </div>
     </div>
   </section>
@@ -83,7 +85,7 @@ import { meta, expertise, cases, team, whyModel } from '../data/content';
     <div class="wrap">
       <p class="eyebrow">The proposed team</p>
       <h2 id="team-title">One accountable partner. Specialist expertise where it matters.</h2>
-      <p>I am the lead contractor and your single point of contact. I contract and coordinate a dedicated team of independent specialists. Their names and availability are confirmed before the final offer, and any replacement is of equivalent experience and agreed with you.</p>
+      <p>I am the lead contractor and your single point of contact. I contract and coordinate a dedicated team of independent specialists in the roles below. Any change of specialist during the project is of equivalent experience and agreed with you.</p>
       <div class="org">
         <div class="org-lead">
           <span class="chip chip--custom">{team[0].status}</span>
@@ -95,7 +97,6 @@ import { meta, expertise, cases, team, whyModel } from '../data/content';
           {team.slice(1).map((t) => (
             <li>
               <h3>{t.role}</h3>
-              <p class="org-status">{t.who} · {t.status}</p>
               <ul>{t.does.map((d) => <li>{d}</li>)}</ul>
             </li>
           ))}
@@ -132,6 +133,7 @@ import { meta, expertise, cases, team, whyModel } from '../data/content';
           {meta.contact.email
             ? <div><dt>Email</dt><dd><a href={`mailto:${meta.contact.email}`}>{meta.contact.email}</a></dd></div>
             : <div><dt>Contact</dt><dd>See the covering email for contact details</dd></div>}
+          <div class="no-print"><dt>More about me</dt><dd><a href={links.cv} target="_blank" rel="noopener">CV (PDF)</a> · <a href={links.portfolio} target="_blank" rel="noopener noreferrer">Portfolio</a></dd></div>
           {meta.contact.phone && <div><dt>Phone</dt><dd>{meta.contact.phone}</dd></div>}
         </dl>
       </div>

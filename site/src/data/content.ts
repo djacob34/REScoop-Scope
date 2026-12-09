@@ -144,64 +144,68 @@ export const assumptions = [
   'Hosting and maintenance are outside this fee; post-launch support can be quoted on request',
 ];
 
+export const links = {
+  cv: '/danielle-jacobson-cv.pdf',
+  portfolio: 'https://www.figma.com/proto/A9T3UBGtPhyOzikLcKwIGo/DJ-Space?node-id=24-344&viewport=479%2C2%2C0.06&t=fZBy2EU6IUveBWZE-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=24%3A344&show-proto-sidebar=1&page-id=0%3A1',
+};
+
 export const education = [
-  { degree: 'MSc Energy and Environmental Science', where: 'University of Groningen' },
-  { degree: 'BSc Environmental Engineering', where: 'Johns Hopkins University' },
+  { degree: 'MSc Energy and Environmental Sciences, cum laude', where: 'University of Groningen' },
+  { degree: 'BSc Environmental Engineering, minor in Mathematics, cum laude', where: 'Johns Hopkins University' },
 ];
 
 export const expertise = [
   {
     title: 'Energy and environmental science',
-    points: ['MSc Energy and Environmental Science, University of Groningen', 'BSc Environmental Engineering, Johns Hopkins University'],
+    points: ['MSc Energy and Environmental Sciences, University of Groningen, cum laude', 'BSc Environmental Engineering, Johns Hopkins University, cum laude'],
     why: 'I can read a policy brief or technical report and engage with its substance, not just its layout.',
   },
   {
     title: 'European energy communication',
-    points: ['Communications with New Energy Coalition', 'European research and innovation partnerships', 'Technical work translated for wider audiences'],
+    points: ['Science Communication Officer, New Energy Coalition, since 2024', 'Communication lead for three EU energy projects with more than 75 partners', 'Technical work translated for wider audiences'],
     why: 'Less briefing for your team: I already know the vocabulary, the institutions and the sensitivities.',
   },
   {
     title: 'Digital strategy and agency leadership',
-    points: ['Technical Design Director, BX Studio', 'Built and led a design department', 'Creative direction, scoping, resourcing, cross-functional delivery'],
+    points: ['Technical Design Director, BX Studio, 2022–2026', 'Grew the design department to 15 people', 'Associate Creative Director, Diamond Hook'],
     why: 'The delivery practices in this proposal come from running website projects day to day.',
-    verify: true,
   },
 ];
 
 export const cases = [
   {
     name: 'NESSIE',
-    title: 'Local energy transitions',
-    context: 'A European partnership on place-based energy transitions, connecting regions to exchange knowledge.',
-    challenge: 'Making local experience useful to other communities and regions.',
-    role: 'Communications and knowledge exchange through New Energy Coalition.',
-    relevance: 'Community-led energy told for peers and policymakers: the core of REScoop’s content.',
+    title: 'Green skills for the energy transition',
+    context: 'An Interreg North Sea project on green skills for the energy transition, with 15 partners (2024–27).',
+    challenge: 'Turning workforce and skills findings into something partners and regions can act on.',
+    role: 'I lead consortium communication and replication (WP4). I designed General Assembly workshops, including the game “Journey Through the E-Campus”, and ran a live workforce simulation at the New Energy Forum.',
+    relevance: 'Making a shared challenge tangible for many organisations is what REScoop.eu does for its members.',
   },
   {
     name: 'InCUBE',
     title: 'Making complex innovation accessible',
-    context: 'A multi-country project on energy-efficient building renovation and innovation.',
+    context: 'A Horizon Europe project on deep renovation of buildings (2022–27).',
     challenge: 'Consistent messages across many partners, countries and disciplines.',
-    role: 'Project communications: turning technical developments into clear narratives.',
+    role: 'I lead communication, dissemination and exploitation (WP9): project films, tool demos and a webinar series with four sister projects.',
     relevance: 'A federation speaks for many members at once, without flattening their differences.',
   },
   {
     name: 'Hy2Market',
     title: 'Connecting research, infrastructure and policy',
-    context: 'A European project on regional hydrogen value chains.',
+    context: 'An EU-funded (ERDF I3) project on regional hydrogen value chains, with about 40 partners in 10 regions (2023–27).',
     challenge: 'Explaining energy-system, infrastructure and regulatory topics to non-specialists.',
-    role: 'Technical case studies and communication materials.',
+    role: 'I lead WP7 and sit on the Management Board. I built an interactive case-study site from fieldwork in seven regions and designed Hy2Market Day at European Hydrogen Week.',
     relevance: 'Policy pages and publication introductions need the same discipline: accurate, plain, short.',
   },
 ];
 
 export const team = [
   { role: 'Project and creative lead', who: 'Danielle Jacobson', status: 'Lead contractor', does: ['Strategic direction and client relationship', 'Design-phase project management', 'Creative direction', 'Page UX and wireframes', 'English copywriting', 'Overall delivery oversight'] },
-  { role: 'UX specialist', who: 'Proposed appointment', status: 'To be confirmed', does: ['Research synthesis', 'Information architecture', 'Audience journeys and user flows'] },
-  { role: 'UI designer', who: 'Proposed appointment', status: 'To be confirmed', does: ['High-fidelity responsive design', 'Visual storytelling and information design', 'Shared patterns and developer handoff'] },
-  { role: 'Senior Craft CMS developer', who: 'Proposed appointment', status: 'To be confirmed', does: ['Technical discovery', 'CMS adaptation', 'Front-end and template build', 'Existing functionality', 'Deployment'] },
-  { role: 'Development project manager', who: 'Proposed appointment', status: 'To be confirmed', does: ['Development scheduling and coordination', 'Dependency tracking', 'Progress reporting during the build'] },
-  { role: 'Supporting specialists', who: 'Proposed appointments', status: 'To be confirmed', does: ['Content validation', 'SEO review', 'Accessibility and QA testing'] },
+  { role: 'UX specialist', does: ['Research synthesis', 'Information architecture', 'Audience journeys and user flows'] },
+  { role: 'UI designer', does: ['High-fidelity responsive design', 'Visual storytelling and information design', 'Shared patterns and developer handoff'] },
+  { role: 'Senior Craft CMS developer', does: ['Technical discovery', 'CMS adaptation', 'Front-end and template build', 'Existing functionality', 'Deployment'] },
+  { role: 'Development project manager', does: ['Development scheduling and coordination', 'Dependency tracking', 'Progress reporting during the build'] },
+  { role: 'Supporting specialists', does: ['Content validation', 'SEO review', 'Accessibility and QA testing'] },
 ];
 
 export const whyModel = [

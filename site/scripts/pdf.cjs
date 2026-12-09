@@ -4,7 +4,7 @@
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
-const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
+const { PDFDocument, StandardFonts, rgb, PDFName, PDFArray } = require('pdf-lib');
 const { serve } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '..', 'dist');
@@ -32,7 +32,20 @@ const ROUTES = ['/', '/delivery/', '/partner/'];
     });
     const doc = await PDFDocument.load(buf);
     const pages = await merged.copyPages(doc, doc.getPageIndices());
-    pages.forEach((p) => merged.addPage(p));
+    pages.forEach((p) => {
+      // Drop links that point at the local build server: they are dead outside it.
+      const annots = p.node.lookup(PDFName.of('Annots'));
+      if (annots instanceof PDFArray) {
+        const keep = annots.asArray().filter((ref) => {
+          const a = p.node.context.lookup(ref);
+          const act = a && a.lookup(PDFName.of('A'));
+          const uri = act && act.lookup(PDFName.of('URI'));
+          return !(uri && /127\.0\.0\.1|localhost/.test(uri.decodeText ? uri.decodeText() : String(uri)));
+        });
+        p.node.set(PDFName.of('Annots'), p.node.context.obj(keep));
+      }
+      merged.addPage(p);
+    });
     await page.emulateMedia({ media: 'screen' });
   }
 
