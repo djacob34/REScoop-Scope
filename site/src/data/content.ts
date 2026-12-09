@@ -214,7 +214,7 @@ export const team = [
 export const dependencies = [
   'Access to the Craft codebase, a database copy, assets and hosting details in the first week.',
   'Analytics and Search Console access (or exports covering twelve months) for discovery.',
-  'Named approvers, with Sara Tachelet’s decision authority agreed at kickoff for Óscar Güell’s leave.',
+  'Named approvers, with decision authority under the contact arrangement agreed at kickoff.',
   'Consolidated client feedback within the agreed turnaround (proposed: three working days).',
   'Odoo contractor availability in January for IA collaboration, and a working test environment before acceptance testing.',
   'Existing source material and approval of policy statements, institutional claims and legal wording by REScoop.eu.',

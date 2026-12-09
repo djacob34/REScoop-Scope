@@ -128,16 +128,6 @@ export const lanes: Lane[] = [
       { label: 'Public website connection acceptance', short: 'Odoo connection check', date: '2027-04-14', note: 'Within client acceptance; date to agree with the Odoo contractor' },
     ],
   },
-  {
-    id: 'contact',
-    title: 'Client contact',
-    bars: [
-      { label: 'Sara Tachelet main contact', start: '2027-01-04', end: '2027-02-12', kind: 'contact', note: "During Óscar Güell's leave, January to mid-February" },
-    ],
-    milestones: [
-      { label: 'Alignment review on Óscar’s return', short: 'Alignment with Óscar', date: '2027-02-17', note: 'Suggested; reviews approved work without reopening it by default' },
-    ],
-  },
 ];
 
 /** Batches: rolling draft handoffs, distinct from client approval dates. */

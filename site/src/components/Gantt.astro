@@ -18,10 +18,11 @@ const barText = (b: { label: string; short?: string; kind: string }) =>
 type Row = { lane: string; what: string; when: string; sort: string; type: string; review?: string; note?: string; no?: number };
 const rows: Row[] = [];
 for (const l of numbered) {
-  for (const b of l.bars) rows.push({ lane: l.title, what: b.label, when: fmtRange(b.start, b.end), sort: b.start + '0', type: b.kind === 'batch' ? 'Rolling draft handoff' : b.kind === 'odoo' ? 'Odoo collaboration' : b.kind === 'contact' ? 'Contact arrangement' : 'Activity', note: b.note });
+  for (const b of l.bars) rows.push({ lane: l.title, what: b.label, when: fmtRange(b.start, b.end), sort: b.start + '0', type: b.kind === 'batch' ? 'Rolling draft handoff' : b.kind === 'odoo' ? 'Odoo collaboration' : 'Activity', note: b.note });
   for (const m of l.milestones) rows.push({ lane: l.title, what: m.label, when: fmtLong(m.date), sort: m.date + '1', type: m.gate ? 'Client approval gate' : 'Milestone', review: m.internalReview ? fmt(m.internalReview) : undefined, note: m.note, no: m.no });
 }
 rows.sort((a, b) => a.sort.localeCompare(b.sort));
+const keyDates = numbered.flatMap((l) => l.milestones).sort((a, b) => a.no - b.no);
 ---
 <figure class="gantt-figure" aria-hidden="true">
   <div class="gantt-scroll">
@@ -60,13 +61,25 @@ rows.sort((a, b) => a.sort.localeCompare(b.sort));
     <li><span class="lg k-design"></span>High-fidelity design</li>
     <li><span class="lg k-review"></span>Client acceptance, stabilisation</li>
     <li><span class="lg k-odoo"></span>Odoo collaboration</li>
-    <li><span class="lg k-contact"></span>Contact cover</li>
     <li><span class="lg ms gate"></span>Client approval gate</li>
     <li><span class="lg ms"></span>Milestone</li>
     <li><span class="lg ir"></span>Internal review, two working days before</li>
   </ul>
 </figure>
 
+<h3 class="kd-title">Key dates and approval gates</h3>
+<ol class="mt-list">
+  {keyDates.map((m) => (
+    <li class={`ms${m.gate ? ' gate' : ''}`}>
+      <span class="d"><span class="mno">{m.no}</span> {fmtLong(m.date)}{m.internalReview ? ` · internal review ${fmt(m.internalReview)}` : ''}</span>
+      <span class="t">{m.label}</span>{m.gate && <span class="visually-hidden"> (client approval gate)</span>}
+    </li>
+  ))}
+</ol>
+
+<details class="acc">
+<summary><span>The full plan as a table</span><span class="sum-meta">Every activity, batch handoff and milestone in date order</span></summary>
+<div class="acc-body">
 <div class="table-wrap" role="region" aria-labelledby="tl-caption" tabindex="0">
   <table class="stack timeline-table">
     <caption id="tl-caption">Delivery plan, January to April 2027, in date order</caption>
@@ -87,6 +100,8 @@ rows.sort((a, b) => a.sort.localeCompare(b.sort));
     </tbody>
   </table>
 </div>
+</div>
+</details>
 
 <style>
   .is-stacked { min-height: calc(var(--n) * 1.15rem + 0.6rem); }
@@ -95,6 +110,8 @@ rows.sort((a, b) => a.sort.localeCompare(b.sort));
   .timeline-table .line-detail { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 500; }
   .timeline-table tr.is-gate th { color: var(--navy); }
   .timeline-table tr.is-gate td:first-child { color: #7a5600; font-weight: 700; }
-  .nowrap { white-space: nowrap; }
+  .nowrap, .timeline-table td:first-child { white-space: nowrap; }
+  .kd-title { margin-top: var(--space-4); }
+  .mno { display: inline-block; min-width: 1.4rem; color: var(--ink-strong); }
   @media (max-width: 47.99rem) { .nowrap { white-space: normal; } .timeline-table td.is-empty, .timeline-table td.ws { display: none; } }
 </style>
