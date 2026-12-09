@@ -40,4 +40,10 @@
   .chapter-hero .chapter-no { font-size: 40pt; color: #d0e4ee; }
   .chapter-hero, .hero { padding-block: 4mm; }
   .steps > li::after { display: none; }
+  .eyebrow, h2, h3, .label-col { break-after: avoid; page-break-after: avoid; }
+  .label-col + * { break-before: avoid; }
+  #investment { break-before: page; }
+  #investment tfoot { display: table-row-group; }
+  .gantt-figure { break-inside: avoid; overflow: visible; }
+  .ex-controls, .ex-count { display: none !important; }
 }

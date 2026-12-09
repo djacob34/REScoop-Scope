@@ -41,6 +41,7 @@ export const lanes: Lane[] = [
   {
     id: 'wire',
     title: 'Wireframes and English copy',
+    stacked: true,
     bars: [
       { label: 'B1 Homepage', start: '2027-01-25', end: '2027-01-26', kind: 'batch' },
       { label: 'B2 Priority pages', start: '2027-01-27', end: '2027-01-29', kind: 'batch' },

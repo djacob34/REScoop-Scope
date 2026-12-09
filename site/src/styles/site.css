@@ -155,7 +155,7 @@
 /* ---------- Gantt ---------- */
 .gantt-figure { margin: var(--space-4) 0; overflow-x: auto; }
 .gantt-figure:focus-visible { outline-offset: 4px; }
-.gantt { --label-w: 15rem; font-size: 0.875rem; border-top: 2px solid var(--navy); min-width: 60rem; }
+.gantt { --label-w: 15rem; font-size: 0.875rem; border-top: 2px solid var(--navy); min-width: 60rem; padding-right: 1.5rem; }
 .gantt-scroll { overflow-x: auto; }
 .gantt-row { display: grid; grid-template-columns: var(--label-w) 1fr; border-bottom: var(--rule); min-height: 3.6rem; }
 .gantt-row .lane-label { padding: 0.6rem 0.75rem 0.6rem 0; font-weight: 700; color: var(--ink-strong); font-size: 0.82rem; line-height: 1.3; align-self: center; }

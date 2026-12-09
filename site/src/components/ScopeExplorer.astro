@@ -61,7 +61,7 @@ const verLabel = (g: { count: number; verified: number }) =>
 
   {groupOrder.map((go) => (
     <section class="ex-group" aria-labelledby={`exg-${go.replace(/\W+/g, '')}`}>
-      <h4 id={`exg-${go.replace(/\W+/g, '')}`} class="ex-group-title">{go}</h4>
+      <h3 id={`exg-${go.replace(/\W+/g, '')}`} class="ex-group-title">{go}</h3>
       {groups.filter((g) => g.group === go).map((g) => (
         <details class="acc ex-fam" data-noprint data-fam={g.id}>
           <summary>
@@ -127,7 +127,7 @@ const verLabel = (g: { count: number; verified: number }) =>
         `<td data-label="Design treatment">${esc(TREAT[r[6]] || r[6])}</td>` +
         `<td data-label="Verification">${r[7] === 'V' ? 'HTML inspected' : '<span class="unv">Not yet verified</span>'}</td></tr>`).join('');
       body.innerHTML =
-        `<div class="table-wrap ex-table"><table class="stack"><caption class="visually-hidden">${esc(names[id])}: ${rs.length} URLs</caption>` +
+        `<div class="table-wrap ex-table"><table class="stack"><caption class="visually-hidden">${esc(names[id])}: ${rs.length} ${rs.length === 1 ? 'URL' : 'URLs'}</caption>` +
         `<thead><tr><th scope="col">Page and URL</th><th scope="col">Category</th><th scope="col">Observed HTML</th><th scope="col">Design treatment</th><th scope="col">Verification</th></tr></thead>` +
         `<tbody>${trs}</tbody></table></div>` +
         (n < rs.length ? `<p class="ex-more"><span>Showing ${n} of ${rs.length}</span> <button type="button" class="btn btn--ghost btn--sm" data-more="${id}">Show ${Math.min(PAGE * 4, rs.length - n)} more</button></p>` : '');
@@ -137,7 +137,7 @@ const verLabel = (g: { count: number; verified: number }) =>
       current = filter();
       const active = current.length !== rows.length;
       countEl.innerHTML = active
-        ? `<strong>${current.length}</strong> of ${rows.length} URLs match`
+        ? (current.length ? `<strong>${current.length}</strong> of ${rows.length} URLs match` : `<strong>0</strong> of ${rows.length} URLs match. Try a broader search or reset the filters.`)
         : `<strong>${rows.length}</strong> original content URLs in 17 proposed template families`;
       famEls.forEach((d) => {
         const id = Number(d.dataset.fam);
@@ -154,7 +154,7 @@ const verLabel = (g: { count: number; verified: number }) =>
     famEls.forEach((d) => d.addEventListener('toggle', () => { if (d.open) renderBody(d); }));
     root.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-more]');
-      if (btn) { const id = Number(btn.dataset.more); shown[id] = (shown[id] || PAGE) + PAGE * 4; const det = btn.closest('details') as HTMLDetailsElement; renderBody(det); }
+      if (btn) { const id = Number(btn.dataset.more); shown[id] = (shown[id] || PAGE) + PAGE * 4; const det = btn.closest('details') as HTMLDetailsElement; renderBody(det); const rowsNow = det.querySelectorAll('tbody tr'); const target = rowsNow[Math.min(shown[id] - PAGE * 4, rowsNow.length - 1)]?.querySelector('a') as HTMLElement | null; if (target) target.focus(); }
       if ((e.target as HTMLElement).closest('[data-priority]')) { (form.elements.namedItem('d') as HTMLSelectElement).value = 'P'; update(); }
     });
     form.addEventListener('input', update);

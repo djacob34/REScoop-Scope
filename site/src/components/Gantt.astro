@@ -43,11 +43,11 @@ const keyDates = numbered.flatMap((l) => l.milestones).filter((m) => m.key).sort
               {barText(b)}
             </span>
           ))}
-          {l.milestones.map((m) => (
+          {l.milestones.map((m, j) => (
             <>
               {m.internalReview && <span class="gantt-ir" style={`left:${pctMid(m.internalReview)}%`}></span>}
-              <span class={`gantt-ms${m.gate ? ' gate' : ''}`} style={`left:${pctMid(m.date)}%`} title={`${m.label}: ${fmt(m.date)}`}></span>
-              <span class="gantt-msno" style={`left:calc(${pctMid(m.date)}% + 0.5rem)`}>{m.no}</span>
+              <span class={`gantt-ms${m.gate ? ' gate' : ''}`} style={`left:${pctMid(m.date)}%${l.stacked ? `;top:${0.875 + Math.min(j, l.bars.length - 1) * 1.2}rem` : ''}`} title={`${m.label}: ${fmt(m.date)}`}></span>
+              <span class="gantt-msno" style={`left:calc(${pctMid(m.date)}% + 0.5rem)${l.stacked ? `;top:${0.1 + Math.min(j, l.bars.length - 1) * 1.2}rem;transform:none` : ''}`}>{m.no}</span>
             </>
           ))}
         </div>
