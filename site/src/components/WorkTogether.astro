@@ -1,14 +1,14 @@
 ---
 // Closing call to action on every page.
 interface Props { lead?: string; dark?: boolean }
-const { lead = 'If this proposal fits what you have in mind, I would be glad to talk it through and present it in person.', dark = false } = Astro.props;
+const { lead = 'If this proposal fits what you have in mind, I would be glad to talk it through.', dark = false } = Astro.props;
 const EMAIL = 'daniellehjacobson@gmail.com';
 const href = `mailto:${EMAIL}?subject=${encodeURIComponent('REScoop.eu website proposal')}`;
 ---
 <div class={`wt${dark ? ' wt--dark' : ''}`}>
   <h2 class="wt-h">Work together on the new rescoop.eu</h2>
   <p class="wt-p">{lead}</p>
-  <p class="wt-a"><a class="wt-btn" href={href}>Email Danielle</a><span class="wt-mail">{EMAIL}</span></p>
+  <p class="wt-a"><a class="wt-btn" href={href}>Email Danielle</a></p>
 </div>
 
 <style>
@@ -19,12 +19,10 @@ const href = `mailto:${EMAIL}?subject=${encodeURIComponent('REScoop.eu website p
   .wt-btn { display: inline-block; padding: 12px 22px; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; }
   .wt-btn:hover { background: var(--ink); }
   .wt-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
-  .wt-mail { font-size: 15px; color: var(--soft); }
   .wt--dark { border-top-color: rgba(255,255,255,.5); }
   .wt--dark .wt-h { color: #fff; }
   .wt--dark .wt-btn { background: #fff; color: var(--navy); }
   .wt--dark .wt-btn:hover { background: var(--plane); }
   .wt--dark .wt-btn:focus-visible { outline-color: #fff; }
-  .wt--dark .wt-mail { color: var(--on-navy-soft); }
-  @media print { .wt-btn { padding: 0; background: none !important; color: var(--navy) !important; } .wt-mail { color: #000; } }
+  @media print { .wt-btn { padding: 0; background: none !important; color: var(--navy) !important; } }
 </style>

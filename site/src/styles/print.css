@@ -53,7 +53,7 @@
   .wt-btn { padding: 0 !important; background: none !important; color: #164384 !important; text-decoration: underline; }
 
   /* Partner page images */
-  .p-portrait { max-width: 200px !important; }
+  .p-banner { max-height: 300px; margin-bottom: 24px !important; }
   .h2m img { max-height: 300px; width: auto; }
   .bx img { width: auto !important; max-width: 100% !important; max-height: 320px; }
   .ws img { width: auto !important; max-width: 100% !important; max-height: 360px; }
@@ -81,10 +81,14 @@
 
   /* Partner: science communication samples, keep compact */
   .proj-sec .ws-wide { display: none; }
+  .proj-sec .ws-wide { margin-top: 16px; }
   .ws-tool img { max-height: 250px; width: auto; max-width: 100%; }
   .proj-sec .ws { margin-top: 28px; padding-top: 20px; }
   .ws-link a { text-decoration: none; }
   .ws-link a .visually-hidden { display: none; }
   .ws-link a::after { content: ' ' attr(href) !important; font-weight: 400; }
   .proj-sec { break-before: page; }
+  .proj-sec .ws { break-inside: auto; }
+  .ws-grid, .ws-tool, .ws-name { break-inside: avoid; }
+  .ws-tag, .ws-name { break-after: avoid; }
 }
