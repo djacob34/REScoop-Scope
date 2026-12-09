@@ -72,12 +72,12 @@ export const lanes: Lane[] = [
     stacked: true,
     bars: [
       { label: 'B2 Priority pages', start: '2027-02-10', end: '2027-02-17', kind: 'design', short: 'B2' },
-      { label: 'B3 Collections', start: '2027-02-15', end: '2027-02-19', kind: 'design', short: 'B3' },
+      { label: 'B3 Collections', start: '2027-02-15', end: '2027-02-24', kind: 'design', short: 'B3' },
       { label: 'B4 Functional', start: '2027-02-18', end: '2027-02-24', kind: 'design', short: 'B4' },
     ],
     milestones: [
       { label: 'Batch 2 design approved', date: '2027-02-23', internalReview: '2027-02-17', note: 'Presented 19 Feb' },
-      { label: 'Batch 3 design approved', date: '2027-02-25', internalReview: '2027-02-19', note: 'Presented 23 Feb' },
+      { label: 'Batch 3 design approved', date: '2027-02-26', internalReview: '2027-02-22', note: 'Presented 24 Feb' },
       { label: 'Final design approval and handoff', date: '2027-03-02', gate: true, key: true, internalReview: '2027-02-24', note: 'Batch 4 presented 26 Feb' },
     ],
   },
@@ -146,7 +146,7 @@ export const batches = [
   },
   {
     id: 'B3', name: 'Content collections',
-    wire: 'Week 5', design: 'Week 7', approval: 'Week 8',
+    wire: 'Week 5', design: 'Weeks 7–8', approval: 'Week 8',
     scope: ['News and events listing', 'Editorial and event detail', 'Publication listing and detail', 'EU projects listing'],
     focus: 'Discoverability and consistency across hundreds of existing records.',
   },

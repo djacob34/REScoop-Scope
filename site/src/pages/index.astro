@@ -48,6 +48,7 @@ if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summa
       <p class="figure cover-fee">{eur(total)}<span class="unit">excluding VAT</span></p>
       <div class="cover-plan">
         <Plan rows={coverPlan.rows} gates={coverPlan.gates} compact label={`Plan in five phases over ${TOTAL_WEEKS} weeks`} />
+        <p class="plan-note">Timelines are provisional and depend on the final scope and the kickoff date.</p>
       </div>
     </div>
   </section>
@@ -181,6 +182,7 @@ if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summa
   .am-h { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
   .cover-fee { margin-top: 56px; }
   .cover-plan { margin-top: 72px; }
+  .plan-note { margin-top: 24px; font-size: 14px; color: var(--soft); }
   .found-head { align-items: start; }
   .found-fig { margin-top: 18px; }
   .found-s { padding-top: 36px; }
