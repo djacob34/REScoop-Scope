@@ -63,7 +63,7 @@ export const lanes: Lane[] = [
       { label: 'Visual design directions, round 1', date: '2027-01-29', key: true, internalReview: '2027-01-27' },
       { label: 'Visual design directions, round 2', date: '2027-02-03', key: true, internalReview: '2027-02-01' },
       { label: 'Full homepage presented', date: '2027-02-08', internalReview: '2027-02-04' },
-      { label: 'Homepage creative approval', date: '2027-02-10', gate: true, key: true, note: 'Sets the visual language for every later batch' },
+      { label: 'Homepage creative approval', date: '2027-02-10', gate: true, key: true, note: 'The other batches follow its design' },
     ],
   },
   {
@@ -136,7 +136,7 @@ export const batches = [
     id: 'B1', name: 'Homepage', gate: true,
     wire: 'Week 4', design: 'Weeks 4–6', approval: 'Week 6',
     scope: ['Homepage'],
-    focus: 'The creative approval gate. Its visual language guides every later batch.',
+    focus: 'The homepage approval. Later batches follow its design.',
   },
   {
     id: 'B2', name: 'Priority editorial pages',

@@ -3,7 +3,7 @@
 // (inventory.json) is a sanitised extract with public fields only.
 
 export const meta = {
-  title: 'Every audience finds its way into rescoop.eu, without rebuilding what already works',
+  title: 'A clearer, more visual rescoop.eu, for citizens and policymakers alike',
   author: 'Danielle Jacobson',
   client: 'REScoop.eu',
   date: '9 December 2026',
@@ -25,7 +25,7 @@ export const pillars = [
   },
   {
     title: 'Complex work, easier to grasp',
-    text: 'Concise writing, diagrams, data storytelling and suitable interactive modules to explain community energy models, policy frameworks and membership value.',
+    text: 'Concise writing, diagrams, data visualisation and suitable interactive modules to explain community energy models, policy frameworks and membership value.',
   },
   {
     title: 'Visual evolution',
@@ -57,8 +57,8 @@ export const retainEvolveValidate = {
 export const families: Record<number, { name: string; group: 'Priority pages' | 'Content collections' | 'Functional and utility'; batch: string; treatment: string }> = {
   1: { name: 'Homepage', group: 'Priority pages', batch: 'B1', treatment: 'Custom UX, copy and design; two visual design directions, then approval' },
   2: { name: 'Editorial flex page', group: 'Priority pages', batch: 'B2', treatment: 'Custom UX and copy for each page, built from a library of about 20 components shared by the priority pages' },
-  3: { name: 'Membership', group: 'Priority pages', batch: 'B2', treatment: 'Individual composition around benefits, eligibility and joining' },
-  4: { name: 'Policy', group: 'Priority pages', batch: 'B2', treatment: 'Individual composition routing to positions, Policy Tracker and publications' },
+  3: { name: 'Membership', group: 'Priority pages', batch: 'B2', treatment: 'Own layout covering benefits, eligibility and how to join' },
+  4: { name: 'Policy', group: 'Priority pages', batch: 'B2', treatment: 'Own layout, linking to positions, the Policy Tracker and publications' },
   5: { name: 'News and events listing', group: 'Content collections', batch: 'B3', treatment: 'Listing UX, category variants, new introduction' },
   6: { name: 'Editorial detail', group: 'Content collections', batch: 'B3', treatment: 'Shared detail template; existing copy carried forward' },
   7: { name: 'Event detail', group: 'Content collections', batch: 'B3', treatment: 'Editorial detail variant with date and action header' },
@@ -137,7 +137,7 @@ export const assumptions = [
   'Consolidated feedback within 24 hours of each presentation; any delay moves the schedule day for day',
   'REScoop shares its brand guidelines before kickoff',
   'REScoop completes the project intake form before kickoff',
-  'Danielle writes the homepage copy to set the voice; other priority page copy is drafted with AI in that voice and edited by Danielle',
+  'Danielle writes the homepage copy to set the tone and style; other priority page copy is drafted with AI in the same style and edited by Danielle',
   'Priority pages and template inventory confirmed at sitemap approval',
   'English copy for the agreed priority pages and listing introductions; the archive keeps its existing text',
   'New bespoke illustrations come from REScoop’s own graphic designer',
@@ -205,7 +205,7 @@ export const cases = [
 export const team = [
   { role: 'Project and creative lead', who: 'Danielle Jacobson', status: 'Lead contractor', does: ['Strategic direction and client relationship', 'Design-phase project management', 'Creative direction', 'Page UX and wireframes', 'Copywriting', 'Overall delivery oversight'] },
   { role: 'UX specialist', does: ['Research synthesis', 'Information architecture', 'Audience journeys and user flows'] },
-  { role: 'UI designer', does: ['High-fidelity responsive design', 'Visual storytelling and information design', 'Shared patterns and developer handoff'] },
+  { role: 'UI designer', does: ['High-fidelity responsive design', 'Diagrams and information design', 'Shared patterns and developer handoff'] },
   { role: 'Senior Craft CMS developer', does: ['Technical discovery', 'CMS adaptation', 'Front-end and template build', 'Existing functionality', 'Deployment'] },
   { role: 'Development project manager', does: ['Development scheduling and coordination', 'Dependency tracking', 'Progress reporting during the build'] },
   { role: 'Supporting specialists', does: ['Content validation', 'SEO review', 'Accessibility and QA testing'] },

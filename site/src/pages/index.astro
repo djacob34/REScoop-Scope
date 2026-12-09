@@ -27,11 +27,11 @@ const scope = [
 ].map((x) => { const p = phases.find((ph) => ph.id === x.id)!; return { ...x, title: p.title, fee: subtotal(p) }; });
 if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summary does not sum to the fee');
 ---
-<Base title="The proposal" chapter="proposal" description="A clearer, more visual rescoop.eu built around its audiences: scope, plan and fee.">
+<Base title="The proposal" chapter="proposal" description="A clearer, more visual rescoop.eu for citizens and policymakers: scope, plan and fee.">
   <section class="plane cover" aria-labelledby="cover-title">
     <div class="wrap">
       <div class="g cover-top">
-        <h1 id="cover-title" class="display cover-h">A clearer, more visual rescoop.eu, <b>built around what each audience comes&nbsp;for.</b></h1>
+        <h1 id="cover-title" class="display cover-h">A clearer, more visual rescoop.eu, <b>for citizens and policymakers&nbsp;alike.</b></h1>
         <div class="cover-col">
           <div class="who">
             <img class="who-img" src="/img/danielle-jacobson.jpg" width="999" height="1000" alt="" />
@@ -57,15 +57,15 @@ if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summa
       <h2 id="rec" class="folio"><span class="fn">1.1</span>Recommendation</h2>
     </div>
     <div class="c-a">
-      <p><strong>Refresh the content, rebuild the structure around your audiences, and bring the look up to date.</strong> The site launched in 2020. Since then REScoop.eu has taken on more policy work, more EU projects and a members’ space, and the site has grown around it. It now looks dated, many pages are long and text-heavy, and it is hard to tell what matters most.</p>
+      <p><strong>Refresh the content, restructure the site for its main audiences, and update the design.</strong> The site launched in 2020. Since then REScoop.eu has taken on more policy work, more EU projects and a members’ space. The site now looks dated, many pages are long and text-heavy, and it is hard to see what matters most.</p>
       <p>The redesign starts with the content: deciding with you what each page is for, what leads and what can go, and saying it in fewer words with more visuals.</p>
     </div>
     <div class="c-b">
-      <p>Members, policymakers, journalists and funders each arrive with a different question. The UX work maps those questions to entry points and builds the navigation and priority pages around them.</p>
-      <p>The chart below is an early example of that work. It is a first reading of the current site; discovery tests and refines it, and it becomes the basis for the sitemap.</p>
+      <p>Members, policymakers, journalists and funders look for different things. The UX work sets out what each group needs first, and the navigation and priority pages are designed to get them there quickly.</p>
+      <p>The chart below is an early example of that work, based on the current site. Discovery tests it, and the result feeds into the sitemap.</p>
     </div>
     <div class="main am-wrap">
-      <h3 class="am-h">Example: where each audience enters the site</h3>
+      <h3 class="am-h">Example: the first pages each audience needs</h3>
       <AudienceMatrix />
     </div>
   </section>
@@ -109,7 +109,7 @@ if (scope.reduce((s, x) => s + x.fee, 0) !== total) throw new Error('Scope summa
       <div class="pg-cols">
         <div>
           <h3>Priority pages</h3>
-          <p class="small soft pg-intro">Each has its own goals, structure, wireframe, copy and design. The homepage is designed on its own and I write its copy myself to set the voice. The other nine are built from the shared components, with copy drafted with AI in that voice and edited by me.</p>
+          <p class="small soft pg-intro">Each has its own goals, structure, wireframe, copy and design. The homepage is designed on its own and I write its copy myself to set the tone and style. The other nine are built from the shared components, with copy drafted with AI in the same style and edited by me.</p>
           <ol class="nlist small">{priority.map((p) => <li>{p}</li>)}</ol>
         </div>
         <div>
