@@ -54,6 +54,17 @@ This runs `astro build` and then `node scripts/pdf.cjs`. The output goes to `sit
 
 ## Deploy (only after Danielle's approval)
 
+### Railway
+
+`site/railway.json` sets everything except two settings in the Railway dashboard:
+
+1. Service → Settings → Source: **Root Directory `/site`** and the branch you want to deploy.
+2. Service → Variables: **`SITE_PASSWORD`** (required; without it the server returns 503 and serves nothing) and optionally `SITE_USER` (default `rescoop`).
+3. Settings → Networking → Generate Domain.
+
+Railway runs `npm run build:deploy` (Astro only, no browser) and starts `node server.mjs`, which serves `dist/` behind HTTP Basic Auth on `$PORT`. Railway cannot render the PDF, so run `npm run build` locally and commit `site/public/proposal-danielle-jacobson-rescoop.pdf` whenever the copy changes.
+
+
 Nothing has been deployed. When the offer is approved:
 
 1. Host `site/dist/` on any static host. The host must require authentication, for example password protection on Netlify, Cloudflare Access, Vercel deployment protection, or basic auth on your own server. The `noindex` meta tag and `robots.txt` stop search engines indexing the site, but they are **not** access control.

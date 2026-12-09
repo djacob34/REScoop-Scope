@@ -59,7 +59,10 @@ const ROUTES = ['/', '/delivery/', '/partner/'];
     const label = `${i + 1} / ${n}`;
     p.drawText(label, { x: width - 42 - font.widthOfTextAtSize(label, 7), y: 22, size: 7, font, color: colour });
   });
-  fs.writeFileSync(OUT, await merged.save());
+  const bytes = await merged.save();
+  fs.writeFileSync(OUT, bytes);
+  // Keep a committed copy in public/ so hosts that cannot run a browser (e.g. Railway) still serve the PDF.
+  fs.writeFileSync(path.join(__dirname, '..', 'public', path.basename(OUT)), bytes);
   console.log('PDF written:', OUT, merged.getPageCount(), 'pages');
   await browser.close();
   server.close();
