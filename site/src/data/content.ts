@@ -137,6 +137,7 @@ export const assumptions = [
   'Consolidated feedback within 24 hours of each presentation; any delay moves the schedule day for day',
   'REScoop shares its brand guidelines before kickoff',
   'REScoop completes the project intake form before kickoff',
+  'Danielle writes the homepage copy to set the voice; other priority page copy is drafted with AI in that voice and edited by Danielle',
   'Priority pages and template inventory confirmed at sitemap approval',
   'English copy for the agreed priority pages and listing introductions; the archive keeps its existing text',
   'New bespoke illustrations come from REScoop’s own graphic designer',
