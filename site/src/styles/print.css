@@ -1,45 +1,81 @@
+/* Print and PDF. The PDF is rendered at scale 0.72, so the page lays out at
+   about 940 CSS px and the desktop grid applies. Sizes here are CSS px:
+   multiply by 0.72 for the printed size (16px prints at about 8.6pt). */
 @media print {
-  @page { size: A4; margin: 16mm 15mm 18mm; }
-  :root { --m: 0; --gut: 5mm; --gap-s: 7mm; --gap-m: 10mm; --gap-l: 14mm; }
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  :root { --m: 0; --gut: 28px; --gap-s: 32px; --gap-m: 44px; --gap-l: 60px; }
   html { scroll-padding-top: 0; }
-  body { font-size: 10pt; line-height: 1.45; color: #000; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 16px; line-height: 1.5; color: #000; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .site-header, .skip-link, .site-footer nav, .site-footer .side, .d-toc, .onward, nav[aria-label='Continue reading'] { display: none !important; }
   .print-only { display: block !important; }
-  .print-masthead { font-size: 8.5pt; color: #4a5d80; padding-bottom: 3mm; margin-bottom: 4mm; border-bottom: 1px solid #164384; }
+  .print-masthead { font-size: 12px; color: #4a5d80; padding-bottom: 8px; margin-bottom: 16px; border-bottom: 1px solid #164384; }
   .wrap { width: 100%; max-width: none; padding: 0; }
-  .plane { background: #eaf4f9; padding: 8mm 6mm; }
-  .display { font-size: 28pt; }
-  .figure { font-size: 34pt; }
-  .h2, .lead, .p-lead, .p-intro, .p-close-t { font-size: 13pt; }
-  .irow .ti { font-size: 15pt; }
-  .tm-role, .proj .p-name, .ex-name { font-size: 13pt; }
-  h2, h3, .folio, .marg { break-after: avoid; }
-  li, tr, figure, .irow, .tm, .proj, .ex-fam { break-inside: avoid; }
-  .plan, .band { break-inside: avoid; }
-  table { font-size: 8.5pt; }
-  .table-scroll { overflow: visible; }
-  #investment { break-before: page; }
+  .plane { background: #eaf4f9; padding: 32px 32px 36px; }
+  .display { font-size: 44px; }
+  .figure { font-size: 64px; }
+  .h2 { font-size: 26px; }
+  .lead, .p-lead, .p-intro, .p-close-t { font-size: 19px; }
+  .sec, .sec--l, .sec--s { margin-top: var(--gap-m); }
+
+  /* Keep things together; let long lists flow. */
+  h2, h3, h4, .folio { break-after: avoid; }
+  li, tr, figure, .irow, .tm, .proj, .ex-fam, .ws, .wt, .bx, .letter { break-inside: avoid; }
+  .plan, .band, .am, .pa, .os, .t-arch { break-inside: avoid; }
+  #investment, #timeline, #experience { break-before: page; }
   #investment tfoot { display: table-row-group; }
-  #timeline { break-before: page; }
+  .table-scroll { overflow: visible; }
+
+  /* Cover */
+  .cover-fee { margin-top: 24px; }
+  .cover-plan { margin-top: 32px; }
+  .who-img { width: 52px; height: 52px; }
+
+  /* Diagrams and figures: smaller in print. */
+  .am-t { min-width: 0 !important; font-size: 12px !important; }
+  .am-t td, .am-t th { padding-block: 6px !important; }
+  .am-t th[scope='row'] { width: 190px; }
+  .sc-t { break-inside: avoid; }
+  .sc-t tfoot { display: table-row-group; }
+  .am-wrap, .pg-anat { margin-top: 32px; }
+  .pa-svg { max-height: 360px; width: auto !important; }
+  .pg-cols { margin-top: 32px; }
+  .pg-n { font-size: 44px; }
+
+  /* Letter and closing: no navy fills. */
   .navy { background: #fff !important; color: #000; border-top: 2px solid #164384; }
-  .navy a, .navy strong, .navy .p-close-t, .navy h2 { color: #164384 !important; }
-  .letter { display: block !important; }
-  .letter img, .p-portrait { width: 38mm !important; max-width: 38mm !important; height: auto !important; }
-  .h2m-m { max-width: 32mm !important; }
-  .h2m-a { max-width: 130mm; }
-  .bx img { width: auto !important; max-width: 100% !important; max-height: 68mm; }
-  .bx--lead { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) !important; }
-  .am-t { min-width: 0 !important; font-size: 7.5pt !important; }
-  .am-t th[scope='row'] { width: 38mm; }
-  .am-t td, .am-t th { padding-block: 1.5mm !important; }
-  .pa-svg { max-height: 85mm; width: auto !important; }
-  .p-close { padding-block: 6mm !important; break-inside: avoid; }
-  .ws-card img, .ws-pair img { width: auto !important; max-width: 100% !important; max-height: 75mm; }
-  .ws + .ws { margin-top: 8mm; padding-top: 6mm; }
-  .ws { break-inside: avoid; }
-  .site-footer { background: #fff; color: #4a5d80; padding-block: 4mm; }
-  .site-footer a { color: #164384; }
-  a { color: inherit; text-decoration: none; }
+  .navy a, .navy strong, .navy .p-close-t, .navy h2, .navy .wt-h { color: #164384 !important; }
+  .letter { grid-template-columns: 160px minmax(0, 1fr) !important; }
+  .letter img { height: auto !important; }
+  .letter-tx { padding: 0 0 0 28px !important; }
+  .letter-tx p { font-size: 17px !important; }
+  .p-close { padding-block: 24px !important; margin-top: var(--gap-m); }
+  .wt { padding-top: 20px; }
+  .wt-btn { padding: 0 !important; background: none !important; color: #164384 !important; text-decoration: underline; }
+
+  /* Partner page images */
+  .p-portrait { max-width: 200px !important; }
+  .h2m img { max-height: 300px; width: auto; }
+  .bx img { width: auto !important; max-width: 100% !important; max-height: 320px; }
+  .ws img { width: auto !important; max-width: 100% !important; max-height: 360px; }
+  .ws-wide img { max-height: 220px; }
+  .ws + .ws { margin-top: 40px; padding-top: 28px; }
+
+  /* Inventory list: names and treatments only. */
   .ex-controls, .ex-count, .ex-body, .ex-more { display: none !important; }
   details:not([data-noprint]) > *:not(summary) { display: block; }
+  details[data-noprint] { display: none; }
+
+  /* Technical approach diagram: compact stacked layout. */
+  .ar-body { grid-template-columns: minmax(0, 1fr) 13em !important; }
+  .ar-stack li { grid-template-columns: minmax(0, 1fr) auto !important; padding: 10px 14px 10px 20px !important; }
+  .ar-d { grid-column: 1 / -1; grid-row: 2; margin-top: 2px; }
+  .ar-steps { margin-bottom: 24px !important; }
+  .t-arch { margin: 32px 0 40px !important; }
+
+  /* One footer, at the end of the PDF. */
+  body:not([data-chapter='partner']) .site-footer { display: none !important; }
+
+  .site-footer { background: #fff; color: #4a5d80; padding-block: 12px; margin-top: 24px; }
+  .site-footer a { color: #164384; }
+  a { color: inherit; text-decoration: none; }
 }

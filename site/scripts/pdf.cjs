@@ -29,6 +29,8 @@ const ROUTES = ['/', '/delivery/', '/partner/'];
       format: 'A4',
       printBackground: true,
       preferCSSPageSize: true,
+      // Lay out at about 940px wide so the desktop grid applies, then scale to A4.
+      scale: 0.72,
     });
     const doc = await PDFDocument.load(buf);
     const pages = await merged.copyPages(doc, doc.getPageIndices());
