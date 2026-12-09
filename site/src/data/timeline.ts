@@ -223,6 +223,7 @@ export const coverPlan: { rows: PlanRow[]; gates: PlanGate[] } = {
   gates: [
     { date: '2027-01-22', label: 'Sitemap and templates approved', row: 1 },
     { date: '2027-02-10', label: 'Homepage design approved', row: 2 },
+    { date: '2027-02-11', label: 'All wireframes and copy approved', row: 1 },
     { date: '2027-03-02', label: 'All designs approved', row: 2 },
     { date: '2027-04-16', label: 'Client acceptance', row: 4 },
     { date: '2027-04-23', label: 'Launch', row: 4, strong: true },
@@ -247,7 +248,7 @@ export const fullPlan: { rows: PlanRow[]; gates: PlanGate[] } = {
     { date: '2027-01-15', label: 'Discovery findings approved', row: 0 },
     { date: '2027-01-22', label: 'Sitemap and templates approved', row: 1 },
     { date: '2027-02-10', label: 'Homepage design approved', row: 3 },
-    { date: '2027-02-11', label: 'Wireframes and copy approved', row: 2 },
+    { date: '2027-02-11', label: 'All wireframes and copy approved', row: 2 },
     { date: '2027-03-02', label: 'All designs approved', row: 4 },
     { date: '2027-03-12', label: 'Members’ space handoff', row: 7 },
     { date: '2027-04-16', label: 'Client acceptance', row: 8 },

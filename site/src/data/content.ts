@@ -3,7 +3,7 @@
 // (inventory.json) is a sanitised extract with public fields only.
 
 export const meta = {
-  title: 'A redesign of rescoop.eu on the Craft site you already run',
+  title: 'Every audience finds its way into rescoop.eu, without rebuilding what already works',
   author: 'Danielle Jacobson',
   client: 'REScoop.eu',
   date: '9 December 2026',

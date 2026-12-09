@@ -9,14 +9,15 @@ import { toDate, wkNo, wkRange, CHART_START, CHART_END } from '../data/timeline'
 interface Props { rows: PlanRow[]; gates: PlanGate[]; label: string; roles?: boolean; compact?: boolean }
 const { rows, gates, label, roles = false, compact = false } = Astro.props;
 const DAY = 86_400_000;
-const start = CHART_START, end = CHART_END;
-const span = (toDate(end).getTime() - toDate(start).getTime()) / DAY + 1;
-const at = (iso: string) => ((toDate(iso).getTime() - toDate(start).getTime()) / DAY / span) * 100;
-const endAt = (iso: string) => at(iso) + 100 / span;
-const r = (n: number) => Math.round(n * 100) / 100;
+const span = (toDate(CHART_END).getTime() - toDate(CHART_START).getTime()) / DAY + 1;
 const weekCount = Math.ceil(span / 7);
-const weeks = Array.from({ length: weekCount }, (_, i) => ({ n: i + 1, x: ((i * 7) / span) * 100 }));
-const sorted = [...gates].sort((a, b) => a.date.localeCompare(b.date)).map((g, i) => ({ ...g, n: i + 1, x: endAt(g.date) }));
+const col = 100 / weekCount;
+const r = (n: number) => Math.round(n * 1000) / 1000;
+// Everything snaps to whole week columns, so bars, nodes and week numbers share one grid.
+const x0 = (iso: string) => (wkNo(iso) - 1) * col;
+const x1 = (iso: string) => wkNo(iso) * col;
+const weeks = Array.from({ length: weekCount }, (_, i) => ({ n: i + 1, x: i * col }));
+const sorted = [...gates].sort((a, b) => a.date.localeCompare(b.date)).map((g, i) => ({ ...g, n: i + 1, x: (wkNo(g.date) - 0.5) * col }));
 ---
 <figure class={`plan${compact ? ' plan--compact' : ''}`} aria-labelledby={`pl-cap-${label.length}`}>
   <figcaption id={`pl-cap-${label.length}`} class="visually-hidden">{label}. Milestones are listed after the chart.</figcaption>
@@ -24,8 +25,8 @@ const sorted = [...gates].sort((a, b) => a.date.localeCompare(b.date)).map((g, i
     <div class="pl-inner">
       <ol class="pl-rows">
         {rows.map((row, ri) => {
-          const a = at(row.segs[0].start);
-          const b = endAt(row.segs[row.segs.length - 1].end);
+          const a = x0(row.segs[0].start);
+          const b = x1(row.segs[row.segs.length - 1].end);
           const right = a > 55;
           return (
             <li class="pl-row">
@@ -34,7 +35,7 @@ const sorted = [...gates].sort((a, b) => a.date.localeCompare(b.date)).map((g, i
                 {roles && row.role && <span class="pl-role">{row.role}</span>}
               </p>
               <div class="pl-track" aria-hidden="true">
-                {row.segs.map((s) => <span class={`pl-seg pl-seg--${s.style ?? 'solid'}`} style={`left:${r(at(s.start))}%;width:${r(endAt(s.end) - at(s.start))}%;--c:${s.color}`}></span>)}
+                {row.segs.map((s) => <span class={`pl-seg pl-seg--${s.style ?? 'solid'}`} style={`left:${r(x0(s.start))}%;width:calc(${r(x1(s.end) - x0(s.start))}% - 3px);--c:${s.color}`}></span>)}
                 {sorted.filter((g) => g.row === ri).map((g) => <span class={`pl-node${g.strong ? ' is-strong' : ''}`} style={`left:${r(g.x)}%`}>{g.n}</span>)}
               </div>
             </li>
@@ -43,7 +44,7 @@ const sorted = [...gates].sort((a, b) => a.date.localeCompare(b.date)).map((g, i
       </ol>
       <div class="pl-axis" aria-hidden="true">
         <span class="pl-axis-t">Week</span>
-        {weeks.map((w) => <span class="pl-wk" style={`left:${r(w.x)}%;width:${r(700 / span)}%`}>{w.n}</span>)}
+        {weeks.map((w) => <span class="pl-wk" style={`left:${r(w.x)}%;width:${r(col)}%`}>{w.n}</span>)}
       </div>
     </div>
   </div>
@@ -80,8 +81,8 @@ const sorted = [...gates].sort((a, b) => a.date.localeCompare(b.date)).map((g, i
   .pl-wk { position: absolute; top: 0; padding-top: 6px; text-align: center; }
   .pl-wk::before { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 5px; background: var(--pale); }
   .pl-key { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 32px; margin-top: 28px; font-size: 14px; }
-  .pl-key li { display: grid; grid-template-columns: 22px 4.6em 1fr; column-gap: 10px; align-items: baseline; }
-  .pl-key-n { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; align-self: center; }
+  .pl-key li { display: grid; grid-template-columns: 20px 4.6em 1fr; column-gap: 10px; align-items: start; line-height: 20px; }
+  .pl-key-n { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; }
   .pl-key li.is-strong .pl-key-n { background: var(--navy); }
   .pl-key-w { color: var(--soft); font-variant-numeric: lining-nums tabular-nums; }
   .pl-key li.is-strong { font-weight: 700; color: var(--navy); }
