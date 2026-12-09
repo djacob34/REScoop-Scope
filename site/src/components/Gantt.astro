@@ -1,0 +1,100 @@
+---
+import { lanes, weeks, months, totalDays, dayIndex, fmt, fmtRange, fmtLong } from '../data/timeline';
+
+const pctLeft = (iso: string) => (dayIndex(iso) / totalDays) * 100;
+const pctWidth = (a: string, b: string) => ((dayIndex(b) - dayIndex(a) + 1) / totalDays) * 100;
+const pctMid = (iso: string) => ((dayIndex(iso) + 0.5) / totalDays) * 100;
+const weekLines = `repeating-linear-gradient(to right, #d0e4ee 0 1px, transparent 1px ${(7 / totalDays) * 100}%)`;
+
+// Number milestones in chart order so the chart and the table share a key.
+const order = lanes.flatMap((l) => l.milestones).map((m) => m.date + m.label).sort();
+const numbered = lanes.map((l) => ({
+  ...l,
+  milestones: l.milestones.map((m) => ({ ...m, no: order.indexOf(m.date + m.label) + 1 })),
+}));
+const barText = (b: { label: string; short?: string; kind: string }) =>
+  b.short !== undefined ? b.short : b.kind === 'batch' ? b.label.split(' ')[0] : b.label;
+
+type Row = { lane: string; what: string; when: string; sort: string; type: string; review?: string; note?: string; no?: number };
+const rows: Row[] = [];
+for (const l of numbered) {
+  for (const b of l.bars) rows.push({ lane: l.title, what: b.label, when: fmtRange(b.start, b.end), sort: b.start + '0', type: b.kind === 'batch' ? 'Rolling draft handoff' : b.kind === 'odoo' ? 'Odoo collaboration' : b.kind === 'contact' ? 'Contact arrangement' : 'Activity', note: b.note });
+  for (const m of l.milestones) rows.push({ lane: l.title, what: m.label, when: fmtLong(m.date), sort: m.date + '1', type: m.gate ? 'Client approval gate' : 'Milestone', review: m.internalReview ? fmt(m.internalReview) : undefined, note: m.note, no: m.no });
+}
+rows.sort((a, b) => a.sort.localeCompare(b.sort));
+---
+<figure class="gantt-figure" aria-hidden="true">
+  <div class="gantt-scroll">
+    <div class="gantt" style={`--week-lines:${weekLines}`}>
+      <div class="gantt-row gantt-head">
+        <div class="lane-label">Workstream</div>
+        <div class="gantt-track">
+          {months.map((m) => <span class="gantt-month" style={`left:${(m.start / totalDays) * 100}%`}>{m.name}</span>)}
+          {weeks.map((w) => <span class="gantt-week" style={`left:${(w.index / totalDays) * 100}%`}>{w.label}</span>)}
+        </div>
+      </div>
+      {numbered.map((l) => (
+        <div class={`gantt-row${l.stacked ? ' is-stacked' : ''}`} style={l.stacked ? `--n:${l.bars.length}` : undefined}>
+          <div class="lane-label">{l.title}</div>
+          <div class="gantt-track">
+            {l.bars.map((b, i) => (
+              <span class={`gantt-bar k-${b.kind}`} style={`left:${pctLeft(b.start)}%;width:${pctWidth(b.start, b.end)}%${l.stacked ? `;top:${0.3 + i * 1.15}rem;transform:none;height:1rem;line-height:1rem` : ''}`} title={`${b.label}: ${fmtRange(b.start, b.end)}`}>
+                {barText(b)}
+              </span>
+            ))}
+            {l.milestones.map((m) => (
+              <>
+                {m.internalReview && <span class="gantt-ir" style={`left:${pctMid(m.internalReview)}%`} title={`Internal review ${fmt(m.internalReview)}`}></span>}
+                <span class={`gantt-ms${m.gate ? ' gate' : ''}`} style={`left:${pctMid(m.date)}%`} title={`${m.label}: ${fmt(m.date)}`}></span>
+                <span class="gantt-msno" style={`left:calc(${pctMid(m.date)}% + 0.55rem)`}>{m.no}</span>
+              </>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <ul class="gantt-legend">
+    <li><span class="lg"></span>Phase</li>
+    <li><span class="lg k-batch"></span>Wireframe and copy batch (B1–B4)</li>
+    <li><span class="lg k-design"></span>High-fidelity design</li>
+    <li><span class="lg k-review"></span>Client acceptance, stabilisation</li>
+    <li><span class="lg k-odoo"></span>Odoo collaboration</li>
+    <li><span class="lg k-contact"></span>Contact cover</li>
+    <li><span class="lg ms gate"></span>Client approval gate</li>
+    <li><span class="lg ms"></span>Milestone</li>
+    <li><span class="lg ir"></span>Internal review, two working days before</li>
+  </ul>
+</figure>
+
+<div class="table-wrap" role="region" aria-labelledby="tl-caption" tabindex="0">
+  <table class="stack timeline-table">
+    <caption id="tl-caption">Delivery plan, January to April 2027, in date order</caption>
+    <thead>
+      <tr><th scope="col">No.</th><th scope="col">Activity or milestone</th><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Internal review</th><th scope="col">Workstream</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class={r.type === 'Client approval gate' ? 'is-gate' : ''}>
+          <td data-label="No." class={r.no ? '' : 'is-empty'}>{r.no ? `◆ ${r.no}` : '—'}</td>
+          <th scope="row">{r.what}{r.note && <span class="line-detail">{r.note}</span>}</th>
+          <td data-label="Date" class="nowrap">{r.when}</td>
+          <td data-label="Type">{r.type}</td>
+          <td data-label="Internal review" class={r.review ? '' : 'is-empty'}>{r.review ?? '—'}</td>
+          <td data-label="Workstream" class="ws">{r.lane}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .is-stacked { min-height: calc(var(--n) * 1.15rem + 0.6rem); }
+  .is-stacked .gantt-ms { top: auto; bottom: 0.1rem; }
+  .gantt-msno { position: absolute; top: 0.15rem; font-size: 0.66rem; font-weight: 700; color: var(--ink-strong); z-index: 3; }
+  .timeline-table .line-detail { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 500; }
+  .timeline-table tr.is-gate th { color: var(--navy); }
+  .timeline-table tr.is-gate td:first-child { color: #7a5600; font-weight: 700; }
+  .nowrap { white-space: nowrap; }
+  @media (max-width: 47.99rem) { .nowrap { white-space: normal; } .timeline-table td.is-empty, .timeline-table td.ws { display: none; } }
+</style>

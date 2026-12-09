@@ -1,0 +1,7 @@
+private/
+node_modules/
+dist/
+.astro/
+*.xlsx
+internal/
+.env*

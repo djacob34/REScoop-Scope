@@ -1,0 +1,22 @@
+{
+  "name": "rescoop-proposal",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/pdf.cjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "build:site": "astro build",
+    "qa": "node scripts/qa.cjs"
+  },
+  "dependencies": {
+    "@fontsource/raleway": "^5.3.1",
+    "astro": "^7.4.14",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}

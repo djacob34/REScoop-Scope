@@ -1,0 +1,4 @@
+# Private proposal preview. This is NOT access control:
+# hosting must be protected with authentication before sharing.
+User-agent: *
+Disallow: /

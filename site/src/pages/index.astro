@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import Motif from '../components/Motif.astro';
+import NextChapter from '../components/NextChapter.astro';
+import { meta, rfpFacts, goals, audiences, education, cases } from '../data/content';
+import { eur, total } from '../data/budget';
+---
+<Base title="The vision" chapter="vision" description="A proposal by Danielle Jacobson for the REScoop.eu website revamp: a digital home for Europe’s growing community energy movement.">
+  <section class="hero" aria-labelledby="hero-title">
+    <Motif class="hero-motif" />
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Proposal for the REScoop.eu website revamp</p>
+        <h1 id="hero-title">A digital home for Europe’s <em>growing community energy movement</em></h1>
+        <p class="byline">By <strong>{meta.author}</strong>, independent communications and digital project lead · {meta.date}</p>
+        <p class="lede">REScoop.eu has outgrown the website it launched in {rfpFacts.launched}. I propose to evolve it, not replace it: keep what works in Craft, and redesign the experience around the federation’s role today, its policy voice and the people who want to join.</p>
+        <p><a class="btn" href="#context">Read the vision</a> <a class="btn btn--ghost" href="/partnership/#budget">Go to the budget</a></p>
+      </div>
+      <aside class="glance" aria-labelledby="glance-title">
+        <h2 id="glance-title">The offer at a glance</h2>
+        <dl>
+          <div><dt>Lead contractor</dt><dd>{meta.author}, single point of contact, supported by proposed specialists</dd></div>
+          <div><dt>Proposed fee</dt><dd>{eur(total)} excl. VAT, across six phases <a href="/partnership/#budget">(breakdown)</a></dd></div>
+          <div><dt>Platform</dt><dd>Your existing Craft CMS, content and assets retained</dd></div>
+          <div><dt>Schedule</dt><dd>4 January to 23 April 2027, with stabilisation to 30 April</dd></div>
+          <div><dt>Your contacts</dt><dd>Sara Tachelet as main contact during Óscar Güell’s leave</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="context" aria-labelledby="context-title">
+    <div class="wrap grid-ed">
+      <div class="label-col"><p class="eyebrow">Since {rfpFacts.launched}</p></div>
+      <div>
+        <h2 id="context-title">A federation that has grown into a policy voice</h2>
+        <p class="lede">When the current site launched alongside the refreshed identity, it was the hub for everything: policy, capacity building and resources. Much has changed since.</p>
+        <ul class="facts">
+          <li><span class="fig">{rfpFacts.communities}</span><span class="cap">energy communities in the network, according to the call for tenders</span></li>
+          <li class="accent"><span class="fig">{rfpFacts.citizens}</span><span class="cap">citizens active through those communities</span></li>
+          <li><span class="fig">EU law</span><span class="cap">now recognises energy communities, and the political context has shifted</span></li>
+          <li class="accent-y"><span class="fig">ECP</span><span class="cap">the Energy Community Platform now gathers the capacity-building resources</span></li>
+        </ul>
+        <div class="cols-2" style="margin-top: var(--space-5)">
+          <div>
+            <h3>The opportunity</h3>
+            <p>With capacity building moving to the Energy Community Platform, rescoop.eu can be sharper about what it is for: the reference network, the federation’s policy work, and the case for membership. The structure, content and identity that already work are an asset to build on.</p>
+          </div>
+          <div>
+            <h3>The approach in one line</h3>
+            <p>Evolution, not unnecessary replacement. Redesign the front end and the key pages; carry the archive, tools and records forward in Craft; and launch without putting live content at risk.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="goals" aria-labelledby="goals-title">
+    <div class="wrap grid-ed">
+      <div class="label-col">
+        <p class="eyebrow">Outcomes</p>
+        <p class="small muted">The five goals in your call for tenders, restated as what the new site should do.</p>
+      </div>
+      <div>
+        <h2 id="goals-title">What the revamped site should achieve</h2>
+        <ol class="goals">
+          {goals.map((g) => (
+            <li><span class="gn" aria-hidden="true">{g.n}</span><div><h3>{g.title}</h3><p>{g.text}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="audiences" aria-labelledby="aud-title">
+    <div class="wrap grid-ed">
+      <div class="label-col">
+        <p class="eyebrow">Audiences</p>
+        <p class="small muted">Working hypotheses. Discovery tests them against interviews and analytics before the architecture is fixed.</p>
+      </div>
+      <div>
+        <h2 id="aud-title">Six audiences, six different first visits</h2>
+        <p>A policymaker and a prospective member arrive with different questions. The architecture should answer each in as few steps as possible, and always show the next one.</p>
+        <div class="table-wrap" role="region" aria-labelledby="aud-cap" tabindex="0">
+          <table class="stack aud-table">
+            <caption id="aud-cap">Audience hypotheses: need, first stop and next step</caption>
+            <thead><tr><th scope="col">Audience</th><th scope="col">What they need</th><th scope="col">Where they start</th><th scope="col">Next step</th></tr></thead>
+            <tbody>
+              {audiences.map((a) => (
+                <tr><th scope="row">{a.name}</th><td data-label="Need">{a.need}</td><td data-label="Start">{a.first}</td><td data-label="Next step">{a.next}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="about-me" aria-labelledby="me-title">
+    <div class="wrap grid-ed">
+      <div class="label-col"><p class="eyebrow">Why me</p></div>
+      <div>
+        <h2 id="me-title">Sector knowledge that saves your team time</h2>
+        <div class="profile-grid">
+          <div>
+            <p class="quote-pull">I already speak the language of European energy projects. That means fewer briefings and fewer rounds of corrections for your team, and copy that gets the policy nuance right first time.</p>
+            <p>I’m Danielle Jacobson, an independent communications and digital project lead based in the Netherlands. My work sits where energy transition content meets digital delivery. Through New Energy Coalition I work on communications for European energy projects. Before that, I led design and delivery work at a digital agency, BX Studio.</p>
+            <p>You asked for one partner to take as much as possible off your team’s hands. I would lead the project myself, from discovery to launch, as your single point of contact, supported by specialists for UX, interface design, Craft development and testing.</p>
+          </div>
+          <div>
+            <h3>Education</h3>
+            <ul class="cred-list">
+              {education.map((e) => <li><span class="deg">{e.degree}</span><span class="where">{e.where}</span></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap grid-ed">
+      <div class="label-col">
+        <p class="eyebrow">Relevant work</p>
+        <p class="small muted">What I contributed, and why it matters for REScoop.eu. Project links and material can be shared at the shortlist conversation.</p>
+      </div>
+      <div>
+        <h2 id="work-title">European networks, technical subjects, digital delivery</h2>
+        <ul class="cases">
+          {cases.map((c) => (
+            <li class="case">
+              <div><h3>{c.name}</h3><p class="sector">{c.sector}</p></div>
+              <dl>
+                <div><dt>Context</dt><dd>{c.context}</dd></div>
+                <div><dt>My contribution</dt><dd>{c.role}</dd></div>
+                <div><dt>Why it matters here</dt><dd>{c.relevance}</dd></div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="values" aria-labelledby="values-title">
+    <div class="wrap grid-ed">
+      <div class="label-col"><p class="eyebrow">Fit</p></div>
+      <div>
+        <h2 id="values-title">Working the way a federation works</h2>
+        <div class="cols-3">
+          <div><h3>Shared ownership</h3><p>Your team keeps control of decisions and content. Discovery is built on your staff’s and members’ knowledge, not on assumptions from outside.</p></div>
+          <div><h3>Openness</h3><p>Every estimate line, scope boundary and approval gate is written down. Changes are proposed with their cost and date impact before work begins.</p></div>
+          <div><h3>Care with resources</h3><p>Reuse Craft, the records and the tools that work. Spend the budget where visitors will notice: clarity, journeys and the pages that matter most.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <NextChapter href="/approach/" n="02" title="The approach" text="How the existing site’s value is preserved while the experience evolves: discovery, architecture, page design and a safe Craft implementation." />
+</Base>
