@@ -43,7 +43,7 @@ export const workstreams = [
   { id: 'ux', title: 'Page UX and editorial development', items: ['Page-specific hierarchy', 'Low-fidelity wireframes', 'English copywriting', 'Diagram and interactive content concepts', 'Content and asset requirements'], note: 'Wireframes and copy are written and reviewed together.' },
   { id: 'design', title: 'Creative direction and visual design', items: ['Two visual design directions for the homepage', 'Homepage-first creative approval', 'Individually designed priority pages', 'Responsive templates and shared patterns', 'Developer-ready handoff'] },
   { id: 'craft', title: 'Craft CMS development', items: ['Technical discovery and staging', 'Responsive front end and templates', 'Flexible editorial template', 'Adaptation of existing functionality', 'CMS adaptation and content validation'] },
-  { id: 'members', title: 'Members’ space UX and handoff', items: ['Information architecture and flows', 'Agreed copy', 'Public entry points', 'Early collaboration and handoff to the Odoo contractor'], note: 'Odoo product development stays with your contractor.' },
+  { id: 'members', title: 'Members’ space UX and handoff', items: ['Information architecture and flows', 'Copy for entry points and key screens', 'Public entry points', 'Early collaboration and handoff to the Odoo contractor'], note: 'Odoo product development stays with your contractor.' },
   { id: 'launch', title: 'Testing, launch and handover', items: ['Accessibility and responsive QA', 'Regression and content validation', 'SEO, redirects, consent and analytics', 'Client acceptance testing', 'Editorial guidance, launch and stabilisation'] },
 ];
 
@@ -119,7 +119,7 @@ export const pmPractices = [
   'Internal review two working days before every presentation',
   'Weekly progress meetings',
   'Feedback centralised and consolidated in one place',
-  'Agreed feedback turnaround',
+  'Feedback within 24 hours of each presentation',
   'Written approvals and change control',
   'Structured developer handoff',
   'Parallel design and development',
@@ -134,7 +134,9 @@ export const qaSteps = ['Internal functional testing', 'Responsive and cross-bro
 export const assumptions = [
   'Access to the Craft repository, database, assets and environments in week one',
   'Technical discovery confirms codebase and plugin compatibility',
-  'Timely, consolidated feedback within the agreed turnaround',
+  'Consolidated feedback within 24 hours of each presentation; any delay moves the schedule day for day',
+  'REScoop shares its brand guidelines before kickoff',
+  'REScoop completes the project intake form before kickoff',
   'Priority pages and template inventory confirmed at sitemap approval',
   'English copy for the agreed priority pages and listing introductions; the archive keeps its existing text',
   'New bespoke illustrations come from REScoop’s own graphic designer',

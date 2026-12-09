@@ -27,7 +27,7 @@ const sorted = [...gates].sort((a, b) => a.date.localeCompare(b.date)).map((g, i
         {rows.map((row, ri) => {
           const a = x0(row.segs[0].start);
           const b = x1(row.segs[row.segs.length - 1].end);
-          const right = a > 55;
+          const right = a > 50;
           return (
             <li class="pl-row">
               <p class={`pl-lab${right ? ' is-right' : ''}`} style={right ? `--b:${r(100 - b)}%` : `--a:${r(a)}%`}>
