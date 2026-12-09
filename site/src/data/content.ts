@@ -38,7 +38,7 @@ export const pillars = [
 ];
 
 export const workstreams = [
-  { id: 'discovery', title: 'Discovery and strategy', items: ['Functional and creative kickoffs', 'Stakeholder interviews', 'Website and UX assessment', 'Analytics and SEO assessment', 'Audience mapping', 'Content and technical assessment', 'Strategic recommendations'] },
+  { id: 'discovery', title: 'Discovery and strategy', items: ['Functional and creative kickoffs', 'Existing website analysis', 'UX and accessibility assessment', 'Analytics and SEO assessment', 'Audience mapping', 'Content and technical assessment', 'Strategic recommendations'] },
   { id: 'ia', title: 'Information architecture and journeys', items: ['Research synthesis', 'Audience journeys and user flows', 'Revised sitemap and navigation', 'Confirmed page and template inventory', 'How REScoop’s platforms connect'] },
   { id: 'ux', title: 'Page UX and editorial development', items: ['Page-specific hierarchy', 'Low-fidelity wireframes', 'English copywriting', 'Diagram and interactive content concepts', 'Content and asset requirements'], note: 'Wireframes and copy are written and reviewed together.' },
   { id: 'design', title: 'Creative direction and visual design', items: ['Two visual design directions for the homepage', 'Homepage-first creative approval', 'Individually designed priority pages', 'Responsive templates and shared patterns', 'Developer-ready handoff'] },
@@ -56,7 +56,7 @@ export const retainEvolveValidate = {
 /** Template families in the scope explorer (proposed future treatments). */
 export const families: Record<number, { name: string; group: 'Priority pages' | 'Content collections' | 'Functional and utility'; batch: string; treatment: string }> = {
   1: { name: 'Homepage', group: 'Priority pages', batch: 'B1', treatment: 'Custom UX, copy and design; two visual design directions, then approval' },
-  2: { name: 'Editorial flex page', group: 'Priority pages', batch: 'B2', treatment: 'Custom UX and copy for each page, built from the shared library of about 20 components' },
+  2: { name: 'Editorial flex page', group: 'Priority pages', batch: 'B2', treatment: 'Custom UX and copy for each page, built from a library of about 20 components shared by the priority pages' },
   3: { name: 'Membership', group: 'Priority pages', batch: 'B2', treatment: 'Individual composition around benefits, eligibility and joining' },
   4: { name: 'Policy', group: 'Priority pages', batch: 'B2', treatment: 'Individual composition routing to positions, Policy Tracker and publications' },
   5: { name: 'News and events listing', group: 'Content collections', batch: 'B3', treatment: 'Listing UX, category variants, new introduction' },
@@ -70,7 +70,7 @@ export const families: Record<number, { name: string; group: 'Priority pages' | 
   13: { name: 'Search and results', group: 'Functional and utility', batch: 'B4', treatment: 'Existing search retained; results and empty states redesigned' },
   14: { name: 'Forms', group: 'Functional and utility', batch: 'B4', treatment: 'Formie retained; fields, errors, consent and success states redesigned' },
   15: { name: 'Login and members’ entry', group: 'Functional and utility', batch: 'B4', treatment: 'Public entry to the Odoo members’ space' },
-  16: { name: 'Policy Tracker', group: 'Functional and utility', batch: 'B4', treatment: 'Retained subject to technical discovery; overview and record states redesigned' },
+  16: { name: 'Policy Tracker', group: 'Functional and utility', batch: 'B4', treatment: 'Overview page and country child pages; content and functionality kept, refreshed in the new identity' },
   17: { name: 'Legal and 404', group: 'Functional and utility', batch: 'B4', treatment: 'Utility layout; legal text carried forward; new 404' },
 };
 
@@ -90,7 +90,7 @@ export const tools = [
   { name: 'Network directory', plan: 'Retain filtering and structured records', basis: 'Country and activity filters on a custom Craft endpoint' },
   { name: 'Publications (Toolbox)', plan: 'Retain filtering and associated downloads', basis: 'Four filters; multiple and multilingual downloads' },
   { name: 'EU projects', plan: 'Retain collection and filtering', basis: 'Status filter on a custom Craft endpoint' },
-  { name: 'Policy Tracker', plan: 'Retain, subject to technical discovery', basis: 'Not inspected: excluded by robots.txt' },
+  { name: 'Policy Tracker', plan: 'Retain content and functionality; restyle', basis: 'Overview page with a child page per country; confirmed in the technical assessment' },
   { name: 'Formie workflows', plan: 'Retain and adapt', basis: 'Project submission and working-group registration forms' },
   { name: 'Mailchimp', plan: 'Preserve the newsletter connection', basis: 'Mailchimp form action in page HTML' },
   { name: 'Site search', plan: 'Retain or adapt existing search', basis: 'Search and results routes' },

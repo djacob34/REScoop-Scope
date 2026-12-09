@@ -23,7 +23,7 @@ const batchName: Record<string, string> = { B1: 'Batch 1', B2: 'Batch 2', B3: 'B
     segs={[
       { label: 'Editorial detail', value: byId(6).count, color: 'var(--navy)', filter: '6' },
       { label: 'Publication detail', value: byId(9).count, color: 'var(--blue)', filter: '9' },
-      { label: 'Policy Tracker, not inspected', value: byId(16).count, color: 'var(--navy)', outline: true, filter: '16' },
+      { label: 'Policy Tracker', value: byId(16).count, color: 'var(--sky)', filter: '16' },
       { label: 'Event detail', value: byId(7).count, color: 'var(--pale)', filter: '7' },
       { label: 'Other templates', value: others, color: 'var(--yellow)', filter: 'other' },
     ]}
@@ -43,9 +43,6 @@ const batchName: Record<string, string> = { B1: 'Batch 1', B2: 'Batch 2', B3: 'B
     <label>Treatment
       <select name="d"><option value="">all</option>{Object.entries(treatmentLabels).map(([k, v]) => <option value={k}>{v.toLowerCase()}</option>)}</select>
     </label>
-    <label>Status
-      <select name="v"><option value="">all</option><option value="V">inspected</option><option value="U">not inspected</option></select>
-    </label>
     <button type="reset" class="ex-reset">Clear</button>
   </form>
 
@@ -59,7 +56,7 @@ const batchName: Record<string, string> = { B1: 'Batch 1', B2: 'Batch 2', B3: 'B
           <summary>
             <span class="no num">{String(g.id).padStart(2, '0')}</span>
             <span class="ex-name">{g.name}</span>
-            <span class="ex-meta">{g.treatment}. <span class="ex-batch">{batchName[g.batch]}</span>{g.verified < g.count && <strong class="ex-unv"> · Not inspected.</strong>}</span>
+            <span class="ex-meta">{g.treatment}. <span class="ex-batch">{batchName[g.batch]}</span></span>
             <span class="ex-n num"><span data-n>{g.count}</span><span class="visually-hidden"> pages</span></span>
           </summary>
           <div class="ex-body" data-body>
@@ -109,7 +106,7 @@ const batchName: Record<string, string> = { B1: 'Batch 1', B2: 'Batch 2', B3: 'B
       const n = Math.min(shown[id] || PAGE, rs.length);
       body.innerHTML =
         `<ul class="ex-urls" aria-label="${esc(names[id])}: ${rs.length} ${rs.length === 1 ? 'page' : 'pages'}">` +
-        rs.slice(0, n).map((r) => `<li><a href="${esc(r[1])}" rel="noopener noreferrer">${esc(r[0])}</a><span>${esc(path(r[1]))}${r[7] === 'U' ? ' · not inspected' : ''}</span></li>`).join('') +
+        rs.slice(0, n).map((r) => `<li><a href="${esc(r[1])}" rel="noopener noreferrer">${esc(r[0])}</a><span>${esc(path(r[1]))}</span></li>`).join('') +
         `</ul>` +
         (n < rs.length ? `<p class="ex-more">${n} of ${rs.length} shown. <button type="button" data-more="${id}">Show ${Math.min(PAGE * 3, rs.length - n)} more</button></p>` : '');
     }

@@ -10,8 +10,8 @@ export const phases: Phase[] = [
     title: 'Discovery and strategy',
     lines: [
       { label: 'Functional and creative kickoffs', amount: 450 },
-      { label: 'Stakeholder interviews', amount: 600, rfpPrep: true, detail: 'Up to five interviews' },
-      { label: 'Existing website and UX assessment', amount: 600, rfpPrep: true, detail: 'Including an accessibility baseline' },
+      { label: 'Existing website analysis', amount: 600, rfpPrep: true, detail: 'Structure, page types, content volume and user paths' },
+      { label: 'UX and accessibility assessment', amount: 600, rfpPrep: true, detail: 'Including an accessibility baseline' },
       { label: 'Analytics assessment', amount: 250, rfpPrep: true, detail: 'Including consent and tracking review' },
       { label: 'SEO assessment', amount: 300, rfpPrep: true },
       { label: 'Audience mapping', amount: 550, rfpPrep: true },
@@ -23,8 +23,8 @@ export const phases: Phase[] = [
     id: 'p2',
     title: 'Architecture, UX and content',
     lines: [
-      { label: 'Information architecture and user journeys', amount: 1500 },
-      { label: 'Individual page UX and wireframing', amount: 2000 },
+      { label: 'Information architecture and user journeys', amount: 2000 },
+      { label: 'Individual page UX and wireframing', amount: 2500 },
       { label: 'Copywriting and editorial development', amount: 1900 },
       { label: 'Members’ space UX and Odoo handoff', amount: 550 },
     ],
@@ -38,7 +38,7 @@ export const phases: Phase[] = [
     id: 'p4',
     title: 'Craft CMS development',
     lines: [
-      { label: 'Craft CMS development', amount: 8300, detail: 'Staging, front end, templates, flexible editorial template' },
+      { label: 'Craft CMS development', amount: 7300, detail: 'Staging, front end, templates, flexible editorial template' },
       { label: 'Existing functionality adaptation', amount: 2150, detail: 'Map, directory, filters, forms, search, newsletter, Policy Tracker' },
       { label: 'CMS adaptation and content validation', amount: 3250 },
     ],
